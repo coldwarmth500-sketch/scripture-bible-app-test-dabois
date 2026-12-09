@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scripture & Word Study</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scripture">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+Hebrew:wght@500&display=swap">
+<style>
+/* VOICE: quiet, reverent, a study desk; few hues, fine rules, air.
+   IDEA: a commonplace book: a bound notebook where references and words are copied out by hand.
+   PICTURE: the working notebook itself, entry form beside the growing list of entries.
+   COLOUR and TYPE: white leaf, ink, Tyrian purple band, a thread of gilt; EB Garamond titles, Source Sans body, Noto Serif Hebrew for originals.
+   LAYOUT: purple header band with tabs and search, then two columns (entry form, entries) that stack under 860px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141017);--ink:light-dark(#1d1720,#eee8f0);--mute:light-dark(#6c6470,#a99fae);
+--line:light-dark(#e6e0e8,#2e2633);--card:light-dark(#faf8fb,#1c1720);--band:light-dark(#4f1c42,#2b0f25);
+--band-ink:#f6eef4;--gilt:light-dark(#9a6f1c,#d6ad58);--acc:light-dark(#4f1c42,#d9a7cb);--warn:light-dark(#a32626,#f08a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ref{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+header{background:var(--band);color:var(--band-ink);padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);margin:0}
+.sub{margin:6px 0 0;opacity:.8;font-size:15px}
+.status{font-size:13px;opacity:.85;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gilt);display:inline-block}
+nav{display:flex;gap:4px;max-width:1240px;margin:22px auto 0;flex-wrap:wrap}
+.navrow{display:flex;align-items:flex-end;gap:8px;max-width:1240px;margin:22px auto 0}.navrow nav{margin:0;flex:1}
+.fsb{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--band-ink);opacity:.85;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 6px 6px;cursor:pointer}
+.fsb:focus-visible{outline:2px solid var(--gilt)}
+/* Full screen: the title block is hidden so the reader gets the room; the tabs and this button stay */
+body.compact header .top{display:none}body.compact .navrow{margin-top:0}body.compact header{padding-top:max(6px,var(--safe-area-inset-top,0px),env(safe-area-inset-top))}
+nav a{color:var(--band-ink);text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;opacity:.75;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav a:focus-visible{outline:2px solid var(--gilt);outline-offset:-2px}
+nav .n{font-weight:400;opacity:.7;margin-left:6px}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.pane{border-top:3px solid var(--band);padding-top:16px}
+h2{font-size:28px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gilt);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
+.row label{margin-top:12px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.hint.bad{color:var(--warn)}
+button{font:inherit;font-weight:600;font-size:15px;line-height:1;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
+button.link{background:none;border:0;color:var(--acc);padding:0 8px;min-height:36px}
+button.danger{color:var(--warn)}
+button:disabled{opacity:.5;cursor:wait}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 190px}
+.count{font-size:14px;color:var(--mute);margin:0 0 10px}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.editing{border-color:var(--gilt);box-shadow:0 0 0 1px var(--gilt)}
+.ch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.ref{font-size:26px;margin:0}
+.meta{font-size:13px;color:var(--mute)}
+.orig{font-family:"Noto Serif Hebrew","EB Garamond",serif;font-size:24px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.g{border-color:var(--gilt);color:var(--gilt)}
+.chip a{color:inherit}
+.body{white-space:pre-wrap;margin:10px 0 0;overflow-wrap:anywhere}
+.sec{margin-top:10px}.sec b{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+.ca{display:flex;gap:2px;margin-top:10px;flex-wrap:wrap;margin-left:-8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;max-width:92vw;z-index:9}
+.toast button{background:none;border:0;color:inherit;text-decoration:underline;min-height:32px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:8}
+.modal>div{background:var(--bg);border-radius:14px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}
+.modal textarea{min-height:260px;font:13px/1.4 ui-monospace,monospace}
+.ai{font-size:13px;color:var(--gilt);margin-top:8px}
+.txt{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.txt summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:"\25B8";transition:transform .15s}.txt[open] summary::before{transform:rotate(90deg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.seg button{border:0;border-radius:0;min-height:36px;background:none;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.vt{font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.5;margin:0}
+.vt sup{font-family:"Source Sans 3",sans-serif;font-size:11px;color:var(--gilt);font-weight:700;margin-right:3px}
+.bh{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px}.bh a{color:var(--acc)}
+main.wide{display:block}
+#viewPane{border-top:3px solid var(--band);padding-top:14px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbar select{width:auto;min-width:0}
+.rnav{font-family:"EB Garamond",Georgia,serif;font-size:26px;font-weight:600;min-height:48px;padding:0 14px;background:var(--card)}
+.rnav .dd{font:600 13px "Source Sans 3",sans-serif;color:var(--mute);margin-left:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
+.seg button{border:0;border-radius:0;min-height:40px;font-size:14px;padding:0 12px;background:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.vtabs button{min-height:36px;font-size:14px;padding:0 12px;border-radius:999px}
+.vtabs button[aria-pressed=true]{background:var(--band);color:var(--band-ink);border-color:var(--band)}
+.navd .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.navd .bgrid button{min-height:42px;font-size:14px;font-weight:600;padding:4px 8px;text-align:left;line-height:1.15}
+.navd .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.navd .cgrid button{min-height:46px;padding:0;font-size:16px}
+.navd .cur{background:var(--band);color:var(--band-ink);border-color:var(--band)}
+.navd h3{margin:16px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.navd .go{width:100%;margin-top:8px}
+.navd .recent{display:flex;gap:6px;flex-wrap:wrap}.navd .recent button{min-height:36px;font-size:14px;border-radius:999px}
+#rGrid{touch-action:pan-y pinch-zoom}
+.rbar>button:not(.rnav){min-width:44px;font-size:20px;padding:0 12px}
+.rref{font-family:"EB Garamond",Georgia,serif;font-size:30px;font-weight:600;margin-left:8px}
+.opts{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin-top:12px;background:var(--card)}
+.opts>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.opts h3{font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:2px 16px;padding-bottom:12px}
+.tg{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:400;color:var(--ink);margin:0;min-height:40px}
+.tg input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--band);flex:none}
+.tg.off{opacity:.45}.tg.sub{padding-left:28px}
+.tg select,.tg input[type=range]{width:auto;flex:1;max-width:220px;min-height:40px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.cc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.cl{flex:0 0 130px;font-size:14px;font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.swb{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
+.swb.on{outline:3px solid var(--ink);outline-offset:1px}
+.wheel{position:relative;width:38px;height:38px;margin:0;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer;flex:none}
+.wheel span{position:absolute;inset:9px;border-radius:50%;border:2px solid #fff}
+.wheel input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
+.hex{width:120px;flex:none;font-family:ui-monospace,monospace;font-size:15px}.hex.bad{border-color:var(--warn)}
+.cell.mk{background:var(--mk);color:#1d1720}.w.mkw{background:var(--mk);color:#1d1720;border-radius:3px;box-shadow:0 0 0 2px var(--mk)}
+.mkrow{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;flex-basis:100%;font-size:13px;color:var(--mute)}
+.mkrow .swb{width:26px;height:26px;flex:none}.mkrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}.mkrow .mkx{min-height:32px;padding:0 10px;font-size:13px}
+.mkpick{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:2px dashed var(--mute);display:inline-grid;place-items:center;font-size:15px;cursor:pointer}
+.mkpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
+.selbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.rwrap{margin-top:12px;font-size:var(--rsize,18px)}
+.rwrap.side{overflow-x:auto}.rh.off{opacity:.55}.cell.none{color:var(--mute);font-size:.8em;font-style:italic}
+.rgrid{display:grid;grid-template-columns:2.6em repeat(var(--n),minmax(230px,1fr));border-top:1px solid var(--line)}
+@media(max-width:700px){.rgrid{grid-template-columns:2em repeat(var(--n),minmax(112px,1fr))}.cell{padding:6px 6px;line-height:1.45}.rh{padding:6px}.rwrap.side{font-size:calc(var(--rsize,18px) * .85)}}
+.rh{position:sticky;top:0;background:var(--bg);font-weight:700;font-size:14px;padding:8px 10px;border-bottom:2px solid var(--band);z-index:1}
+.cell{padding:8px 10px;border-bottom:1px solid var(--line);font-family:"EB Garamond",Georgia,serif;line-height:1.55}
+.cell.rtl{font-family:"Noto Serif Hebrew",serif;font-size:1.12em;text-align:right}
+.vn{min-height:0;border:0;background:none;color:var(--sn,var(--gilt));font:700 13px/1 "Source Sans 3",sans-serif;padding:12px 4px;align-self:start;border-bottom:1px solid var(--line);border-radius:0;height:100%}
+.novn .vn{color:transparent}
+.hv{background:var(--hv)!important;color:#1d1720}
+.w{cursor:pointer;border-radius:3px}.w:hover{text-decoration:underline dotted}
+.hw{background:var(--hw);color:#1d1720;box-shadow:0 0 0 2px var(--hw)}.hs{background:var(--hs);color:#1d1720;box-shadow:0 0 0 2px var(--hs)}
+.wj{color:var(--red)}.nored .wj{color:inherit}
+.add{font-style:italic}.noital .add{font-style:inherit}
+.nd{font-variant:small-caps}
+.sn{font:600 .58em "Source Sans 3",sans-serif;color:var(--sn);margin:0 2px 0 1px;cursor:pointer;vertical-align:super;line-height:0}
+.sn:hover,.sn:focus-visible{text-decoration:underline;outline:none}
+.sv{display:grid;grid-template-columns:2.6em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.sv .vn{border:0}
+.sl{display:flex;gap:10px;align-items:baseline}.sl .cell{border:0;padding:4px 0;flex:1}
+.vtag{flex:0 0 7.5em;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+#lex{position:fixed;right:16px;top:16px;bottom:16px;width:min(400px,calc(100vw - 32px));overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 12px 40px rgb(0 0 0/.25);z-index:7}
+@media(max-width:600px){#lex{top:auto;max-height:70vh;left:8px;right:8px;bottom:8px;width:auto}.sl{display:block}.vtag{display:block}.cl{flex-basis:100%}}
+#finder{position:fixed;right:16px;top:16px;bottom:16px;width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgb(0 0 0/.25);z-index:6}
+#finder .fh{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+#finder .fh .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#finder .fh select{flex:1;min-height:40px;padding:6px 8px;font-size:14px}
+#finder .fl{overflow:auto;padding:6px 16px 16px;flex:1}
+#finder details{border-bottom:1px solid var(--line)}#finder summary{padding:10px 0;cursor:pointer;font-weight:600;display:flex;justify-content:space-between}
+#finder .hit{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;min-height:0;font:inherit;font-weight:400;font-size:14px;line-height:1.4;color:var(--ink)}
+#finder .hit b{font-weight:600;color:var(--acc);margin-right:6px}#finder .hit.cur{background:var(--card);outline:2px solid var(--gilt)}
+#finder .hit mark{background:var(--hw,#ffe08a);color:#1d1720;border-radius:3px;padding:0 1px}
+#finder .fm{display:none;align-items:center;gap:6px;padding:8px 10px}#finder .fm .pos{flex:1;text-align:center;font-size:14px}
+#finder.mini{top:auto;height:auto}#finder.mini .fh,#finder.mini .fl{display:none}#finder.mini .fm{display:flex}
+@media(max-width:600px){#finder{top:auto;height:72vh;left:8px;right:8px;bottom:calc(8px + var(--safe-area-inset-bottom,0px));width:auto}#finder.mini{height:auto}}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+.wgroup{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;background:var(--bg)}
+.wgroup .wsave{margin-top:8px}.vq{margin:6px 0;padding:6px 12px;border-left:3px solid var(--gilt);font-family:"EB Garamond",Georgia,serif;font-size:17px}
+@media(max-width:600px){.fsb span{display:none}.navrow{margin-top:12px}.sub{display:none}h1{font-size:28px}nav{margin-top:12px}nav a{padding:10px 14px}.rnav{font-size:22px}.seg{margin-left:0}}
+/* Phone app: keep clear of the status bar and gesture bar (the app fills these variables; in a browser they are 0) */
+header{padding-top:calc(clamp(22px,3.5vw,44px) + var(--safe-area-inset-top,0px))}
+footer{padding-bottom:calc(40px + var(--safe-area-inset-bottom,0px))}
+.toast{bottom:calc(20px + var(--safe-area-inset-bottom,0px))}
+.bm{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bm>div{flex:1}.bm input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--band)}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+
+/* Wide reader and phones held sideways: short screens get a slim header so the Bibles get the room */
+main.wide{max-width:none}
+@media (orientation:landscape) and (max-height:540px){
+  header{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .top{align-items:center}
+  h1{font-size:22px}.sub{display:none}.status{font-size:12px}
+  nav{margin-top:6px}.navrow{margin-top:6px}.fsb{min-height:36px}nav a{padding:8px 14px;min-height:36px}
+  main{padding:10px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
+  footer{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  #viewPane{padding-top:8px}
+  .rbar{gap:6px}.rbar select,.rbar>button{min-height:38px;padding-top:0;padding-bottom:0}.rnav{font-size:20px}
+  .opts{margin-top:6px}.opts>summary{min-height:38px}
+  .rgrid{grid-template-columns:2em repeat(var(--n),minmax(160px,1fr))}
+  .rwrap{margin-top:6px}.rwrap.side{font-size:calc(var(--rsize,18px) * .85)}
+  .cell{padding:5px 8px;line-height:1.45}.rh{padding:5px 8px}.vn{padding:8px 2px}
+  .selbar{padding:6px 0}
+  #lex{top:8px;bottom:8px;right:max(8px,env(safe-area-inset-right));left:auto;width:min(380px,55vw);max-height:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Scripture &amp; Word Study</h1><p class="sub">References you keep, words you dig into, and your own notes on both.</p></div>
+    <div class="status"><span class="dot"></span><span id="status">Opening your notebook…</span><button id="install" class="link" style="color:var(--band-ink)" hidden>Install as app</button></div>
+  </div>
+  <div class="navrow"><nav id="tabs"></nav><button type="button" id="fs" class="fsb" aria-pressed="false" title="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
+</header>
+<main>
+  <section id="viewPane" hidden></section>
+  <section class="pane" id="formPane"></section>
+  <section class="pane" id="listPane">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search everything in this tab" aria-label="Search">
+      <select id="filter" aria-label="Filter"></select>
+      <select id="sort" aria-label="Sort"></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<footer>
+  <div class="acts" style="margin:0 0 10px">
+    <button id="expJson">Back up (JSON)</button>
+    <button id="expMd">Export readable notes (Markdown)</button>
+    <button id="impBtn">Restore from backup</button>
+    <input id="impFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <span id="footNote">Your entries are saved to your Claude account and are private to you, even if you share this page. Bible text comes from public-domain files kept inside this app (KJV, BSB, Geneva 1599, Tyndale 1534, WEB, ASV, YLT, Brenton, Hebrew WLC, Greek LXX, TR and Patriarchal text); the Strong’s dictionary is James Strong’s 1894 lexicon via Open Scriptures (CC BY-SA). Word lookups are drafts written by Claude: check them against a lexicon (BDB or HALOT for Hebrew, BDAG or Thayer for Greek) before you rely on them.</span>
+</footer>
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<script>
+{
+/* ============ Data: books of the Bible (Protestant canon + deuterocanon / Orthodox OT), then the built-in library of other early texts ============
+   New books are only ever added at the end, so the pack file numbers of earlier books never change. */
+const BOOKS = [
+ ["Old Testament",[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4]]],
+ ["New Testament",[["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]]],
+ ["Deuterocanon / Orthodox OT (LXX)",[["Tobit",14],["Judith",16],["Wisdom of Solomon",19],["Sirach",51],["Baruch",6],["Letter of Jeremiah",1],["1 Maccabees",16],["2 Maccabees",15],["3 Maccabees",7],["4 Maccabees",18],["1 Esdras",9],["Prayer of Manasseh",1],["Psalm 151",1],["2 Esdras",16],["Additions to Esther",16],["Song of the Three",1],["Susanna",1],["Bel and the Dragon",1]]],
+ ["Pseudepigrapha",[["1 Enoch",108],["Jubilees",50]]],
+ ["Apostolic Fathers",[["Didache",16],["1 Clement",65],["2 Clement",20],["Epistle of Barnabas",21],["Polycarp to the Philippians",14],["Martyrdom of Polycarp",22],["Shepherd of Hermas: Visions",5],["Shepherd of Hermas: Mandates",12],["Shepherd of Hermas: Similitudes",10],["Letter to Diognetus",12]]],
+ ["Creeds",[["Apostles' Creed",1],["Nicene Creed (325)",1],["Nicene Creed (381)",1],["Athanasian Creed",1],["Chalcedonian Definition",1]]]
+];
+const ORDER = {}, CHAPS = {}; let k = 0;
+for (const [, bs] of BOOKS) for (const [b, c] of bs) { ORDER[b] = k++; CHAPS[b] = c; }
+const TRANSLATIONS = ["NKJV","Geneva Bible of 1587","Tyndale Bible of 1526","OSB (Orthodox Study Bible)","Brenton LXX","LES","NETS","BSB","KJV","ESV","Hebrew (MT)","Greek (LXX)","Greek (NT)","Other"];
+
+/* ============ Helpers ============ */
+const $ = s => document.querySelector(s);
+/* Running inside the Android app (Capacitor)? The same page runs as the Claude artifact, where this is false. */
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const SITE = !NATIVE && /(^|\.)github\.io$/.test(location.hostname); // the public website copy (GitHub Pages)
+const plugin = n => NATIVE ? (window.Capacitor.Plugins && window.Capacitor.Plugins[n]) || (window.Capacitor.registerPlugin && window.Capacitor.registerPlugin(n)) : null;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const tagsOf = s => [...new Set(String(s || "").split(",").map(t => t.trim()).filter(Boolean))];
+const fmtDate = t => t ? new Date(t).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}) : "";
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+let toastTimer;
+function toast(msg, undo, act) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  if (undo) { const b = document.createElement("button"); b.textContent = "Undo"; b.onclick = () => { t.hidden = true; undo(); }; t.append(b); }
+  if (act) { const b = document.createElement("button"); b.textContent = act.label; b.onclick = () => { t.hidden = true; act.fn(); }; t.append(b); }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, undo || act ? 7000 : 3500);
+}
+
+/* ============ Storage layer: Claude account (db) with a browser-only fallback ============
+   Every module reads and writes through Store, so new modules get saving for free. */
+const Store = {
+  mode: "local", data: {}, subs: {}, cols: {},
+  async init(kinds) {
+    for (const k of kinds) this.data[k] = [];
+    try {
+      const db = window.claude && await window.claude.use("db");
+      const user = window.claude && await window.claude.use("user");
+      const id = user && await user.id();
+      if (db && id) {
+        const root = db.doc(`data/users/${id}/notebook`);
+        this.prefDoc = root.collection("prefs").doc("reader");
+        for (const k of kinds) this.cols[k] = root.collection(k);
+        this.mode = "cloud";
+      }
+    } catch (e) { console.warn("db unavailable", e); }
+    if (this.mode === "local") {
+      for (const k of kinds) { try { this.data[k] = JSON.parse(localStorage.getItem("sws-" + k) || "[]"); } catch { this.data[k] = []; } }
+      setStatus(NATIVE ? "Saved on this phone" : SITE ? "Saved on this device" : "Saved in this browser only (sign in to Claude to save to your account)");
+      render(); return;
+    }
+    let pending = kinds.length;
+    const timer = setTimeout(() => setStatus("Can’t reach your saved entries yet. Still trying…"), 10000);
+    for (const k of kinds) {
+      this.cols[k].onSnapshot(snap => {
+        this.data[k] = snap.docs.map(d => ({...d.data(), id: d.id}));
+        if (!snap.metadata.fromCache && pending > 0 && --pending === 0) { clearTimeout(timer); setStatus("Saved to your Claude account"); }
+        render();
+      }, e => { clearTimeout(timer); setStatus("Saving is unavailable right now (" + e.code + ")"); });
+    }
+  },
+  async save(kind, item) {
+    if (this.mode === "cloud") {
+      try { await this.cols[kind].doc(item.id).set(item); }
+      catch (e) { if (e && e.code === "unavailable") { await new Promise(r => setTimeout(r, 600 + Math.random()*600)); await this.cols[kind].doc(item.id).set(item); } else throw e; }
+    } else {
+      const arr = this.data[kind], i = arr.findIndex(x => x.id === item.id);
+      if (i >= 0) arr[i] = item; else arr.push(item);
+      this.persist(kind); render();
+    }
+  },
+  async remove(kind, id) {
+    if (this.mode === "cloud") await this.cols[kind].doc(id).delete();
+    else { this.data[kind] = this.data[kind].filter(x => x.id !== id); this.persist(kind); render(); }
+  },
+  async loadPrefs() { try { if (this.prefDoc) { const s = await this.prefDoc.get(); return s.exists ? s.data() : null; } return JSON.parse(localStorage.getItem("sws-prefs") || "null"); } catch { return null; } },
+  async savePrefs(p) { try { if (this.prefDoc) await this.prefDoc.set(JSON.parse(JSON.stringify(p))); else localStorage.setItem("sws-prefs", JSON.stringify(p)); } catch {} },
+  persist(kind) { try { localStorage.setItem("sws-" + kind, JSON.stringify(this.data[kind])); } catch {} }
+};
+function setStatus(s) { $("#status").textContent = s; }
+
+/* ============ Bibles (public-domain files bundled with the app, one file per book, loaded on demand) ============
+   Each verse is a list of tokens: "plain text", [text, strong], or [text, strong, flags]
+   flags: 1 = words of Jesus, 2 = translator-added (italic in the KJV), 4 = divine name (LORD). */
+const VERSIONS = [
+  {id: "kjv", mb: 9.8, name: "KJV", full: "King James Version (1769)", strong: true, src: "eBible.org, public domain", hist: "First printed 1611 as the “Authorized Version”. This is the 1769 Oxford revision (Benjamin Blayney), the wording most KJV Bibles print today."},
+  {id: "bsb", mb: 9.5, name: "BSB", full: "Berean Standard Bible", strong: true, src: "Berean Bible tables, public domain", hist: "New Testament 2016, whole Bible 2020. Released into the public domain in 2023."},
+  {id: "geneva", mb: 4.1, name: "Geneva", full: "Geneva Bible (1599 edition)", src: "eBible.org, public domain", bh: "geneva", bhName: "Geneva 1587", hist: "First complete edition 1560, made by English Protestant exiles in Geneva; the first English Bible with numbered verses throughout. This is the 1599 edition."},
+  {id: "tyndale", mb: 0.9, name: "Tyndale", full: "Tyndale New Testament (1534)", src: "eBible.org, public domain", bh: "tyndale", bhName: "Tyndale 1526", hist: "William Tyndale’s New Testament, first printed 1526: the first printed English New Testament, and the first translated from the Greek. This is his 1534 revision."},
+  {id: "web", mb: 4.0, name: "WEB", full: "World English Bible", src: "eBible.org, public domain", hist: "A modern-English update of the ASV by volunteers, first completed around 2000; public domain."},
+  {id: "asv", mb: 4.1, name: "ASV", full: "American Standard Version (1901)", src: "eBible.org, public domain", hist: "1901: the American edition of the English Revised Version (1881–1885)."},
+  {id: "ylt", mb: 4.0, name: "YLT", full: "Young’s Literal Translation (1898)", src: "eBible.org, public domain", hist: "Robert Young, first published 1862; revised 1887 and 1898."},
+  {id: "brenton", mb: 3.9, name: "Brenton LXX", full: "Brenton’s English Septuagint (1851)", src: "eBible.org, public domain", lxx: true, hist: "Sir Lancelot Brenton, first published 1844. The first English Septuagint was Charles Thomson’s, 1808."},
+  {id: "wlc", mb: 9.7, name: "Hebrew", full: "Hebrew Old Testament (Westminster Leningrad Codex)", strong: true, rtl: true, src: "eBible.org, public domain", orig: true, hist: "Original language. The Leningrad Codex (copied about AD 1008) is the oldest complete Hebrew Bible. The first English translation made from the Hebrew was Tyndale’s Pentateuch, 1530."},
+  {id: "lxx", mb: 6.7, name: "Greek LXX", full: "Greek Septuagint (Brenton’s text)", src: "eBible.org, public domain", lxx: true, orig: true, hist: "The Greek Old Testament, translated from Hebrew in the 3rd–2nd centuries BC and often quoted in the New Testament. First English translation: Charles Thomson, 1808."},
+  {id: "tr", mb: 3.7, name: "Greek TR", full: "Greek New Testament, Textus Receptus", strong: true, src: "eBible.org, public domain", orig: true, hist: "Original language. Greek text first printed by Erasmus in 1516; the name “Textus Receptus” comes from a 1633 edition. Tyndale (1526) and the KJV (1611) translated from this family of texts."},
+  {id: "byz", mb: 3.7, name: "Greek Patriarchal", full: "Greek New Testament, Patriarchal Text (1904)", strong: true, src: "eBible.org, public domain", orig: true, hist: "Original language. Published in 1904 by the Ecumenical Patriarchate of Constantinople as the official Greek New Testament of the Orthodox Church."},
+  {id: "kjva", lib: true, mb: 0.8, name: "KJV Apocrypha", full: "King James Version Apocrypha (1611)", src: "Project Gutenberg, public domain",
+    hist: "The 1611 King James Bible printed these books between the Testaments. First in English in the Wycliffe Bible (about 1382, from Latin); first printed in English in Coverdale’s Bible, 1535."},
+  {id: "charles", lib: true, mb: 0.5, name: "Charles", full: "R. H. Charles, Apocrypha and Pseudepigrapha of the Old Testament (1913)", src: "public domain",
+    hist: "R. H. Charles’s Oxford edition of 1913, still the classic English translation of these books."},
+  {id: "lightfoot", lib: true, mb: 0.2, name: "Lightfoot", full: "J. B. Lightfoot & J. R. Harmer, The Apostolic Fathers (1891)", src: "Wikisource, public domain",
+    hist: "Bishop J. B. Lightfoot’s translations, completed by J. R. Harmer and published in 1891."},
+  {id: "anf", lib: true, mb: 0.3, name: "Ante-Nicene Fathers", full: "Ante-Nicene Fathers, Roberts & Donaldson (1885)", src: "public domain",
+    hist: "First published in Edinburgh as the Ante-Nicene Christian Library (1867–1873); the American edition followed in 1885."},
+  {id: "creeds", lib: true, mb: 0.01, name: "Creeds", full: "Historic creeds of the Church, traditional English", src: "public domain",
+    hist: "The creeds were written in Greek or Latin. The Apostles’, Nicene and Athanasian Creeds have been in the English Book of Common Prayer since 1549."}
+];
+const VMAP = Object.fromEntries(VERSIONS.map(v => [v.id, v]));
+const BIBLES = VERSIONS.filter(v => !v.lib);
+// What each library text is, and when it first appeared in English (used in the reader and the history list)
+const BOOKINFO = {
+  "1 Enoch": "Kept whole only in Ge’ez (Ethiopic); fragments in Aramaic among the Dead Sea Scrolls. Quoted in Jude 14–15. First English translation: Richard Laurence, 1821.",
+  "Jubilees": "A retelling of Genesis and early Exodus, kept whole only in Ge’ez. First English translation: George H. Schodde, 1888.",
+  "Didache": "“The Teaching of the Twelve Apostles”, about AD 100. Found in 1873 in Constantinople by Philotheos Bryennios and published in 1883; English translations followed in 1884.",
+  "1 Clement": "A letter from the church in Rome to Corinth, about AD 96. First printed in Greek in 1633; first English translation by William Burton, 1647.",
+  "2 Clement": "An early sermon, about AD 100–150, long attached to 1 Clement. Its full text was only found in 1873, in the same manuscript as the Didache.",
+  "Epistle of Barnabas": "An early letter, about AD 100–130. First in English in William Wake’s Genuine Epistles of the Apostolical Fathers (1693).",
+  "Polycarp to the Philippians": "Polycarp, bishop of Smyrna and a disciple of John, about AD 110–140. First in English in William Wake’s collection (1693).",
+  "Martyrdom of Polycarp": "Account of Polycarp’s death, about AD 155–160, the earliest Christian martyrdom account outside the New Testament. First in English in William Wake’s collection (1693).",
+  "Shepherd of Hermas: Visions": "Written in Rome, 2nd century, and widely read in the early Church. First in English in William Wake’s collection (1693).",
+  "Letter to Diognetus": "An early defence of the faith, 2nd century. Its only manuscript was destroyed by fire in Strasbourg in 1870. When it was first put into English is uncertain.",
+  "Apostles' Creed": "Grew from the Old Roman Creed (2nd–4th century); its present form by about AD 700. In the Book of Common Prayer since 1549.",
+  "Nicene Creed (325)": "The creed of the Council of Nicaea, AD 325, as first written (the condemnations of Arius’s teaching that followed it are left out here).",
+  "Nicene Creed (381)": "The creed as enlarged at the Council of Constantinople, AD 381: the form said in churches today. In the Book of Common Prayer since 1549.",
+  "Athanasian Creed": "Latin, about AD 500 (“Quicunque vult”), named after St Athanasius. In the Book of Common Prayer since 1549.",
+  "Chalcedonian Definition": "The Council of Chalcedon, AD 451, on Christ as one person in two natures, fully God and fully man."
+};
+BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
+const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
+const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
+function mergePrefs(p) {
+  const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
+  for (const k of Object.keys(d)) if (k !== "colors" && typeof p[k] === typeof d[k]) d[k] = p[k];
+  if (p.colors && typeof p.colors === "object") for (const k of Object.keys(d.colors)) if (typeof p.colors[k] === "string" && validColor(p.colors[k])) d.colors[k] = p.colors[k];
+  if (!["side", "stack", "single"].includes(d.layout)) d.layout = "side";
+  d.recent = (Array.isArray(d.recent) ? d.recent : []).filter(r => typeof r === "string" && CHAPS[r.split("|")[0]]).slice(0, 8);
+  if (d.hlWord && d.hlVerse) d.hlVerse = false; // the two are now either/or
+  if (!["verse", "chapter"].includes(d.hlScope)) d.hlScope = "verse";
+  d.hidden = (Array.isArray(p.hidden) ? p.hidden : []).filter(v => VMAP[v]);
+  if (d.hidden.length >= VERSIONS.length) d.hidden = [];
+  d.versions = (Array.isArray(p.versions) ? p.versions : d.versions).filter(v => VMAP[v] && !d.hidden.includes(v));
+  if (p.pv !== 2) { d.layout = "side"; d.pv = 2; }
+  if (!CHAPS[d.book]) d.book = "John";
+  d.chapter = Math.min(Math.max(1, parseInt(d.chapter, 10) || 1), CHAPS[d.book]);
+  d.size = Math.min(28, Math.max(13, +d.size || 18));
+  return d;
+}
+let prefTimer;
+function savePrefs() { clearTimeout(prefTimer); prefTimer = setTimeout(() => Store.savePrefs(prefs), 700); }
+const validColor = c => typeof c === "string" && c.length < 40 && CSS.supports("color", c);
+function toHex(c) {
+  const el = document.createElement("i"); el.style.color = c; document.body.append(el);
+  const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g) || [0, 0, 0]; el.remove();
+  return "#" + m.slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, "0")).join("");
+}
+
+let bibleIndex = null;
+const fileNo = book => String(ORDER[book] + 1).padStart(2, "0");
+// packs/index.json maps each Bible to the pack file that holds each book: {kjv: {"1": "kjv-01.json", ...}}
+const getIndex = () => bibleIndex ??= fetch("packs/index.json").then(r => r.json()).catch(e => { bibleIndex = null; throw e; });
+const hasBook = (idx, id, book) => !!(idx[id] && idx[id][String(ORDER[book] + 1)]);
+const packCache = {};
+async function loadBible(id, book) {
+  const idx = await getIndex(), file = idx[id] && idx[id][String(ORDER[book] + 1)];
+  if (!file) throw new Error("missing");
+  const pack = await loadPack(file);
+  return {c: pack.b[fileNo(book)]};
+}
+const loadPack = file => packCache[file] ??= fetch(`packs/${file}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete packCache[file]; throw e; });
+const lexCache = {};
+async function lexEntry(s) {
+  const m = /^([HG])(\d+)$/.exec(s || ""); if (!m) return null;
+  const f = m[1] + Math.floor(+m[2] / 1000);
+  const d = await (lexCache[f] ??= fetch(`lex/${f}.json`).then(r => r.json()).catch(e => { delete lexCache[f]; throw e; }));
+  return d[s] || null;
+}
+const clean = t => String(t).replace(/¶\s*/g, "");
+const plainOf = toks => toks == null ? "" : typeof toks === "string" ? clean(toks) : toks.map(t => typeof t === "string" ? clean(t) : clean(t[0])).join("");
+const normWord = t => t.toLowerCase().normalize("NFC").replace(/[֑-ֽ֯׀׃]/g, "");
+const WORD = /([\p{L}\p{M}][\p{L}\p{M}'’־-]*)/u;
+function tokensHtml(toks, ver) {
+  if (toks == null) return "";
+  if (typeof toks === "string") toks = [toks];
+  let h = "";
+  for (const tk of toks) {
+    const [t, s, f] = typeof tk === "string" ? [tk, 0, 0] : [tk[0], tk[1] || 0, tk[2] || 0];
+    const parts = clean(t).split(WORD);
+    let inner = "";
+    for (let i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      inner += i % 2 ? `<span class="w" data-t="${esc(normWord(parts[i]))}"${s ? ` data-s="${s}"` : ""}>${esc(parts[i])}</span>` : esc(parts[i]);
+    }
+    const cls = [f & 1 && "wj", f & 2 && "add", f & 4 && "nd"].filter(Boolean).join(" ");
+    h += cls ? `<span class="${cls}">${inner}</span>` : inner;
+    if (s && prefs.strongs && ver.strong) h += `<sup class="sn" data-s="${s}" role="button" tabindex="0">${s}</sup>`;
+  }
+  return h;
+}
+
+/* ---- Scripture card text panel (uses the same Bible files) ---- */
+const bhSlug = b => b === "Song of Solomon" ? "songs" : b === "Psalms" ? "psalms" : b.toLowerCase().replace(/ /g, "_");
+async function cardVersions(book) { const idx = await getIndex(); return VERSIONS.filter(v => hasBook(idx, v.id, book)); }
+async function fillText(card, v) {
+  const box = card.querySelector(".tbox"); if (!box) return;
+  const slug = bhSlug(v.book), ch = v.chapter;
+  const links = `<div class="bh"><button type="button" class="link" data-act="reader" style="padding-left:0">Open in the Reader</button><span class="meta">Bible Hub:</span>
+    <a href="https://biblehub.com/geneva/${slug}/${ch}.htm" target="_blank" rel="noopener">Geneva 1587 ↗</a>
+    <a href="https://biblehub.com/tyndale/${slug}/${ch}.htm" target="_blank" rel="noopener">Tyndale 1526 ↗</a>
+    ${v.verse ? `<a href="https://biblehub.com/${slug}/${ch}-${v.verse}.htm" target="_blank" rel="noopener">Every translation of v. ${v.verse} ↗</a>` : ""}</div>`;
+  let html, seg = "";
+  try {
+    const avail = await cardVersions(v.book);
+    if (!avail.length) throw 0;
+    const pick = ui.openTxt[v.id] !== true && VMAP[ui.openTxt[v.id]] && avail.some(x => x.id === ui.openTxt[v.id]) ? ui.openTxt[v.id]
+      : (prefs.versions.find(id => avail.some(x => x.id === id && !x.orig)) || avail[0].id);
+    seg = `<div class="seg" role="group" aria-label="Bible">${avail.map(x => `<button type="button" data-tr="${x.id}" aria-pressed="${x.id === pick}">${esc(x.name)}</button>`).join("")}</div>`;
+    box.innerHTML = seg + `<p class="meta">Loading…</p>` + links;
+    const data = await loadBible(pick, v.book), verses = data.c[ch];
+    if (!verses) html = `<p class="meta">${esc(v.book)} ${esc(ch)} isn’t in this Bible.</p>`;
+    else {
+      const a = v.verse || 1, b = v.verse ? Math.max(v.verse, v.verseEnd || v.verse) : verses.length - 1, out = [];
+      for (let n = a; n <= Math.min(b, verses.length - 1); n++) if (verses[n]) out.push(`<sup>${n}</sup>${esc(plainOf(verses[n]))}`);
+      html = out.length ? `<p class="vt" dir="${VMAP[pick].rtl ? "rtl" : "auto"}">${out.join(" ")}</p><p class="hint">${esc(VMAP[pick].full)} (${esc(VMAP[pick].src)}).</p>` : `<p class="meta">No verse ${esc(a)} in this Bible’s ${esc(v.book)} ${esc(ch)} (numbering can differ between Bibles).</p>`;
+    }
+  } catch { html = `<p class="meta">Couldn’t load the text. Check your connection and open it again.</p>`; }
+  if (card.isConnected) box.innerHTML = seg + html + links;
+}
+
+/* ---- Find everywhere: every verse in a whole Bible with the same Strong's number or the same spelling ---- */
+const BOOK_NAMES = BOOKS.flatMap(([, bs]) => bs.map(b => b[0]));
+const Finder = {
+  q: null, hits: [], i: -1, mode: "strong", ver: "kjv", run: 0, searchText: true, view: "list",
+  vers() { // Bibles that can answer this search, minus hidden ones
+    return VERSIONS.filter(v => !prefs.hidden.includes(v.id) && (this.mode !== "strong" || v.strong));
+  },
+  start(q) {
+    this.q = q; this.mode = q.phrase ? "phrase" : q.s ? "strong" : "text";
+    if (q.phrase) { const words = normWord(q.text).split(/[^\p{L}\p{M}'’]+/u).filter(Boolean); q.norm = " " + words.join(" ") + " ";
+      q.re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^\\p{L}\\p{M}]+"), "giu"); }
+    const ok = this.vers().map(v => v.id);
+    this.ver = ok.includes(q.ver) ? q.ver : this.mode === "strong" && q.s[0] === "H" && !ok.includes("kjv") && ok.includes("wlc") ? "wlc" : ok.includes("kjv") ? "kjv" : ok[0];
+    this.search();
+  },
+  match(toks) {
+    if (toks == null) return 0;
+    if (this.mode === "phrase") { const t = " " + normWord(plainOf(toks)).split(/[^\p{L}\p{M}'’]+/u).filter(Boolean).join(" ") + " "; let n = 0, i = 0; while ((i = t.indexOf(this.q.norm, i)) >= 0) { n++; i += this.q.norm.length - 1; } return n; }
+    if (typeof toks === "string") toks = [toks]; let n = 0;
+    for (const tk of toks) {
+      if (this.mode === "strong") { if (typeof tk !== "string" && tk[1] === this.q.s) n++; }
+      else { const parts = clean(typeof tk === "string" ? tk : tk[0]).split(WORD); for (let i = 1; i < parts.length; i += 2) if (normWord(parts[i]) === this.q.t) n++; }
+    }
+    return n;
+  },
+  snippet(toks) {
+    if (toks == null) return "";
+    if (this.mode === "phrase") { const t = plainOf(toks); let h = "", last = 0; this.q.re.lastIndex = 0;
+      for (const m of t.matchAll(this.q.re)) { h += esc(t.slice(last, m.index)) + `<mark>${esc(m[0])}</mark>`; last = m.index + m[0].length; } return h + esc(t.slice(last)); }
+    if (typeof toks === "string") toks = [toks]; let h = "";
+    for (const tk of toks) {
+      const [t, s] = typeof tk === "string" ? [tk, 0] : [tk[0], tk[1]];
+      if (this.mode === "strong") { h += s === this.q.s ? `<mark>${esc(clean(t))}</mark>` : esc(clean(t)); continue; }
+      const parts = clean(t).split(WORD); for (let i = 0; i < parts.length; i++) h += i % 2 && normWord(parts[i]) === this.q.t ? `<mark>${esc(parts[i])}</mark>` : esc(parts[i]);
+    }
+    return h;
+  },
+  async search() {
+    const el = $("#finder"); if (!el) return; el.hidden = false; el.classList.remove("mini");
+    const run = ++this.run, q = this.q, V = VMAP[this.ver];
+    this.hits = []; this.i = -1; this.shell(`Searching ${esc(V ? V.name : "")}…`);
+    let idx; try { idx = await getIndex(); } catch { this.shell("Couldn’t load the Bibles."); return; }
+    const files = [...new Set(Object.values(idx[this.ver] || {}))];
+    for (let f = 0; f < files.length; f++) {
+      let pack; try { pack = await loadPack(files[f]); } catch { if (run === this.run) this.shell("Couldn’t load part of this Bible. Check your connection and try again."); return; }
+      if (run !== this.run) return;
+      for (const key of Object.keys(pack.b).sort()) {
+        const book = BOOK_NAMES[+key - 1], chs = pack.b[key]; if (!book || !chs) continue;
+        for (let c = 1; c < chs.length; c++) { const vs = chs[c]; if (!vs) continue;
+          for (let v = 0; v < vs.length; v++) { const n = this.match(vs[v]); if (n) this.hits.push({book, ch: c, v: String(v), n, toks: vs[v]}); } }
+      }
+      $("#fCount").textContent = `Searching… ${this.hits.length} so far`;
+    }
+    this.hits.sort((a, b) => ORDER[a.book] - ORDER[b.book] || a.ch - b.ch || +a.v - +b.v);
+    if (this.view === "cmp") this.compare(); else this.list();
+  },
+  shell(msg) {
+    const q = this.q, opt = (v, l) => `<option value="${v}"${this.mode === v ? " selected" : ""}>${esc(l)}</option>`;
+    $("#finder").innerHTML = `<div class="fh"><div class="ch"><b>${q.phrase ? "Search" : "Find"} “${esc(q.text || q.s)}”${q.phrase ? "" : " everywhere"}</b><button type="button" class="link" data-f="close">Close</button></div>
+      <div class="row2"><select id="fMode" aria-label="Match by"${q.phrase ? " hidden" : ""}>${q.s ? opt("strong", `Same Strong’s ${q.s}`) : ""}${q.t ? opt("text", `Same spelling “${q.text || q.t}”`) : ""}</select>
+      <select id="fVer" aria-label="Search in">${this.vers().map(v => `<option value="${v.id}"${v.id === this.ver ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</select></div>
+      ${q.phrase ? "" : `<div class="seg" role="group" aria-label="Show" style="margin:8px 0 0;width:100%"><button type="button" data-fv="list" aria-pressed="${this.view !== "cmp"}" style="flex:1">Verses</button><button type="button" data-fv="cmp" aria-pressed="${this.view === "cmp"}" style="flex:1">Each Bible’s wording</button></div>`}
+      <p class="meta" id="fCount" style="margin:8px 0 0">${msg}</p></div>
+      <div class="fl" id="fList"></div>
+      <div class="fm"><button type="button" data-f="prev" aria-label="Previous">‹</button><span class="pos" id="fPos"></span><button type="button" data-f="next" aria-label="Next">›</button><button type="button" data-f="list">List</button><button type="button" class="link" data-f="close" aria-label="Close">✕</button></div>`;
+    this.bind();
+  },
+  list() {
+    const by = {}; for (let i = 0; i < this.hits.length; i++) (by[this.hits[i].book] ??= []).push(i);
+    const books = Object.keys(by), total = this.hits.reduce((a, h) => a + h.n, 0), V = VMAP[this.ver];
+    $("#fCount").textContent = this.hits.length ? `${this.hits.length} verse${this.hits.length === 1 ? "" : "s"} in ${books.length} book${books.length === 1 ? "" : "s"} of the ${V.name} (${total} time${total === 1 ? "" : "s"}). Tap one to go there.` : `Not found in the ${V.name}. Try the other match or another Bible.`;
+    $("#fList").innerHTML = books.map(b => `<details data-book="${esc(b)}"${books.length <= 3 ? " open" : ""}><summary>${esc(b)} <span class="meta">${by[b].length}</span></summary><div></div></details>`).join("");
+    const fill = d => { const box = d.querySelector("div"); if (box.childElementCount) return;
+      box.innerHTML = by[d.dataset.book].map(i => { const h = this.hits[i]; return `<button type="button" class="hit${i === this.i ? " cur" : ""}" data-i="${i}"><b>${esc(h.book)} ${h.ch}:${h.v === "0" ? "title" : h.v}</b>${this.snippet(h.toks)}</button>`; }).join(""); };
+    for (const d of $("#fList").querySelectorAll("details")) { if (d.open) fill(d); d.addEventListener("toggle", () => d.open && fill(d)); }
+  },
+  /* "Each Bible's wording": the same original word (by Strong's number, i.e. by its place in the verse) as every ticked Bible words it.
+     Bibles with Strong's numbers are exact; for the others the app guesses the word whose spelling is closest to those renderings (marked ≈). */
+  async compare() {
+    const run = this.run, MAX = 300, hits = this.hits.slice(0, MAX), list = $("#fList");
+    const bibles = prefs.versions.filter(id => VMAP[id] && !prefs.hidden.includes(id));
+    if (!hits.length) { list.innerHTML = ""; return; }
+    list.innerHTML = `<p class="meta">Comparing ${hits.length} verse${hits.length === 1 ? "" : "s"} in ${bibles.length} Bibles…</p>`;
+    const words = toks => { const out = []; for (const tk of (typeof toks === "string" ? [toks] : toks || [])) { const [t, s] = typeof tk === "string" ? [tk, 0] : [tk[0], tk[1]]; const parts = clean(t).split(WORD); for (let i = 1; i < parts.length; i += 2) out.push([parts[i], s]); } return out; };
+    const skel = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "").replace(/y/g, "i").replace(/v/g, "u").replace(/j/g, "i").replace(/(.)\1+/g, "$1").replace(/e$/, "");
+    const dist = (a, b) => { const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; };
+    const STOP = new Set("the a an of to and in for unto into on upon with by from at as is be was were it its his her their thee thy thou ye you your he she they them him this that which who whom shall will not no but or so all also even".split(" "));
+    const tidy = ws => { const u = [...new Set(ws.map(w => w.toLowerCase()))], k = u.filter(w => !STOP.has(w)); return k.length ? k : u; };
+    const rows = [], tally = Object.fromEntries(bibles.map(id => [id, {}]));
+    for (let k = 0; k < hits.length; k++) {
+      const h = hits[k], src = words(h.toks), S = new Set(this.mode === "strong" ? [this.q.s] : src.filter(([w, s]) => s && normWord(w) === this.q.t).map(([, s]) => s));
+      const got = {}, exactWords = [];
+      for (const id of bibles) { let vs; try { vs = (await loadBible(id, h.book)).c?.[h.ch]?.[h.v]; } catch { vs = null; } if (run !== this.run) return;
+        if (!vs) { got[id] = null; continue; }
+        if (VMAP[id].strong && S.size) { const w = words(vs).filter(([, s]) => S.has(s)).map(([w]) => w); got[id] = {w: tidy(w), exact: true}; exactWords.push(...got[id].w); }
+        else if (!VMAP[id].strong && !S.size && this.mode === "text") { const w = words(vs).filter(([w]) => normWord(w) === this.q.t).map(([w]) => w); got[id] = {w: tidy(w), exact: true}; exactWords.push(...got[id].w); }
+        else got[id] = {vs}; }
+      const targets = [...new Set(exactWords.concat(this.mode === "text" ? [this.q.text] : []).filter(w => !STOP.has(w.toLowerCase())).map(skel).filter(t => t.length >= 3))];
+      for (const id of bibles) { const g = got[id]; if (!g || !g.vs) continue;
+        if (VMAP[id].orig || !targets.length) { got[id] = {w: [], guess: true}; continue; }
+        let best = [], bd = 9; for (const [w] of words(g.vs)) { const k2 = skel(w); if (k2.length < 3 || STOP.has(w.toLowerCase())) continue;
+          for (const t of targets) { const lim = Math.max(1, Math.floor(Math.max(t.length, k2.length) / 4)), dd = dist(k2, t); if (dd <= lim && dd < bd) { bd = dd; best = [w]; } else if (dd <= lim && dd === bd && !best.includes(w)) best.push(w); } }
+        got[id] = {w: tidy(best), guess: true}; }
+      for (const id of bibles) { const g = got[id]; if (!g || !g.w.length) continue; const key = g.w.map(w => w.toLowerCase()).join(" "); tally[id][key] = (tally[id][key] || 0) + 1; }
+      rows.push([k, h, got]);
+      if (k % 25 === 24) { list.firstElementChild.textContent = `Comparing… ${k + 1} of ${hits.length}`; await new Promise(r => setTimeout(r)); if (run !== this.run) return; }
+    }
+    const summary = bibles.map(id => { const t = Object.entries(tally[id]).sort((a, b) => b[1] - a[1]); if (!t.length) return "";
+      return `<div style="margin:4px 0"><b>${esc(VMAP[id].name)}</b>${VMAP[id].strong || this.mode === "text" && !VMAP[id].strong ? "" : " <span class=\"meta\">≈</span>"} ${t.slice(0, 8).map(([w, n]) => `${esc(w)} <span class="meta">${n}</span>`).join(" · ")}${t.length > 8 ? ` <span class="meta">+${t.length - 8} more</span>` : ""}</div>`; }).join("");
+    const cellOf = (id, g) => !g ? `<span class="meta">—</span>` : g.w.length ? `${g.guess ? `<span class="meta">≈</span> ` : ""}<mark>${esc(g.w.join(" "))}</mark>` : `<span class="meta">${g.guess ? "?" : "not in this verse"}</span>`;
+    list.innerHTML = `<div class="sec" style="margin-top:8px"><b>How each Bible words it</b>${summary}<p class="hint">≈ = best guess by spelling (that Bible has no Strong’s numbers). ? = no close match found.</p></div>
+      ${this.hits.length > MAX ? `<p class="hint">Showing the first ${MAX} of ${this.hits.length} verses.</p>` : ""}
+      ${rows.map(([k, h, got]) => `<button type="button" class="hit${k === this.i ? " cur" : ""}" data-gi="${k}"><b>${esc(h.book)} ${h.ch}:${h.v === "0" ? "title" : h.v}</b>${bibles.map(id => `<span style="display:inline-block;margin-right:10px"><span class="meta">${esc(VMAP[id].name)}</span> ${cellOf(id, got[id])}</span>`).join("")}</button>`).join("")}`;
+  },
+  bind() {
+    const el = $("#finder");
+    el.onclick = e => { const h = e.target.closest(".hit,[data-gi]"); if (h) { this.go(+(h.dataset.i ?? h.dataset.gi)); return; }
+      const fv = e.target.closest("[data-fv]")?.dataset.fv; if (fv) { this.view = fv; for (const b of el.querySelectorAll("[data-fv]")) b.setAttribute("aria-pressed", b.dataset.fv === fv); if (this.hits.length || fv === "list") fv === "cmp" ? this.compare() : this.list(); return; }
+      const f = e.target.closest("[data-f]")?.dataset.f; if (!f) return;
+      if (f === "close") { el.hidden = true; this.run++; }
+      if (f === "list") { el.classList.remove("mini"); for (const c of el.querySelectorAll(".hit.cur")) c.classList.remove("cur"); const cur = el.querySelector(`.hit[data-i="${this.i}"],.hit[data-gi="${this.i}"]`);
+        if (!cur && this.hits[this.i]) { const d = el.querySelector(`details[data-book="${CSS.escape(this.hits[this.i].book)}"]`); if (d) d.open = true; }
+        setTimeout(() => { const c = el.querySelector(`.hit[data-i="${this.i}"],.hit[data-gi="${this.i}"]`); if (c) { c.classList.add("cur"); c.scrollIntoView({block: "center"}); } }, 0); }
+      if (f === "prev" && this.i > 0) this.go(this.i - 1);
+      if (f === "next" && this.i < this.hits.length - 1) this.go(this.i + 1); };
+    el.onchange = e => { if (e.target.id === "fMode") { this.mode = e.target.value; if (!this.vers().some(v => v.id === this.ver)) this.ver = this.vers()[0]?.id; this.search(); }
+      if (e.target.id === "fVer") { this.ver = e.target.value; this.search(); } };
+  },
+  go(i) {
+    const h = this.hits[i]; if (!h) return; this.i = i;
+    READER.go(h.book, h.ch);
+    // show the word highlighted in that verse, the way a tap would
+    sel.at = h.v; sel.verse = null; sel.ver = this.ver; sel.wordText = this.q.text || this.q.s;
+    sel.word = this.mode === "text" || (this.mode === "phrase" && !/\s/.test(this.q.text.trim())) ? this.q.t : null; sel.strong = this.mode === "strong" ? this.q.s : null;
+    if (this.mode === "phrase" && !sel.word) { sel.word = null; sel.verse = h.v; sel.at = null; }
+    const el = $("#finder"); el.classList.add("mini"); $("#fPos").textContent = `${h.book} ${h.ch}:${h.v === "0" ? "title" : h.v} · ${i + 1} of ${this.hits.length}`;
+  }
+};
+
+/* ---- A verse everywhere: cross-references (OpenBible.info, CC BY) and verses with the same or similar wording ---- */
+const xrefCache = {};
+const loadXref = n => xrefCache[n] ??= fetch(`xref/${String(n).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete xrefCache[n]; throw e; });
+const VerseFinder = {
+  q: null, mode: "xref", ver: "kjv", hits: [], i: -1, run: 0, shown: 40,
+  start(book, ch, v, mode) {
+    this.q = {book, ch: +ch, v: String(v)}; this.mode = mode || this.mode;
+    const ok = BIBLES.filter(x => !prefs.hidden.includes(x.id)).map(x => x.id), pref = prefs.layout === "single" ? prefs.one : prefs.versions[0];
+    this.ver = ok.includes(this.ver) && prefs.versions.includes(this.ver) ? this.ver : ok.includes(pref) ? pref : ok[0];
+    this.search();
+  },
+  ref: h => `${h.book} ${h.ch}:${h.v === "0" ? "title" : h.v}${h.end ? "–" + h.end : ""}`,
+  shell(msg) {
+    const q = this.q, seg = (k, l) => `<button type="button" data-vm="${k}" aria-pressed="${this.mode === k}" style="flex:1">${l}</button>`;
+    $("#finder").innerHTML = `<div class="fh"><div class="ch"><b>${esc(this.ref(q))}</b><button type="button" class="link" data-f="close">Close</button></div>
+      <div class="seg" role="group" style="margin:8px 0 0;width:100%">${seg("xref", "Cross-references")}${seg("similar", "Similar wording")}</div>
+      <div class="row2"><select id="vfVer" aria-label="Bible">${BIBLES.filter(v => !prefs.hidden.includes(v.id)).map(v => `<option value="${v.id}"${v.id === this.ver ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</select></div>
+      <p class="meta" id="fCount" style="margin:8px 0 0">${msg}</p></div><div class="fl" id="fList"></div>
+      <div class="fm"><button type="button" data-f="prev" aria-label="Previous">‹</button><span class="pos" id="fPos"></span><button type="button" data-f="next" aria-label="Next">›</button><button type="button" data-f="list">List</button><button type="button" class="link" data-f="close" aria-label="Close">✕</button></div>`;
+    const el = $("#finder");
+    el.onclick = e => { const h = e.target.closest(".hit"); if (h) { this.go(+h.dataset.i); return; }
+      const m = e.target.closest("[data-vm]")?.dataset.vm; if (m) { this.mode = m; this.search(); return; }
+      if (e.target.closest("[data-more]")) { this.shown += 40; this.list(); return; }
+      const f = e.target.closest("[data-f]")?.dataset.f; if (!f) return;
+      if (f === "close") { el.hidden = true; this.run++; }
+      if (f === "list") { el.classList.remove("mini"); setTimeout(() => el.querySelector(`.hit[data-i="${this.i}"]`)?.scrollIntoView({block: "center"}), 0); }
+      if (f === "prev" && this.i > 0) this.go(this.i - 1);
+      if (f === "next" && this.i < this.hits.length - 1) this.go(this.i + 1); };
+    el.onchange = e => { if (e.target.id === "vfVer") { this.ver = e.target.value; this.search(); } };
+  },
+  async search() {
+    const el = $("#finder"); if (!el) return; el.hidden = false; el.classList.remove("mini");
+    const run = ++this.run; this.hits = []; this.i = -1; this.shown = 40;
+    this.shell(this.mode === "xref" ? "Loading cross-references…" : `Comparing with every verse in the ${esc(VMAP[this.ver].name)}…`);
+    try { this.mode === "xref" ? await this.xrefs(run) : await this.similar(run); } catch (e) { console.warn(e); if (run === this.run) $("#fCount").textContent = "Couldn’t load that. Check your connection and try again."; return; }
+    if (run === this.run) this.list();
+  },
+  async xrefs(run) {
+    const q = this.q, n = ORDER[q.book] + 1;
+    if (n > 66) { this.note = "Cross-references cover the 66 books of the Protestant canon."; return; }
+    const d = await loadXref(n), raw = (d[`${q.ch}:${q.v}`] || "").split(";").filter(Boolean);
+    for (const r of raw) { const [ref, votes] = r.split("~"), [a, b] = ref.split("-"), [bk, c, v] = a.split(".").map(Number), book = BOOK_NAMES[bk - 1];
+      let end = null; if (b) { const p = b.split(".").map(Number); end = p.length === 2 ? (p[0] === c ? `${p[1]}` : `${p[0]}:${p[1]}`) : `${BOOK_NAMES[p[0] - 1]} ${p[1]}:${p[2]}`; }
+      this.hits.push({book, ch: c, v: String(v), end, endV: b && b.split(".").length === 2 && +b.split(".")[0] === c ? +b.split(".")[1] : null, votes: +votes}); }
+    this.note = `${this.hits.length} cross-references, most-agreed first. Source: OpenBible.info (CC BY).`;
+  },
+  async similar(run) {
+    const q = this.q, idx = await getIndex(), V = VMAP[this.ver], files = [...new Set(Object.values(idx[this.ver] || {}))];
+    const STOP = new Set("the a an of to and in for unto into on upon with by from at as is be was were it its his her their thee thy thou ye you your he she they them him this that which who whom shall will not no but or so all also even i me my we us our".split(" "));
+    const keys = toks => { const out = []; for (const tk of (typeof toks === "string" ? [toks] : toks || [])) { const [t, s] = typeof tk === "string" ? [tk, 0] : [tk[0], tk[1]];
+      if (V.strong && s) { out.push(s); continue; } const parts = clean(t).split(WORD); for (let i = 1; i < parts.length; i += 2) { const w = normWord(parts[i]); if (!STOP.has(w)) out.push(w); } } return out; };
+    const all = [], df = new Map(); let target = null;
+    for (const f of files) { const pack = await loadPack(f); if (run !== this.run) return;
+      for (const key of Object.keys(pack.b).sort()) { const book = BOOK_NAMES[+key - 1], chs = pack.b[key]; if (!book || !chs) continue;
+        for (let c = 1; c < chs.length; c++) { const vs = chs[c]; if (!vs) continue;
+          for (let v = 0; v < vs.length; v++) { if (!vs[v]) continue; const k = keys(vs[v]); const item = {book, ch: c, v: String(v), k, toks: vs[v]}; all.push(item);
+            for (const x of new Set(k)) df.set(x, (df.get(x) || 0) + 1);
+            if (book === q.book && c === q.ch && String(v) === q.v) target = item; } } } }
+    if (!target) { this.note = `${q.book} ${q.ch}:${q.v} isn’t in the ${V.name}.`; return; }
+    const N = all.length, idf = k => Math.log(N / (1 + (df.get(k) || 0)));
+    const T = new Set(target.k), TB = new Set(target.k.slice(1).map((x, i) => target.k[i] + " " + x));
+    const tw = [...T].reduce((a, k) => a + idf(k), 0) || 1;
+    for (const it of all) { if (it === target) continue; let su = 0, sb = 0; const U = new Set(it.k);
+      for (const k of U) if (T.has(k)) su += idf(k);
+      for (let i = 1; i < it.k.length; i++) if (TB.has(it.k[i - 1] + " " + it.k[i])) sb++;
+      const sim = (su + sb * 1.5) / (tw + Math.max(0, target.k.length - 1) * 1.5);
+      if (sb >= 2 && sim >= 0.3 || sim >= 0.5) this.hits.push({...it, sim, shared: T}); }
+    this.hits.sort((a, b) => b.sim - a.sim); this.hits = this.hits.slice(0, 100);
+    this.note = this.hits.length ? `${this.hits.length} verse${this.hits.length === 1 ? "" : "s"} in the ${V.name} with the same or similar wording${V.strong ? " (compared by the original words, through Strong’s numbers)" : ""}, closest first.` : `No other verse in the ${V.name} has wording close to this one.`;
+  },
+  async text(h) { // verse text (and the rest of a range) in the chosen Bible
+    try { const c = (await loadBible(this.ver, h.book)).c?.[h.ch]; if (!c) return null; const out = [c[+h.v]]; if (h.endV) for (let v = +h.v + 1; v <= h.endV && v < c.length; v++) out.push(c[v]); return out.filter(Boolean); } catch { return null; }
+  },
+  snippet(h, parts) {
+    if (!parts || !parts.length) return `<span class="meta">Not in the ${esc(VMAP[this.ver].name)}.</span>`;
+    if (!h.shared) return parts.map(p => esc(plainOf(p))).join(" ");
+    let out = ""; const V = VMAP[this.ver];
+    for (const tk of (typeof parts[0] === "string" ? [parts[0]] : parts[0])) { const [t, s] = typeof tk === "string" ? [tk, 0] : [tk[0], tk[1]];
+      if (V.strong && s) { out += h.shared.has(s) ? `<mark>${esc(clean(t))}</mark>` : esc(clean(t)); continue; }
+      const ps = clean(t).split(WORD); for (let i = 0; i < ps.length; i++) out += i % 2 && h.shared.has(normWord(ps[i])) ? `<mark>${esc(ps[i])}</mark>` : esc(ps[i]); }
+    return out;
+  },
+  async list() {
+    const run = this.run, list = $("#fList"); $("#fCount").textContent = this.note || "";
+    const show = this.hits.slice(0, this.shown);
+    const html = await Promise.all(show.map(async (h, i) => `<button type="button" class="hit" data-i="${i}"><b>${esc(this.ref(h))}</b>${h.sim ? `<span class="meta">${Math.round(h.sim * 100)}% · </span>` : ""}${this.snippet(h, h.toks ? [h.toks] : await this.text(h))}</button>`));
+    if (run !== this.run) return;
+    list.innerHTML = html.join("") + (this.hits.length > this.shown ? `<button type="button" class="go" data-more style="margin-top:8px">Show more (${this.hits.length - this.shown} left)</button>` : "");
+  },
+  go(i) {
+    const h = this.hits[i]; if (!h) return; this.i = i;
+    READER.go(h.book, h.ch, h.v);
+    $("#finder").classList.add("mini"); $("#fPos").textContent = `${this.ref(h)} · ${i + 1} of ${this.hits.length}`;
+  }
+};
+
+/* ---- Getting around: type a reference ("jn 3:16", "1 cor 13", "ps 23"), pick a book then a chapter, or a recent place ---- */
+const BOOK_ALIAS = {gn:"Genesis",ge:"Genesis",ex:"Exodus",lv:"Leviticus",nu:"Numbers",nm:"Numbers",dt:"Deuteronomy",js:"Joshua",jsh:"Joshua",jdg:"Judges",jg:"Judges",
+  ps:"Psalms",psa:"Psalms",psalm:"Psalms",pss:"Psalms",pr:"Proverbs",prv:"Proverbs",ec:"Ecclesiastes",ecc:"Ecclesiastes",qoh:"Ecclesiastes",so:"Song of Solomon",sos:"Song of Solomon",song:"Song of Solomon",songofsongs:"Song of Solomon",canticles:"Song of Solomon",
+  is:"Isaiah",jb:"Job",jl:"Joel",jon:"Jonah",jnh:"Jonah",ob:"Obadiah",na:"Nahum",hb:"Habakkuk",zp:"Zephaniah",hg:"Haggai",zc:"Zechariah",ml:"Malachi",
+  mt:"Matthew",mk:"Mark",mr:"Mark",lk:"Luke",jn:"John",jhn:"John",ac:"Acts",rm:"Romans",php:"Philippians",phil:"Philippians",phm:"Philemon",philem:"Philemon",
+  jas:"James",jm:"James",jud:"Jude",jd:"Jude",rv:"Revelation",re:"Revelation",revelations:"Revelation",apocalypse:"Revelation",
+  sir:"Sirach",ecclesiasticus:"Sirach",wis:"Wisdom of Solomon",wisdom:"Wisdom of Solomon",tob:"Tobit",jdt:"Judith",bar:"Baruch",
+  "1jn":"1 John","2jn":"2 John","3jn":"3 John","1jhn":"1 John","2jhn":"2 John","3jhn":"3 John","1mac":"1 Maccabees","2mac":"2 Maccabees","3mac":"3 Maccabees","4mac":"4 Maccabees",
+  "1esd":"1 Esdras","2esd":"2 Esdras",enoch:"1 Enoch",en:"1 Enoch","1en":"1 Enoch",jub:"Jubilees",did:"Didache",teaching:"Didache","1clem":"1 Clement","2clem":"2 Clement",clement:"1 Clement",
+  barn:"Epistle of Barnabas",barnabas:"Epistle of Barnabas",polycarp:"Polycarp to the Philippians",pol:"Polycarp to the Philippians",martyrdom:"Martyrdom of Polycarp",mpol:"Martyrdom of Polycarp",
+  hermas:"Shepherd of Hermas: Visions",shepherd:"Shepherd of Hermas: Visions",visions:"Shepherd of Hermas: Visions",mandates:"Shepherd of Hermas: Mandates",commandments:"Shepherd of Hermas: Mandates",
+  similitudes:"Shepherd of Hermas: Similitudes",parables:"Shepherd of Hermas: Similitudes",diognetus:"Letter to Diognetus",diog:"Letter to Diognetus",
+  creed:"Apostles' Creed",apostlescreed:"Apostles' Creed",nicene:"Nicene Creed (381)",nicenecreed:"Nicene Creed (381)",athanasian:"Athanasian Creed",chalcedon:"Chalcedonian Definition"};
+const bookKey = t => t.toLowerCase().replace(/^(i{1,3}|iv)\s+/, m => ({i: "1", ii: "2", iii: "3", iv: "4"})[m.trim()]).replace(/^(first|second|third)\s+/, m => ({first: "1", second: "2", third: "3"})[m.trim()]).replace(/[\s.'’:()]/g, "");
+function findBooks(t) { // books whose name starts with what was typed, best first
+  const k = bookKey(t); if (!k) return [];
+  if (BOOK_ALIAS[k]) return [BOOK_ALIAS[k]];
+  const exact = BOOK_NAMES.filter(b => bookKey(b) === k); if (exact.length) return exact;
+  const pre = BOOK_NAMES.filter(b => bookKey(b).startsWith(k)); if (pre.length || k.length < 4) return pre;
+  return BOOK_NAMES.filter(b => bookKey(b).includes(k)); // "hermas", "nicene", "maccabees"
+}
+function parseRef(q) {
+  const m = /^\s*((?:[1-4]|i{1,3}|iv|first|second|third)?\s*[a-z][a-z .]*?)\s*(?:(\d{1,3})(?:\s*[:.\s]\s*(\d{1,3}))?)?\s*$/i.exec(q || "");
+  if (!m) return null; const books = findBooks(m[1]); if (!books.length) return null;
+  const book = books[0];
+  if (CHAPS[book] === 1) return {book, ch: 1, v: m[3] ? +m[3] : m[2] ? +m[2] : null}; // "jude 5" means verse 5
+  const ch = m[2] ? +m[2] : 0;
+  if (ch > CHAPS[book]) return {book, bad: `${book} has ${CHAPS[book]} chapters.`};
+  return {book, ch, v: m[3] ? +m[3] : null};
+}
+const Nav = {
+  view: "books", book: null,
+  open(view) { const md = $("#modal"); md.hidden = false; this.view = view || "books"; this.book = null;
+    md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Go to" class="navd"><div class="ch"><h2 style="margin:0">Go to or search</h2><button type="button" class="link" data-n="x">Close</button></div>
+      <input id="nQ" type="search" autocomplete="off" enterkeyhint="go" placeholder="Reference or words: jn 3:16, ps 23, bread of life" aria-label="Type a reference or words to search" style="margin-top:10px">
+      <div id="nHint"></div><div id="nBody"></div></div>`;
+    md.onclick = e => { if (e.target === md) this.close(); const b = e.target.closest("[data-n]"); if (!b) return; const n = b.dataset.n;
+      if (n === "x") this.close(); if (n === "books") { this.book = null; this.draw(); }
+      if (n === "book") { const bk = b.dataset.b; if (CHAPS[bk] === 1) this.to(bk, 1); else { this.book = bk; this.draw(); } }
+      if (n === "ch") this.to(this.book, +b.dataset.c);
+      if (n === "go") this.to(b.dataset.b, +b.dataset.c, b.dataset.v ? +b.dataset.v : null);
+      if (n === "find") { this.close(); Finder.start({t: normWord(b.dataset.q), s: null, text: b.dataset.q, ver: prefs.one || prefs.versions[0], phrase: true}); } };
+    const q = $("#nQ"); q.oninput = () => this.draw(); q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); md.querySelector("[data-n=go], [data-n=find]")?.click(); } if (e.key === "Escape") this.close(); };
+    this.draw(); if (matchMedia("(pointer:fine)").matches) q.focus();
+  },
+  close() { $("#modal").hidden = true; $("#modal").onclick = null; },
+  to(book, ch, v) { this.close(); if (location.hash.slice(1) !== "read") location.hash = "read"; READER.go(book, ch, v || null); },
+  draw() {
+    const q = $("#nQ").value.trim(), hint = $("#nHint"), body = $("#nBody");
+    const books = BOOKS.map(([sec, bs]) => [sec, bs.map(b => b[0])]);
+    if (q) { // typing: offer the reference, and narrow the book list
+      const r = parseRef(q), list = findBooks(q.replace(/\s*\d.*$/, "")) ;
+      hint.innerHTML = r && r.bad ? `<p class="hint bad">${esc(r.bad)}</p>`
+        : r && r.ch ? `<button type="button" class="pri go" data-n="go" data-b="${esc(r.book)}" data-c="${r.ch}" data-v="${r.v || ""}">Go to ${esc(r.book)} ${r.ch}${r.v ? ":" + r.v : ""}</button>`
+        : r && /^[a-z’' ]{3,}$/i.test(q) ? `<button type="button" class="go" data-n="find" data-q="${esc(q)}">Search the Bible for “${esc(q)}”</button>`
+        : !r && q.length > 1 ? `<button type="button" class="pri go" data-n="find" data-q="${esc(q)}">Search the Bible for “${esc(q)}”</button>` : "";
+      if (!this.book) { body.innerHTML = list.length ? `<h3>Books</h3><div class="bgrid">${list.map(b => `<button type="button" data-n="book" data-b="${esc(b)}">${esc(b)}</button>`).join("")}</div>` : ""; return; }
+    } else hint.innerHTML = "";
+    if (this.book) {
+      const n = CHAPS[this.book];
+      body.innerHTML = `<div class="ch" style="margin-top:12px"><button type="button" class="link" data-n="books">‹ All books</button><b>${esc(this.book)}</b></div>
+        <div class="cgrid" style="margin-top:8px">${Array.from({length: n}, (_, i) => `<button type="button" data-n="ch" data-c="${i + 1}"${this.book === prefs.book && i + 1 === prefs.chapter ? ' class="cur"' : ""}>${i + 1}</button>`).join("")}</div>`;
+      return;
+    }
+    const rec = (prefs.recent || []).filter(r => r !== `${prefs.book}|${prefs.chapter}`);
+    body.innerHTML = (rec.length ? `<h3>Recent</h3><div class="recent">${rec.map(r => { const [b, c] = r.split("|"); return `<button type="button" data-n="go" data-b="${esc(b)}" data-c="${c}">${esc(b)} ${c}</button>`; }).join("")}</div>` : "")
+      + books.map(([sec, bs], i) => { const grid = `<div class="bgrid">${bs.map(b => `<button type="button" data-n="book" data-b="${esc(b)}"${b === prefs.book ? ' class="cur"' : ""}>${esc(b)}</button>`).join("")}</div>`;
+        return i < 2 ? `<h3>${esc(sec)}</h3>${grid}` : `<details style="margin-top:14px"${bs.includes(prefs.book) ? " open" : ""}><summary class="meta" style="cursor:pointer;font-weight:600">${esc(sec)}</summary>${grid}</details>`; }).join("");
+  }
+};
+
+/* ---- Word study from the built-in Strong's dictionary: definition, root chain, word family, ready-made Words entries ---- */
+const engLinks = w => { w = String(w || "").trim().toLowerCase(); if (!/^[a-z][a-z' -]*$/.test(w)) return "";
+  return `<a href="https://www.etymonline.com/word/${encodeURIComponent(w)}" target="_blank" rel="noopener">Etymonline: “${esc(w)}” ↗</a><a href="https://webstersdictionary1828.com/Dictionary/${encodeURIComponent(w)}" target="_blank" rel="noopener">Webster’s 1828 ↗</a>`; };
+const WordInfo = {
+  refOf: e => { const m = /\b([HG]\d{1,5})\b/.exec((e && e.d) || ""); return m ? m[1] : null; },
+  gloss: e => String(e && (e.s || e.k) || "").split(/[;:,(]/)[0].trim(),
+  async chain(s) { // the word, then what it comes from, and so on down to a root
+    const out = [], seen = new Set(); let cur = s;
+    let how = "";
+    while (cur && !seen.has(cur) && out.length < 6) { seen.add(cur); const e = await lexEntry(cur).catch(() => null); if (!e) break; out.push({s: cur, e, how}); cur = this.refOf(e);
+      const d = String(e.d || ""), i = cur ? d.indexOf(cur) : -1; how = i >= 0 && /compare[^;]*$/i.test(d.slice(0, i)) ? "related to" : "from"; }
+    return out;
+  },
+  famIdx: null,
+  async family(s) { // other words whose derivation names this word
+    if (!this.famIdx) { const idx = new Map(), files = [...Array(9)].map((_, i) => "H" + i).concat([...Array(6)].map((_, i) => "G" + i));
+      for (const f of files) { const d = await (lexCache[f] ??= fetch(`lex/${f}.json`).then(r => r.json())); for (const [k, e] of Object.entries(d)) for (const m of String(e.d || "").matchAll(/\b([HG]\d{1,5})\b/g)) { if (!idx.has(m[1])) idx.set(m[1], []); if (!idx.get(m[1]).includes(k)) idx.get(m[1]).push(k); } }
+      this.famIdx = idx; }
+    return (this.famIdx.get(s) || []).filter(k => k !== s);
+  },
+  chainText(ch) {
+    return ch.map(({s, e, how}, i) => `${i ? `← ${how} ` : ""}${e.l} (${e.x}${e.p ? ", " + e.p : ""}) ${s}${i ? ": " + this.gloss(e) : ""}${/primitive/i.test(e.d || "") ? " · a primitive root" : ""}`).join("\n")
+      + (ch.length && !this.refOf(ch[ch.length - 1].e) && ch[ch.length - 1].e.d && !/primitive/i.test(ch[ch.length - 1].e.d) ? `\n(${ch[ch.length - 1].e.d.replace(/;$/, "")})` : "");
+  },
+  async entry(s, wordText, ref) {
+    const ch = await this.chain(s), e = ch[0]?.e; if (!e) return null;
+    const heb = s[0] === "H", aram = /aramaic/i.test(e.d || ""), eng = /[a-z]/i.test(wordText || "") ? wordText.trim() : this.gloss({s: e.k});
+    return {word: eng, lang: heb ? (aram ? "Aramaic" : "Hebrew") : "Greek", strongs: s, original: e.l || "", translit: [e.x, e.p].filter(Boolean).join(" · "),
+      context: ref || "", definitions: [e.s, e.k ? "KJV translates it as: " + e.k : ""].filter(Boolean).join("\n"),
+      etymology: this.chainText(ch)};
+  },
+  /* From the reader: open the Words form already filled in. Each save is its own entry (the same word can mean different things in
+     different verses); the Words tab groups entries of the same word together. */
+  async save(s, wordText, ref, verseText) {
+    const v = await this.entry(s, wordText, ref); if (!v) { toast("No dictionary entry for " + s); return; }
+    v.verse = verseText || ""; openForm("words", v);
+  },
+  async saveDirect(s, wordText, ref) {
+    const v = await this.entry(s, wordText, ref); if (!v) { toast("No dictionary entry for " + s); return; }
+    const old = (Store.data.words || []).find(w => (w.strongs || "").toUpperCase() === s.toUpperCase()), now = Date.now();
+    let item;
+    if (old) { const ctx = String(old.context || "").split(/\s*;\s*/).filter(Boolean); if (ref && !ctx.includes(ref)) ctx.push(ref); item = {...old, context: ctx.join("; "), updated: now};
+      for (const k of ["original", "translit", "definitions", "etymology"]) if (!item[k]) item[k] = v[k]; }
+    else item = {...v, id: uid(), notes: "", tags: [], created: now, updated: now};
+    try { await Store.save("words", item); toast(old ? `Added ${ref} to “${item.word || item.original}” in Words` : `Saved “${item.word || item.original}” to Words`, null, {label: "Open", fn: () => { ui.editing = null; location.hash = "words"; }}); }
+    catch { toast("Couldn’t save. Try again in a moment."); }
+  }
+};
+
+/* ---- Reader tab ---- */
+const sel = {word: null, strong: null, verse: null, at: null, wordText: ""};
+/* Saved highlights ("marks"): a colour on a whole verse, or on one word in a verse (shown in every Bible that has it).
+   Saved like entries: to the Claude account in the artifact, on the phone in the app, and in backups. */
+const MARK_COLORS = ["#ffe08a", "#c8f0c0", "#bfe3ff", "#ffc9d6", "#e9dcf5", "#ffd6a5"];
+const hash = t => { let h = 5381; for (const c of t) h = (h * 33 + c.codePointAt(0)) >>> 0; return h.toString(36); };
+const markId = (book, ch, v, word) => `mk-${ORDER[book]}-${ch}-${v}` + (word ? "-w" + hash(word.t + "|" + (word.s || "")) : "-v");
+const marksHere = () => (Store.data.marks || []).filter(m => m.book === prefs.book && +m.chapter === prefs.chapter);
+async function setMark(v, color, word) {
+  const id = markId(prefs.book, prefs.chapter, v, word), old = (Store.data.marks || []).find(m => m.id === id), now = Date.now();
+  const item = {id, book: prefs.book, chapter: prefs.chapter, verse: String(v), kind: word ? "word" : "verse", color, created: old?.created || now, updated: now};
+  if (word) Object.assign(item, {t: word.t, s: word.s || "", word: word.text || ""});
+  try { await Store.save("marks", item); } catch { toast("Couldn’t save that highlight. Try again in a moment."); }
+}
+async function clearMark(v, word) { try { await Store.remove("marks", markId(prefs.book, prefs.chapter, v, word)); } catch { toast("Couldn’t remove that highlight."); } }
+let readerData = {};
+function colorCtl(key, label) {
+  const val = prefs.colors[key];
+  return `<div class="cc" data-key="${key}"><span class="cl">${esc(label)}</span>
+    <div class="sw">${PRESETS.map(c => `<button type="button" class="swb${c === val ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="Use ${c}" title="${c}"></button>`).join("")}</div>
+    <label class="wheel" title="Color wheel"><input type="color" value="${toHex(val)}" aria-label="${esc(label)}: color wheel"><span style="background:${esc(val)}"></span></label>
+    <input type="text" class="hex" value="${esc(val)}" aria-label="${esc(label)}: color code" placeholder="#ffe08a" spellcheck="false" autocomplete="off"></div>`;
+}
+function readerCss() {
+  const r = $("#viewPane"); if (!r || !$("#reader")) return;
+  const c = prefs.colors;
+  r.style.setProperty("--hw", c.word); r.style.setProperty("--hs", c.strong); r.style.setProperty("--hv", c.verse);
+  r.style.setProperty("--red", c.red); r.style.setProperty("--sn", c.num); r.style.setProperty("--rsize", prefs.size + "px");
+  r.classList.toggle("nored", !prefs.red); r.classList.toggle("noital", !prefs.italics); r.classList.toggle("novn", !prefs.vnums);
+}
+function chk(k, label) { return `<label class="tg"><input type="checkbox" data-p="${k}"${prefs[k] ? " checked" : ""}> ${esc(label)}</label>`; }
+const READER = {
+  id: "read", label: "Reader", view: true,
+  mount() {
+    $("#viewPane").innerHTML = `<div id="reader">
+      <div class="rbar">
+        <button type="button" id="rPrev" aria-label="Previous chapter">‹</button>
+        <button type="button" class="rnav" id="rNav" aria-label="Choose a book and chapter"><span id="rRef"></span><span class="dd">▾</span></button>
+        <button type="button" id="rNext" aria-label="Next chapter">›</button>
+        <button type="button" id="rFind" aria-label="Search the Bible" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+        <div class="seg" role="group" aria-label="Layout">${[["side", "Columns"], ["stack", "Stacked"], ["single", "One Bible"]].map(([k, l]) => `<button type="button" data-lay="${k}" aria-pressed="${prefs.layout === k}">${l}</button>`).join("")}</div>
+      </div>
+      <div class="vtabs" id="rTabs" hidden></div>
+      <details class="opts" id="rBibles"><summary>Bibles <span class="meta" id="rCount"></span></summary>
+        <p class="hint" style="margin-top:0">Tick as many as you want. Columns appear in the order you tick them; untick and tick again to move one to the end.</p>
+        <div class="vlist">${BIBLES.filter(v => !prefs.hidden.includes(v.id)).map(v => `<label class="tg"><input type="checkbox" data-v="${v.id}"${prefs.versions.includes(v.id) ? " checked" : ""}> <b>${esc(v.name)}</b> <span class="meta">${esc(v.full)}${v.strong ? " · Strong’s" : ""}</span></label>`).join("")}</div>
+        <p class="hint">Apocrypha, Enoch, the early Church writings and the creeds are in the book list (▾ at the top). Their translations show up by themselves when you open one.</p>
+        <div class="acts"><button type="button" id="rManage">Show or hide Bibles…</button><button type="button" id="rHist">Translation history</button></div>
+      </details>
+      <details class="opts" id="rOpts"><summary>Display, highlighting &amp; colors</summary>
+        <div class="ogrid">
+          <div><h3>Show</h3>${chk("strongs", "Strong’s numbers")}${chk("red", "Words of Jesus in red (KJV)")}${chk("italics", "Added words in italics (KJV)")}${chk("vnums", "Verse numbers")}
+            <label class="tg">Text size <input type="range" min="13" max="28" data-p="size" value="${prefs.size}"></label></div>
+          <div id="tapOpts"><h3>When I tap a word</h3>
+            <p class="hint" style="margin:0 0 4px">Highlight one of these (ticking one turns the other off):</p>
+            ${chk("hlWord", "That word in every Bible")}${chk("hlVerse", "That whole verse in every Bible")}
+            <p class="hint" style="margin:8px 0 4px">Count a word as the same when it has the same:</p>
+            <div class="tg sub" style="min-height:0;flex-wrap:wrap;gap:4px 18px">${chk("hlText", "Spelling")}${chk("hlStrong", "Strong’s number")}</div>
+            <label class="tg">Look in <select data-p="hlScope"><option value="verse"${prefs.hlScope === "verse" ? " selected" : ""}>Only the verse I tapped</option><option value="chapter"${prefs.hlScope === "chapter" ? " selected" : ""}>The whole chapter</option></select></label>
+            <p class="hint" id="tapSum"></p>
+            <p class="hint">Tap a verse number to highlight just that verse. Tap a Strong’s number for its definition.</p></div>
+        </div>
+        <h3>Colors</h3>
+        ${colorCtl("word", "Same word")}${colorCtl("strong", "Same Strong’s")}${colorCtl("verse", "Verse")}${colorCtl("red", "Words of Jesus")}${colorCtl("num", "Strong’s numbers")}
+        <div class="acts"><button type="button" id="rReset">Reset colors</button></div>
+      </details>
+      <div class="selbar" id="rSel" hidden></div>
+      <div id="rGrid" class="rwrap"></div>
+      <p class="hint" id="rNote"></p>
+    </div>
+    <aside id="lex" hidden aria-label="Strong’s definition"></aside>
+    <aside id="finder" hidden aria-label="Find everywhere"></aside>`;
+    readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
+    if (!sel.verse && !sel.at) scrollTo({top: 0});
+  },
+  fillChapters() { $("#rCount").textContent = `(${prefs.versions.length})`; $("#rRef").textContent = `${prefs.book} ${prefs.chapter}`; },
+  go(book, ch, verse) {
+    prefs.book = book; prefs.chapter = Math.min(Math.max(1, ch), CHAPS[book] || 1); sel.verse = verse ? String(verse) : null; sel.word = sel.strong = sel.at = null;
+    prefs.recent = [`${book}|${prefs.chapter}`, ...(prefs.recent || []).filter(r => r !== `${book}|${prefs.chapter}`)].slice(0, 8);
+    this.fillChapters(); savePrefs(); this.load(); if (verse == null) scrollTo({top: 0});
+  },
+  step(d) { const names = BOOK_NAMES; let i = names.indexOf(prefs.book), c = prefs.chapter + d;
+    if (c < 1) { i = (i - 1 + names.length) % names.length; c = CHAPS[names[i]]; } else if (c > CHAPS[names[i]]) { i = (i + 1) % names.length; c = 1; } this.go(names[i], c); },
+  bind() {
+    $("#rPrev").onclick = () => this.step(-1); $("#rNext").onclick = () => this.step(1);
+    $("#rNav").onclick = () => Nav.open(); $("#rFind").onclick = () => { Nav.open(); $("#nQ").focus(); };
+    $("#reader").querySelector(".seg").onclick = e => { const k = e.target.closest("[data-lay]")?.dataset.lay; if (!k) return; prefs.layout = k; savePrefs();
+      for (const b of $("#reader").querySelectorAll("[data-lay]")) b.setAttribute("aria-pressed", b.dataset.lay === k); this.draw(); };
+    $("#rTabs").onclick = e => { const id = e.target.closest("[data-one]")?.dataset.one; if (!id) return; prefs.one = id; savePrefs(); this.draw(); };
+    // swipe left/right on the text for the next/previous chapter (not while the columns themselves scroll sideways)
+    const g = $("#rGrid"); let t0 = null;
+    g.addEventListener("touchstart", e => { if (e.touches.length !== 1) { t0 = null; return; } const t = e.touches[0]; t0 = {x: t.clientX, y: t.clientY, at: Date.now(), sl: g.scrollLeft}; }, {passive: true});
+    g.addEventListener("touchend", e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+      if (Math.abs(dx) > 80 && Math.abs(dy) < Math.abs(dx) * 0.5 && Date.now() - t0.at < 700 && Math.abs(g.scrollLeft - t0.sl) < 4) this.step(dx < 0 ? 1 : -1); t0 = null; }, {passive: true});
+    $("#rManage").onclick = () => manageBibles(); $("#rHist").onclick = () => showHistory();
+    $("#rBibles").addEventListener("change", e => { const id = e.target.dataset.v; if (!id) return;
+      prefs.versions = prefs.versions.filter(x => x !== id); if (e.target.checked) prefs.versions.push(id); $("#rCount").textContent = `(${prefs.versions.length})`; savePrefs(); this.load(); });
+    const opts = $("#rOpts");
+    opts.addEventListener("change", e => { const p = e.target.dataset.p; if (!p) return;
+      prefs[p] = e.target.type === "checkbox" ? e.target.checked : p === "size" ? +e.target.value : e.target.value;
+      if (p === "hlWord" && prefs.hlWord) prefs.hlVerse = false; if (p === "hlVerse" && prefs.hlVerse) prefs.hlWord = false;
+      if ((p === "hlText" || p === "hlStrong") && !prefs.hlText && !prefs.hlStrong) { prefs[p] = true; e.target.checked = true; toast("Keep at least one way of matching words."); }
+      savePrefs(); readerCss();
+      if (p === "strongs" || p === "layout") this.draw(); if (p.startsWith("hl")) { if (p === "hlVerse" || p === "hlWord") { sel.verse = null; } this.syncTap(); this.apply(); } });
+    opts.addEventListener("input", e => { if (e.target.dataset.p === "size") { prefs.size = +e.target.value; readerCss(); savePrefs(); }
+      const cc = e.target.closest(".cc"); if (!cc) return;
+      if (e.target.type === "color") this.setColor(cc, e.target.value);
+      if (e.target.classList.contains("hex")) { const v = e.target.value.trim(); e.target.classList.toggle("bad", !!v && !validColor(v)); if (validColor(v)) this.setColor(cc, v, true); } });
+    opts.addEventListener("click", e => { const b = e.target.closest(".swb"); if (b) this.setColor(b.closest(".cc"), b.dataset.c);
+      if (e.target.id === "rReset") { prefs.colors = {...DEFAULT_PREFS.colors}; savePrefs(); readerCss(); for (const cc of opts.querySelectorAll(".cc")) this.setColor(cc, prefs.colors[cc.dataset.key]); } });
+    $("#rGrid").addEventListener("click", e => {
+      const sn = e.target.closest(".sn"); if (sn) { this.lex(sn.dataset.s, sn.previousElementSibling?.textContent || ""); return; }
+      const vn = e.target.closest(".vn"); if (vn) { sel.verse = sel.verse === vn.dataset.v ? null : vn.dataset.v; sel.word = sel.strong = sel.at = null; this.apply(); return; }
+      const w = e.target.closest(".w"); if (!w) return;
+      const t = w.dataset.t, s = w.dataset.s || null, v = w.closest("[data-v]")?.dataset.v || null;
+      if (sel.word === t && sel.strong === s && sel.at === v) { sel.word = sel.strong = sel.at = null; sel.verse = null; }
+      else { sel.word = t; sel.strong = s; sel.at = v; sel.wordText = w.textContent; sel.verse = null; sel.ver = w.closest(".cell")?.dataset.b || null; }
+      this.apply();
+    });
+    $("#rGrid").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("sn")) { e.preventDefault(); e.target.click(); } });
+    const mkTarget = t => [sel.verse ?? sel.at, t === "word" ? {t: sel.word, s: sel.strong, text: sel.wordText} : null];
+    $("#rSel").addEventListener("click", e => {
+      const b = e.target.closest("[data-mk]"); if (b) { const [v, w] = mkTarget(b.dataset.mk); setMark(w ? sel.at : v, b.dataset.c, w); return; }
+      const x = e.target.closest("[data-mkx]"); if (x) { const [v, w] = mkTarget(x.dataset.mkx); clearMark(w ? sel.at : v, w); return; } });
+    $("#rSel").addEventListener("change", e => { const t = e.target.dataset.mkc; if (!t) return; const [v, w] = mkTarget(t); setMark(w ? sel.at : v, e.target.value, w); });
+    $("#rSel").addEventListener("click", e => { const a = e.target.closest("[data-sa]")?.dataset.sa; if (!a) return;
+      if (a === "clear") { sel.word = sel.strong = sel.verse = sel.at = null; this.apply(); }
+      if (a === "def") this.lex(sel.strong, sel.wordText);
+      if (a === "sw") { const col = (readerData.cols || []).find(([id]) => id === sel.ver) || (readerData.cols || [])[0], vt = col && sel.at != null ? plainOf(col[1][sel.at]) : "";
+        WordInfo.save(sel.strong, sel.wordText, `${prefs.book} ${prefs.chapter}${sel.at && sel.at !== "0" ? ":" + sel.at : ""}`, vt ? `${vt} (${VMAP[col[0]].name})` : ""); }
+      if (a === "cmp") this.compare(sel.verse ?? sel.at);
+      if (a === "xref" || a === "sim") VerseFinder.start(prefs.book, prefs.chapter, sel.verse ?? sel.at, a === "xref" ? "xref" : "similar");
+      if (a === "find") Finder.start({t: sel.word, s: sel.strong, text: sel.wordText, ver: sel.ver});
+      if (a === "save") openForm("verses", {book: prefs.book, chapter: prefs.chapter, verse: +(sel.verse || sel.at) || ""}); });
+  },
+  /* One-Bible mode: show the selected verse in every ticked Bible */
+  compare(v) {
+    const d = readerData, md = $("#modal"); if (!d.cols) return; md.hidden = false;
+    md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Compare"><div class="ch"><h2>${esc(d.book)} ${d.ch}:${v === "0" ? "title" : esc(v)}</h2><button type="button" class="link" id="cmpX">Close</button></div>
+      ${d.cols.map(([id, vs]) => `<div class="sec"><b class="meta">${esc(VMAP[id].name)}</b><div class="cell${VMAP[id].rtl ? " rtl" : ""}${VMAP[id].orig ? " orig" : ""}" dir="${VMAP[id].rtl ? "rtl" : "ltr"}" style="border:0;padding:2px 0 8px">${vs[v] ? tokensHtml(vs[v], VMAP[id]) : `<span class="meta">Not in this Bible.</span>`}</div></div>`).join("")}</div>`;
+    $("#cmpX").onclick = () => md.hidden = true; md.onclick = e => { if (e.target === md) md.hidden = true; };
+  },
+  /* Grey out what doesn't apply, and say in plain words what a tap will do */
+  syncTap() {
+    const box = $("#tapOpts"); if (!box) return;
+    const set = (k, on, dis) => { const i = box.querySelector(`[data-p="${k}"]`); if (!i) return; if (i.type === "checkbox") i.checked = on; i.disabled = dis; i.closest(".tg").classList.toggle("off", dis); };
+    const none = !prefs.hlWord && !prefs.hlVerse;
+    set("hlWord", prefs.hlWord, prefs.hlVerse); set("hlVerse", prefs.hlVerse, prefs.hlWord);
+    set("hlText", prefs.hlText, none); set("hlStrong", prefs.hlStrong, none); set("hlScope", null, none);
+    const how = prefs.hlText && prefs.hlStrong ? "the same spelling or Strong’s number" : prefs.hlText ? "the same spelling" : "the same Strong’s number";
+    $("#tapSum").textContent = none ? "Example: tapping a word only shows its Strong’s number and definition; nothing is highlighted."
+      : prefs.hlWord ? (prefs.hlScope === "verse" ? `Example: tap “light” in verse 5 and every word with ${how} is highlighted in verse 5 of each Bible.` : `Example: tap “light” and every word with ${how} is highlighted everywhere in this chapter.`)
+      : (prefs.hlScope === "verse" ? "Example: tap any word in verse 5 and verse 5 is highlighted in each Bible." : `Example: tap “light” and every verse containing a word with ${how} is highlighted in each Bible.`);
+  },
+  setColor(cc, val, fromText) {
+    const k = cc.dataset.key; prefs.colors[k] = val; savePrefs(); readerCss();
+    for (const b of cc.querySelectorAll(".swb")) b.classList.toggle("on", b.dataset.c.toLowerCase() === val.toLowerCase());
+    cc.querySelector("input[type=color]").value = toHex(val); cc.querySelector(".wheel span").style.background = val;
+    if (!fromText) { const h = cc.querySelector(".hex"); h.value = val; h.classList.remove("bad"); }
+  },
+  async load() {
+    const g = $("#rGrid"); if (!g) return; const book = prefs.book, ch = prefs.chapter, want = prefs.versions.slice();
+    $("#rRef").textContent = `${book} ${ch}`;
+    if (!want.length && ORDER[book] < 79) { g.innerHTML = `<div class="empty">Pick at least one Bible under “Bibles”.</div>`; $("#rNote").textContent = ""; return; }
+    g.innerHTML = `<p class="meta">Loading ${esc(book)} ${ch}…</p>`;
+    let idx; try { idx = await getIndex(); } catch { g.innerHTML = `<div class="empty">Couldn’t load the Bibles. Check your connection.</div>`; return; }
+    // Ticked Bibles that have this book, plus any library text that has it (shown automatically). If none do, every shown version that has it.
+    let have = want.filter(id => hasBook(idx, id, book)); const fell = !have.length && want.length > 0, missing = have.length ? want.filter(id => !have.includes(id)) : [];
+    if (!have.length) have = BIBLES.filter(v => !prefs.hidden.includes(v.id) && hasBook(idx, v.id, book)).map(v => v.id);
+    for (const v of VERSIONS) if (v.lib && !prefs.hidden.includes(v.id) && !have.includes(v.id) && hasBook(idx, v.id, book)) have.push(v.id);
+    const lxxPs = n => n <= 8 || n >= 148 ? n : n <= 10 ? 9 : n <= 113 ? n - 1 : n <= 115 ? 113 : n === 116 ? 114 : n <= 146 ? n - 1 : 146;
+    const res = await Promise.all(have.map(id => { const c = VMAP[id].lxx && book === "Psalms" ? lxxPs(ch) : ch;
+      return loadBible(id, book).then(d => [id, d.c[c] || null, c !== ch ? `Ps ${c}` : ""]).catch(() => [id, null]); }));
+    if (prefs.book !== book || prefs.chapter !== ch) return;
+    const gone = [...missing, ...res.filter(([, v]) => !v).map(([id]) => id)];
+    readerData = {book, ch, cols: res.filter(([, v]) => v), missing, all: [...have, ...missing].map(id => res.find(r => r[0] === id && r[1]) || [id, null, ""])};
+    const notes = [];
+    if (gone.length) notes.push(`Not in ${gone.map(id => VMAP[id].name).join(", ")}: ${gone.length > 1 ? "those Bibles don’t" : "that Bible doesn’t"} include ${book} ${ch}.`);
+    if (readerData.cols.some(([id]) => VMAP[id].lxx) && book === "Psalms") notes.push("Septuagint Psalms are numbered one lower for most of the book (English 23 = Septuagint 22), so those columns show the matching Septuagint psalm. English Psalms 9–10 and 114–115 are one psalm there, and 116 and 147 are each split in two.");
+    if (readerData.cols.some(([id]) => VMAP[id].lxx || id === "wlc")) notes.push("The Hebrew and Septuagint columns use their own verse numbers, which differ from English Bibles in some places (Psalm titles, Psalm numbering in the Septuagint, Malachi 4, and others).");
+    if (fell && ORDER[book] < 79) notes.push(`None of your ticked Bibles include ${book}, so every translation that has it is shown.`);
+    if (BOOKINFO[book]) notes.unshift(`${book}: ${BOOKINFO[book]}`);
+    notes.push("Sources: " + readerData.cols.map(([id]) => `${VMAP[id].name} = ${VMAP[id].full}`).join("; ") + (readerData.cols.some(([id]) => VMAP[id].strong) ? ". Strong’s dictionary: James Strong (1894), via Open Scriptures (CC BY-SA)." : "."));
+    $("#rNote").textContent = notes.join(" ");
+    this.draw();
+  },
+  draw() {
+    const g = $("#rGrid"), d = readerData; if (!g || !d.cols) return;
+    if (!d.cols.length) { g.innerHTML = `<div class="empty">None of the ticked Bibles include ${esc(d.book)} ${d.ch}.</div>`; return; }
+    const maxV = Math.max(...d.cols.map(([, v]) => v.length - 1));
+    const verses = []; for (let n = 0; n <= maxV; n++) if (d.cols.some(([, v]) => v[n])) verses.push(n);
+    const cell = (id, v, n) => `<div class="cell${VMAP[id].rtl ? " rtl" : ""}${VMAP[id].orig ? " orig" : ""}" data-v="${n}" data-b="${id}" dir="${VMAP[id].rtl ? "rtl" : "ltr"}">${tokensHtml(v[n], VMAP[id])}</div>`;
+    const vlabel = n => n === 0 ? "Title" : n;
+    const tabs = $("#rTabs"), single = prefs.layout === "single";
+    tabs.hidden = !single;
+    if (single) {
+      const ids = (d.all || d.cols).map(([id]) => id); if (!ids.includes(prefs.one)) prefs.one = (d.cols[0] || [])[0] || ids[0];
+      tabs.innerHTML = ids.map(id => `<button type="button" data-one="${id}" aria-pressed="${id === prefs.one}">${esc(VMAP[id].name)}</button>`).join("");
+    }
+    if (prefs.layout === "stack") {
+      g.className = "rwrap stack";
+      g.innerHTML = verses.map(n => `<div class="sv" data-v="${n}"><button type="button" class="vn" data-v="${n}">${vlabel(n)}</button><div>${d.cols.map(([id, v]) => v[n] ? `<div class="sl"><span class="vtag">${esc(VMAP[id].name)}</span>${cell(id, v, n)}</div>` : "").join("")}</div></div>`).join("");
+    } else {
+      g.className = "rwrap side";
+      const all = single ? (d.all || d.cols).filter(([id]) => id === prefs.one) : d.all || d.cols, nos = all.filter(([, v]) => !v);
+      g.innerHTML = `<div class="rgrid" style="--n:${all.length}"><div class="rh"></div>${all.map(([id, v, lab]) => `<div class="rh${v ? "" : " off"}" title="${esc(VMAP[id].full)}">${esc(VMAP[id].name)}${lab ? ` <span class="meta">(${esc(lab)})</span>` : ""}</div>`).join("")}
+        ${verses.map((n, i) => `<button type="button" class="vn" data-v="${n}">${vlabel(n)}</button>${all.map(([id, v]) => v ? cell(id, v, n) : `<div class="cell none">${i === 0 ? `${esc(VMAP[id].name)} doesn’t include ${esc(d.book)} ${d.ch}.${VMAP[id].id === "tyndale" ? " This edition is his 1534 New Testament." : ""}` : ""}</div>`).join("")}`).join("")}</div>`;
+    }
+    this.apply();
+    const sv = sel.verse ?? sel.at; if (sv) g.querySelector(`.vn[data-v="${CSS.escape(sv)}"]`)?.scrollIntoView({block: "center"});
+  },
+  apply() {
+    const g = $("#rGrid"); if (!g) return;
+    // A tapped word (sel.at = its verse) or "Highlight it" from a definition (sel.at = null: whole chapter, words only)
+    const tapped = !!(sel.word || sel.strong), fromLex = tapped && sel.at == null;
+    const wordMode = tapped && (fromLex || prefs.hlWord), verseMode = tapped && !fromLex && prefs.hlVerse;
+    const inScope = v => fromLex || prefs.hlScope === "chapter" || v === sel.at;
+    const byText = w => !fromLex && prefs.hlText && !!sel.word && w.dataset.t === sel.word;
+    const byStrong = w => (fromLex || prefs.hlStrong) && !!sel.strong && w.dataset.s === sel.strong;
+    let nw = 0, ns = 0; const verses = new Set();
+    for (const w of g.querySelectorAll(".w")) {
+      const v = w.closest("[data-v]")?.dataset.v, a = byText(w), b = byStrong(w), hit = (a || b) && inScope(v);
+      if (hit && verseMode) verses.add(v);
+      const show = hit && wordMode;
+      w.classList.toggle("hw", show && a && !b); w.classList.toggle("hs", show && b); if (show && a && !b) nw++; if (show && b) ns++;
+    }
+    if (verseMode && prefs.hlScope === "verse") { verses.clear(); verses.add(sel.at); }
+    if (sel.verse != null) verses.add(sel.verse);
+    for (const c of g.querySelectorAll("[data-v]")) if (!c.classList.contains("w")) c.classList.toggle("hv", verses.has(c.dataset.v));
+    // saved highlights
+    const mk = marksHere(), vMarks = Object.fromEntries(mk.filter(m => m.kind === "verse").map(m => [m.verse, m.color])), wMarks = mk.filter(m => m.kind === "word");
+    for (const c of g.querySelectorAll(".cell[data-v]")) { const col = vMarks[c.dataset.v]; c.classList.toggle("mk", !!col); if (col) c.style.setProperty("--mk", col); else c.style.removeProperty("--mk"); }
+    for (const w of g.querySelectorAll(".w")) {
+      const v = w.closest("[data-v]")?.dataset.v, m = wMarks.find(m => m.verse === v && (m.t === w.dataset.t || (m.s && m.s === w.dataset.s)));
+      w.classList.toggle("mkw", !!m); if (m) w.style.setProperty("--mk", m.color); else w.style.removeProperty("--mk"); }
+    const ref = v => `${prefs.book} ${prefs.chapter}:${v === "0" ? "title" : v}`, where = fromLex || prefs.hlScope === "chapter" ? "in this chapter" : `in verse ${sel.at === "0" ? "title" : sel.at}`;
+    const chip = (col, txt) => `<span class="chip" style="background:var(${col});color:#1d1720;border-color:transparent">${esc(txt)}</span>`;
+    const bar = $("#rSel"), parts = [];
+    if (tapped) parts.push(`<span class="chip">“${esc(sel.wordText || sel.strong)}”${sel.at != null ? " · " + esc(ref(sel.at)) : ""}</span>`);
+    if (wordMode) parts.push(chip(ns && !nw ? "--hs" : "--hw", `${nw + ns} highlighted ${where}`));
+    if (sel.strong) parts.push(`<span class="chip">${esc(sel.strong)}</span>`);
+    if (verseMode) parts.push(chip("--hv", prefs.hlScope === "verse" ? `${ref(sel.at)} highlighted` : `${verses.size} verse${verses.size === 1 ? "" : "s"} contain it`));
+    if (sel.verse != null && !tapped) parts.push(chip("--hv", ref(sel.verse)));
+    if (sel.strong) parts.push(`<button type="button" class="link" data-sa="def">Definition</button><button type="button" class="link" data-sa="sw">Save word</button>`);
+    if (tapped) parts.push(`<button type="button" class="link" data-sa="find">Find everywhere</button>`);
+    if ((sel.verse ?? sel.at) != null && (sel.verse ?? sel.at) !== "0") parts.push(`<button type="button" class="link" data-sa="xref">Cross-references</button><button type="button" class="link" data-sa="sim">Similar verses</button>`);
+    if (prefs.layout === "single" && (sel.verse ?? sel.at) != null && (readerData.cols || []).length > 1) parts.push(`<button type="button" class="link" data-sa="cmp">Compare Bibles</button>`);
+    const sv = sel.verse ?? sel.at; if (sv != null && sv !== "0") parts.push(`<button type="button" class="link" data-sa="save">Save this verse</button>`);
+    // palettes to save a highlight on the selected verse / tapped word
+    const palette = (target, cur, label) => `<div class="mkrow"><span>${esc(label)}</span>${MARK_COLORS.map(c => `<button type="button" class="swb${cur && cur.toLowerCase() === c ? " on" : ""}" data-mk="${target}" data-c="${c}" style="background:${c}" aria-label="Highlight with ${c}"></button>`).join("")}<label class="mkpick" title="Pick any colour">+<input type="color" data-mkc="${target}" value="${cur && /^#[0-9a-f]{6}$/i.test(cur) ? cur : "#ffe08a"}" aria-label="Pick any colour"></label>${cur ? `<button type="button" class="mkx" data-mkx="${target}">Remove</button>` : ""}</div>`;
+    if (parts.length) parts.push(`<button type="button" class="link" data-sa="clear">Clear</button>`);
+    if (sv != null) {
+      if (sel.at != null && sel.word) { const m = mk.find(m => m.id === markId(prefs.book, prefs.chapter, sel.at, {t: sel.word, s: sel.strong})); parts.push(palette("word", m?.color, `Highlight “${sel.wordText}”:`)); }
+      parts.push(palette("verse", vMarks[sv], `Highlight verse ${sv}:`));
+    }
+    bar.hidden = !parts.length; bar.innerHTML = parts.join("");
+  },
+  async lex(s, word) {
+    const p = $("#lex"); if (!p || !s) return; p.hidden = false;
+    p.innerHTML = `<p class="meta">Loading ${esc(s)}…</p>`;
+    let e; try { e = await lexEntry(s); } catch { p.innerHTML = `<button type="button" class="link lx" data-x="close">Close</button><p class="meta">Couldn’t load the dictionary.</p>`; return; }
+    const n = s.slice(1), heb = s[0] === "H", aram = e && /aramaic/i.test(e.d || "");
+    const bh = `https://biblehub.com/${heb ? "hebrew" : "greek"}/${n}.htm`, blb = `https://www.blueletterbible.org/lexicon/${s.toLowerCase()}/kjv/${heb ? "wlc" : "tr"}/0-1/`;
+    p.innerHTML = `<div class="ch"><b class="meta">${esc(s)} · ${heb ? (aram ? "Aramaic" : "Hebrew") : "Greek"}</b><button type="button" class="link lx" data-x="close" aria-label="Close">Close</button></div>
+      ${e ? `<div class="orig" dir="auto" style="font-size:34px;margin:6px 0">${esc(e.l)}</div><p style="margin:0">${esc(e.x)}${e.p ? ` <span class="meta">(${esc(e.p)})</span>` : ""}</p>
+      ${e.s ? `<div class="sec"><b>Strong’s definition</b><p class="body" style="margin:2px 0 0">${esc(e.s)}</p></div>` : ""}
+      ${e.d ? `<div class="sec"><b>Derivation</b><p class="body" style="margin:2px 0 0">${esc(e.d)}</p></div>` : ""}
+      ${e.k ? `<div class="sec"><b>KJV translates it as</b><p class="body" style="margin:2px 0 0">${esc(e.k)}</p></div>` : ""}
+      <div class="sec" id="lxRoot"></div><div class="sec" id="lxFam"></div>` : `<p class="meta">No dictionary entry for ${esc(s)}.</p>`}
+      <div class="bh"><a href="${bh}" target="_blank" rel="noopener">Bible Hub ↗</a><a href="${blb}" target="_blank" rel="noopener">Blue Letter Bible ↗</a>${engLinks(/[a-z]/i.test(word || "") ? word : WordInfo.gloss({s: e?.k}))}</div>
+      <div class="acts"><button type="button" class="pri lx" data-x="save">Save to my Words</button><button type="button" class="lx" data-x="hl">Highlight it</button></div>`;
+    p.onclick = ev => { const x = ev.target.closest(".lx")?.dataset.x; if (!x) return;
+      if (x === "close") p.hidden = true;
+      if (x === "hl") { sel.word = null; sel.strong = s; sel.at = null; sel.verse = null; sel.wordText = word || s; this.apply(); }
+      if (x === "open") this.lex(ev.target.closest(".lx").dataset.s, "");
+      if (x === "save") { const at = sel.verse ?? sel.at, col = (readerData.cols || []).find(([id]) => id === sel.ver) || (readerData.cols || [])[0], vt = col && at != null ? plainOf(col[1][at]) : "";
+        WordInfo.save(s, word, `${prefs.book} ${prefs.chapter}${at && at !== "0" ? ":" + at : ""}`, vt ? `${vt} (${VMAP[col[0]].name})` : ""); } };
+    if (!e) return;
+    const chip = (k, en) => `<button type="button" class="link lx" data-x="open" data-s="${k}" style="padding:2px 6px;min-height:32px"><span class="orig" dir="auto">${esc(en.l)}</span> <span class="meta">${k} · ${esc(WordInfo.gloss(en))}</span></button>`;
+    WordInfo.chain(s).then(ch => { const r = $("#lxRoot"); if (!r || ch.length < 2) return;
+      r.innerHTML = `<b>Root</b><div>${ch.slice(1).map(({s: k, e: en, how}) => `<div><span class="meta">← ${how}</span> ${chip(k, en)}${/primitive/i.test(en.d || "") ? ` <span class="meta">primitive root</span>` : ""}</div>`).join("")}</div>`; });
+    WordInfo.family(WordInfo.refOf(e) || s).then(async fam => { const r = $("#lxFam"); if (!r) return; fam = fam.filter(k => k !== s); if (!fam.length) return;
+      const ents = await Promise.all(fam.slice(0, 40).map(k => lexEntry(k).catch(() => null)));
+      r.innerHTML = `<details><summary style="cursor:pointer"><b>Word family</b> <span class="meta">${fam.length} word${fam.length === 1 ? "" : "s"} from ${esc(WordInfo.refOf(e) || s)}</span></summary>${fam.slice(0, 40).map((k, i) => ents[i] ? `<div>${chip(k, ents[i])}</div>` : "").join("")}</details>`; });
+  }
+};
+function openForm(tab, values) { ui.prefill = values; if (location.hash.slice(1) === tab) route(); else location.hash = tab; }
+
+/* ============ Modules ============
+   A module = one tab. It declares its fields (the form is built from them), how a card looks,
+   what is searchable, and how entries sort. To add a feature later (prayer journal, reading plan,
+   sermon notes...), add one more object to MODULES. */
+const bookOptions = sel => BOOKS.map(([g, bs]) => `<optgroup label="${esc(g)}">${bs.map(([b]) => `<option${b === sel ? " selected" : ""}>${esc(b)}</option>`).join("")}</optgroup>`).join("");
+const refText = v => { if (!v.book) return ""; let s = v.book; if (v.chapter) { s += " " + v.chapter; if (v.verse) { s += ":" + v.verse; if (v.verseEnd && +v.verseEnd > +v.verse) s += "–" + v.verseEnd; } } return s; };
+
+const MODULES = [
+ {
+  id: "verses", label: "Scripture", noun: "reference",
+  fields: [
+   {k:"book", label:"Book", type:"book", required:true},
+   {row:[{k:"chapter", label:"Chapter", type:"number", required:true},{k:"verse", label:"Verse", type:"number"},{k:"verseEnd", label:"To verse", type:"number"}]},
+   {k:"translation", label:"Translation you read it in", type:"select", options:TRANSLATIONS, def:"NKJV"},
+   {k:"notes", label:"Your notes", type:"textarea", ph:"What stood out, questions, connections, prayer…"},
+   {k:"tags", label:"Tags (comma separated)", type:"text", ph:"creation, covenant, Logos"}
+  ],
+  validate(v) {
+    if (!v.book) return "Choose a book.";
+    if (!v.chapter) return "Add a chapter.";
+    const max = CHAPS[v.book];
+    if (max && +v.chapter > max) return `${v.book} has ${max} chapter${max > 1 ? "s" : ""} in most English Bibles. Saving anyway is fine if your Bible numbers it differently.`;
+    if (v.verseEnd && v.verse && +v.verseEnd < +v.verse) return "“To verse” is before the first verse.";
+  },
+  hardError: m => /Choose|Add a/.test(m),
+  title: v => refText(v),
+  text: v => [refText(v), v.translation, v.notes, (v.tags||[]).join(" ")].join(" "),
+  filterLabel: "All books", filterOf: v => v.book,
+  sorts: {"Bible order": (a, b) => (ORDER[a.book] ?? 999) - (ORDER[b.book] ?? 999) || a.chapter - b.chapter || (a.verse||0) - (b.verse||0), "Newest first": (a, b) => b.created - a.created, "Recently edited": (a, b) => b.updated - a.updated},
+  card: v => `<div class="ch"><h3 class="ref">${esc(refText(v))}</h3><span class="meta">${esc(v.translation || "")}</span></div>
+   ${v.notes ? `<p class="body">${esc(v.notes)}</p>` : `<p class="meta">No notes yet.</p>`}
+   ${ORDER[v.book] < 66 && v.chapter ? `<details class="txt"${ui.openTxt[v.id] ? " open" : ""}><summary>Read the text</summary><div class="tbox"></div></details>` : ""}`
+ },
+ {
+  id: "words", label: "Words", noun: "word",
+  lookup: true,
+  fields: [
+   {k:"word", label:"Word (English)", type:"text", required:true, ph:"e.g. beginning, Logos, grace"},
+   {row:[{k:"lang", label:"Language", type:"select", options:["Hebrew","Aramaic","Greek","Latin","English","Other"], def:"Hebrew"},{k:"strongs", label:"Strong’s #", type:"text", ph:"H7225 / G3056"}]},
+   {k:"original", label:"Original word (lemma)", type:"text", ph:"רֵאשִׁית / λόγος", cls:"orig"},
+   {row:[{k:"translit", label:"Transliteration", type:"text", ph:"rēʾšîṯ"},{k:"pos", label:"Part of speech", type:"text", ph:"noun, fem."}]},
+   {k:"context", label:"Where you found it", type:"text", ph:"Genesis 1:1"},
+   {k:"verse", label:"The verse", type:"textarea", ph:"Filled in when you save from the reader"},
+   {k:"sense", label:"What it means in this verse", type:"textarea", ph:"The sense it carries here…"},
+   {k:"definitions", label:"Definitions", type:"textarea", ph:"1. first, beginning\n2. chief, choicest…"},
+   {k:"etymology", label:"Etymology / root", type:"textarea", ph:"From רֹאשׁ (rōʾš), head…"},
+   {k:"notes", label:"Your notes", type:"textarea", ph:"How it changes your reading…"},
+   {k:"tags", label:"Tags (comma separated)", type:"text"}
+  ],
+  validate(v) { if (!v.word && !v.original) return "Add the word (English or original)."; if (v.strongs && !/^[HG]\d{1,5}[a-z]?$/i.test(v.strongs)) return "Strong’s numbers look like H7225 or G3056."; },
+  hardError: m => /Add the word|Strong/.test(m),
+  title: v => v.word || v.original,
+  text: v => [v.word, v.original, v.translit, v.strongs, v.lang, v.pos, v.context, v.verse, v.sense, v.definitions, v.etymology, v.notes, (v.tags||[]).join(" ")].join(" "),
+  filterLabel: "All languages", filterOf: v => v.lang,
+  sorts: {"A to Z": (a, b) => String(a.word||a.original).localeCompare(String(b.word||b.original)), "Newest first": (a, b) => b.created - a.created, "Recently edited": (a, b) => b.updated - a.updated},
+  card: v => {
+    const s = (v.strongs || "").toUpperCase(), sl = s && /^[HG]\d+/.test(s) ? `https://www.blueletterbible.org/lexicon/${s.toLowerCase()}/kjv/${s[0] === "H" ? "wlc" : "tr"}/0-1/` : "";
+    return `<div class="ch"><h3 class="ref">${esc(v.word || v.original)}</h3><span class="meta">${esc([v.lang, v.pos].filter(Boolean).join(" · "))}</span></div>
+    ${v.original || v.translit ? `<div><span class="orig" dir="auto">${esc(v.original)}</span> <span class="meta">${esc(v.translit)}</span></div>` : ""}
+    <div class="chips">${s ? `<span class="chip g">${sl ? `<a href="${sl}" target="_blank" rel="noopener">${esc(s)} ↗</a>` : esc(s)}</span>` : ""}${v.context ? `<span class="chip">${esc(v.context)}</span>` : ""}${v.word && v.lang === "English" ? `<span class="chip"><a href="https://www.etymonline.com/word/${encodeURIComponent(v.word.toLowerCase())}" target="_blank" rel="noopener">Etymonline ↗</a></span>` : ""}</div>
+    ${v.definitions ? `<div class="sec"><b>Definitions</b><p class="body" style="margin:2px 0 0">${esc(v.definitions)}</p></div>` : ""}
+    ${v.etymology ? `<div class="sec"><b>Etymology</b><p class="body" style="margin:2px 0 0">${esc(v.etymology)}</p></div>` : ""}
+    ${v.notes ? `<div class="sec"><b>Your notes</b><p class="body" style="margin:2px 0 0">${esc(v.notes)}</p></div>` : ""}
+    ${v.aiDraft ? `<p class="ai">Includes a Claude lookup draft. Verify against a lexicon.</p>` : ""}`;
+  },
+  /* One block per word: what it is (definition, root, links, study tools), then every place you saved it, each with its own meaning */
+  group(items) {
+    const key = v => (v.strongs || "").toUpperCase() || String(v.word || v.original || "").toLowerCase(), groups = new Map();
+    for (const v of items) { const k = key(v); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); }
+    const sec = (t, b) => b ? `<div class="sec"><b>${t}</b><p class="body" style="margin:2px 0 0">${esc(b)}</p></div>` : "";
+    return [...groups.values()].map(g => {
+      g.sort((a, b) => a.created - b.created); const h = g[0], s = (h.strongs || "").toUpperCase(), heb = s[0] === "H";
+      const pick = k => (g.find(v => v[k]) || {})[k] || "";
+      return `<section class="wgroup" data-key="${esc(key(h))}">
+        <div class="ch"><h3 class="ref">${esc(h.word || h.original)}</h3><span class="meta">${esc([h.lang, pick("pos")].filter(Boolean).join(" · "))}</span></div>
+        ${pick("original") || pick("translit") ? `<div><span class="orig" dir="auto" style="font-size:22px">${esc(pick("original"))}</span> <span class="meta">${esc(pick("translit"))}</span></div>` : ""}
+        ${sec("Definition", pick("definitions"))}${sec("Etymology / root", pick("etymology"))}
+        <div class="bh">${s && /^[HG]\d+/.test(s) ? `<a href="https://biblehub.com/${heb ? "hebrew" : "greek"}/${s.slice(1)}.htm" target="_blank" rel="noopener">${esc(s)} Bible Hub ↗</a>` : ""}${engLinks(h.word)}</div>
+        ${s ? `<div class="acts" style="margin-top:8px"><button type="button" data-wg="find" data-s="${esc(s)}" data-w="${esc(h.word || "")}">Every place it appears</button><button type="button" data-wg="cmp" data-s="${esc(s)}" data-w="${esc(h.word || "")}">How each Bible translates it</button></div>` : ""}
+        <p class="meta" style="margin:12px 0 4px">Saved ${g.length === 1 ? "once" : g.length + " times"}</p>
+        ${g.map(v => `<article class="card wsave${v.id === ui.editing ? " editing" : ""}" data-id="${esc(v.id)}">
+          <div class="ch"><b>${esc(v.context || "No verse")}</b>${v.word && v.word !== h.word ? `<span class="meta">as “${esc(v.word)}”</span>` : ""}</div>
+          ${v.verse ? `<blockquote class="vq">${esc(v.verse)}</blockquote>` : ""}${sec("What it means here", v.sense)}${sec("Your notes", v.notes)}
+          ${g.length > 1 && v !== h ? sec("Definition (this save)", v.definitions !== h.definitions ? v.definitions : "") : ""}${cardActs(v)}</article>`).join("")}
+      </section>`; }).join("");
+  }
+ }
+];
+MODULES.unshift(READER);
+const DATA_MODULES = MODULES.filter(m => !m.view);
+const MOD = Object.fromEntries(MODULES.map(m => [m.id, m]));
+
+/* ============ UI state ============ */
+const ui = {openTxt: {}, tab: "verses", editing: null, q: "", filter: "", sort: {}, confirm: null};
+const flat = m => m.fields.flatMap(f => f.row || [f]);
+
+function renderTabs() {
+  $("#tabs").innerHTML = MODULES.map(m => `<a href="#${m.id}"${m.id === ui.tab ? ' aria-current="page"' : ""}>${esc(m.label)}${m.view ? "" : `<span class="n">${(Store.data[m.id] || []).length}</span>`}</a>`).join("");
+}
+function fieldHtml(f, v) {
+  const val = v[f.k] ?? (f.k === "tags" ? "" : f.def ?? "");
+  const id = "f-" + f.k, lab = `<label for="${id}">${esc(f.label)}${f.required ? " *" : ""}</label>`;
+  if (f.type === "book") return lab + `<select id="${id}" name="${f.k}"><option value="">Choose a book…</option>${bookOptions(val)}</select>`;
+  if (f.type === "select") return lab + `<select id="${id}" name="${f.k}">${f.options.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  if (f.type === "textarea") return lab + `<textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph || "")}">${esc(val)}</textarea>`;
+  const shown = f.k === "tags" ? (v.tags || []).join(", ") : val;
+  return lab + `<input id="${id}" name="${f.k}" type="${f.type === "number" ? "number" : "text"}"${f.type === "number" ? ' min="1" inputmode="numeric"' : ""} value="${esc(shown)}" placeholder="${esc(f.ph || "")}"${f.cls ? ` class="${f.cls}" dir="auto"` : ""}>`;
+}
+function renderForm() {
+  const m = MOD[ui.tab], cur = ui.editing ? (Store.data[m.id] || []).find(x => x.id === ui.editing) : null;
+  const v = cur || ui.prefill || {}; ui.prefill = null; ui.aiUsed = false;
+  $("#formPane").innerHTML = `<h2>${cur ? "Edit " + esc(m.noun) : "Add a " + esc(m.noun)}</h2>
+   <form id="form" novalidate>${m.fields.map(f => f.row ? `<div class="row">${f.row.map(r => `<div>${fieldHtml(r, v)}</div>`).join("")}</div>` : fieldHtml(f, v)).join("")}
+   <p class="hint" id="hint"></p>
+   <div class="acts"><button class="pri" type="submit" id="saveBtn">${cur ? "Save changes" : "Save " + esc(m.noun)}</button>
+   ${m.lookup ? `<button type="button" id="lookupBtn" hidden>Look it up with Claude</button>` : ""}
+   ${cur ? `<button type="button" id="cancelBtn">Cancel</button>` : `<button type="button" id="clearBtn">Clear</button>`}</div>
+   ${m.lookup ? `<p class="hint" id="lookupHint" hidden>Fills only the empty boxes. Everything stays editable.</p>` : ""}</form>`;
+  $("#form").addEventListener("submit", onSave);
+  $("#form").addEventListener("input", () => { const msg = m.validate(readForm()); const h = $("#hint"); h.textContent = msg && !m.hardError(msg) ? msg : ""; h.className = "hint"; });
+  ($("#cancelBtn") || $("#clearBtn")).onclick = () => { ui.editing = null; ui.forceForm = true; render(); };
+  if (m.lookup) setupLookup();
+}
+function readForm() {
+  const m = MOD[ui.tab], fd = new FormData($("#form")), v = {};
+  for (const f of flat(m)) { let x = (fd.get(f.k) ?? "").toString().trim(); if (f.type === "number") x = x ? Math.max(1, parseInt(x, 10)) : ""; if (f.k === "tags") x = tagsOf(x); v[f.k] = x; }
+  return v;
+}
+async function onSave(e) {
+  e.preventDefault();
+  const m = MOD[ui.tab], v = readForm(), msg = m.validate(v), h = $("#hint");
+  if (msg && m.hardError(msg)) { h.textContent = msg; h.className = "hint bad"; return; }
+  const old = ui.editing ? Store.data[m.id].find(x => x.id === ui.editing) : null, now = Date.now();
+  const item = {...(old || {}), ...v, id: old ? old.id : uid(), created: old ? old.created : now, updated: now};
+  if (ui.aiUsed) item.aiDraft = true;
+  const b = $("#saveBtn"); b.disabled = true;
+  try { await Store.save(m.id, item); ui.editing = null; ui.aiUsed = false; ui.forceForm = true; toast(`Saved ${m.title(item)}`); render(); }
+  catch (err) { b.disabled = false; h.className = "hint bad"; h.textContent = err && err.code === "quota_exceeded" ? "Storage is full. Back up, then delete some entries." : "Couldn’t save. Try again in a moment."; }
+}
+
+/* ---- Claude lookup (word study) ---- */
+async function setupLookup() {
+  const sample = window.claude && await window.claude.use("sample").catch(() => null);
+  const btn = $("#lookupBtn"); if (!sample || !btn) return;
+  btn.hidden = false; $("#lookupHint").hidden = false;
+  btn.onclick = async () => {
+    const v = readForm(); if (!v.word && !v.original) { $("#hint").textContent = "Type a word first."; $("#hint").className = "hint bad"; return; }
+    btn.disabled = true; btn.textContent = "Looking it up…";
+    const prompt = `You are a careful biblical-languages lexicographer. Give a word-study entry for this word.
+English word: ${JSON.stringify(v.word)}
+Original word if given: ${JSON.stringify(v.original)}
+Language hint: ${JSON.stringify(v.lang)}
+Strong's number if given: ${JSON.stringify(v.strongs)}
+Where the reader found it: ${JSON.stringify(v.context)}
+If a verse is given, pick the Hebrew/Aramaic/Greek lemma that the NKJV renders with this English word in that verse. If none is given, choose the most significant biblical lemma behind the word; if the language is English or Latin, give the English etymology instead.
+Answer as JSON only with keys: lang ("Hebrew"|"Aramaic"|"Greek"|"Latin"|"English"|"Other"), original (lemma in original script, with vowel points/accents), translit (scholarly transliteration), strongs (e.g. "H7225" or "G3056", empty if not biblical or unsure), pos (part of speech, gender), definitions (numbered list of senses as one string, newline separated, note main lexicons e.g. BDB/HALOT/BDAG/Thayer), etymology (root and derivation, cognates, and the English word's own origin, 3-6 sentences; say plainly where scholars disagree or it is uncertain).
+Never guess a Strong's number: leave it empty if unsure.`;
+    try {
+      const r = await sample.json(prompt, {modelTier: "default"});
+      let filled = 0;
+      for (const k of ["lang","original","translit","strongs","pos","definitions","etymology"]) {
+        const el = $("#f-" + k), val = r && typeof r[k] === "string" ? r[k].trim() : "";
+        if (!el || !val) continue;
+        if (k === "lang") { if ([...el.options].some(o => o.value === val)) { el.value = val; } continue; }
+        if (!el.value.trim()) { el.value = val; filled++; }
+      }
+      ui.aiUsed = true; $("#hint").className = "hint"; $("#hint").textContent = filled ? `Filled ${filled} box${filled > 1 ? "es" : ""}. Review, edit, then save.` : "Nothing new to fill: those boxes already had text.";
+    } catch (e) {
+      $("#hint").className = "hint bad";
+      $("#hint").textContent = e && e.code === "not_granted" ? "Lookup isn’t allowed in this view." : e && e.code === "rate_limited" ? "Too many lookups just now. Try again in a minute." : "Lookup failed. You can still type it in yourself.";
+      if (e && e.code === "not_granted") btn.hidden = true;
+    } finally { btn.disabled = false; btn.textContent = "Look it up with Claude"; }
+  };
+}
+
+/* ---- List ---- */
+function renderTools() {
+  const m = MOD[ui.tab], vals = [...new Set((Store.data[m.id] || []).map(m.filterOf).filter(Boolean))];
+  if (m.id === "verses") vals.sort((a, b) => (ORDER[a] ?? 999) - (ORDER[b] ?? 999)); else vals.sort();
+  if (ui.filter && !vals.includes(ui.filter)) ui.filter = "";
+  $("#filter").innerHTML = `<option value="">${esc(m.filterLabel)}</option>` + vals.map(x => `<option${x === ui.filter ? " selected" : ""}>${esc(x)}</option>`).join("");
+  const sorts = Object.keys(m.sorts), cur = ui.sort[m.id] || sorts[0];
+  $("#sort").innerHTML = sorts.map(s => `<option${s === cur ? " selected" : ""}>${esc(s)}</option>`).join("");
+  $("#q").value = ui.q;
+}
+const cardActs = v => `${(v.tags || []).length ? `<div class="chips">${v.tags.map(t => `<button class="chip" data-tag="${esc(t)}" style="min-height:28px;background:none">#${esc(t)}</button>`).join("")}</div>` : ""}
+    <div class="ca"><button class="link" data-act="edit">Edit</button>
+    ${ui.confirm === v.id ? `<button class="link danger" data-act="del">Yes, delete</button><button class="link" data-act="keep">Keep</button>` : `<button class="link" data-act="ask">Delete</button>`}
+    <span class="meta" style="align-self:center;margin-left:auto">Added ${esc(fmtDate(v.created))}${v.updated && v.updated - v.created > 60000 ? " · edited " + esc(fmtDate(v.updated)) : ""}</span></div>`;
+function renderList() {
+  const m = MOD[ui.tab], all = Store.data[m.id] || [], q = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let items = all.filter(v => (!ui.filter || m.filterOf(v) === ui.filter) && q.every(w => m.text(v).toLowerCase().includes(w)));
+  items = items.slice().sort(m.sorts[ui.sort[m.id] || Object.keys(m.sorts)[0]]);
+  $("#count").textContent = all.length ? `${items.length} of ${all.length} ${m.noun}${all.length > 1 ? "s" : ""}` : "";
+  if (!all.length) { $("#list").innerHTML = `<div class="empty">No ${esc(m.noun)}s saved yet. Add your first one with the form${innerWidth > 860 ? " on the left" : " above"}.</div>`; return; }
+  if (!items.length) { $("#list").innerHTML = `<div class="empty">Nothing matches that search.</div>`; return; }
+  if (m.group) { $("#list").innerHTML = m.group(items); return; }
+  $("#list").innerHTML = items.map(v => `<article class="card${v.id === ui.editing ? " editing" : ""}" data-id="${esc(v.id)}">${m.card(v)}
+    ${(v.tags || []).length ? `<div class="chips">${v.tags.map(t => `<button class="chip" data-tag="${esc(t)}" style="min-height:28px;background:none">#${esc(t)}</button>`).join("")}</div>` : ""}
+    <div class="ca"><button class="link" data-act="edit">Edit</button>
+    ${ui.confirm === v.id ? `<button class="link danger" data-act="del">Yes, delete</button><button class="link" data-act="keep">Keep</button>` : `<button class="link" data-act="ask">Delete</button>`}
+    <span class="meta" style="align-self:center;margin-left:auto">Added ${esc(fmtDate(v.created))}${v.updated && v.updated - v.created > 60000 ? " · edited " + esc(fmtDate(v.updated)) : ""}</span></div></article>`).join("");
+  for (const v of items) if (ui.openTxt[v.id]) { const c = $("#list").querySelector(`.card[data-id="${CSS.escape(v.id)}"]`); if (c) fillText(c, v); }
+}
+$("#list").addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList || !d.classList.contains("txt")) return;
+  const card = d.closest(".card"), id = card.dataset.id, v = (Store.data.verses || []).find(x => x.id === id); if (!v) return;
+  if (d.open) { if (!ui.openTxt[id]) ui.openTxt[id] = true; fillText(card, v); } else delete ui.openTxt[id];
+}, true);
+$("#list").addEventListener("click", async e => {
+  const tag = e.target.closest("[data-tag]"); if (tag) { ui.q = tag.dataset.tag; renderTools(); renderList(); return; }
+  const wg = e.target.closest("[data-wg]");
+  if (wg) { const q = {s: wg.dataset.s, t: normWord(wg.dataset.w || ""), text: wg.dataset.w || wg.dataset.s, ver: null}; Finder.view = wg.dataset.wg === "cmp" ? "cmp" : "list";
+    location.hash = "read"; setTimeout(() => Finder.start(q), 60); return; }
+  const trb = e.target.closest("[data-tr]");
+  if (trb) { const card = trb.closest(".card"), v = Store.data.verses.find(x => x.id === card.dataset.id); ui.openTxt[v.id] = trb.dataset.tr; fillText(card, v); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const m = MOD[ui.tab], id = b.closest(".card").dataset.id, item = Store.data[m.id].find(x => x.id === id);
+  if (b.dataset.act === "reader") { prefs.book = item.book; prefs.chapter = +item.chapter || 1; sel.verse = item.verse ? String(item.verse) : null; sel.word = sel.strong = sel.at = null; savePrefs(); location.hash = "read"; return; }
+  if (b.dataset.act === "edit") { ui.editing = id; ui.confirm = null; ui.forceForm = true; render(); $("#formPane").scrollIntoView({block: "start"}); }
+  if (b.dataset.act === "ask") { ui.confirm = id; renderList(); }
+  if (b.dataset.act === "keep") { ui.confirm = null; renderList(); }
+  if (b.dataset.act === "del") {
+    ui.confirm = null; if (ui.editing === id) ui.editing = null;
+    try { await Store.remove(m.id, id); toast(`Deleted ${m.title(item)}`, () => Store.save(m.id, item)); } catch { toast("Couldn’t delete. Try again."); }
+    render();
+  }
+});
+$("#q").addEventListener("input", e => { ui.q = e.target.value; renderList(); });
+$("#filter").addEventListener("change", e => { ui.filter = e.target.value; renderList(); });
+$("#sort").addEventListener("change", e => { ui.sort[ui.tab] = e.target.value; renderList(); });
+
+/* ============ Render + routing ============ */
+let lastTab = null;
+function render() {
+  renderTabs();
+  const m = MOD[ui.tab], view = !!m.view;
+  document.querySelector("main").classList.toggle("wide", view);
+  $("#formPane").hidden = view; $("#listPane").hidden = view; $("#viewPane").hidden = !view;
+  if (view) { if (ui.tab !== lastTab) m.mount(); else m.apply?.(); lastTab = ui.tab; return; }
+  if (ui.editing && !(Store.data[ui.tab] || []).some(x => x.id === ui.editing)) { ui.editing = null; ui.forceForm = true; }
+  if (ui.tab !== lastTab || ui.forceForm) { ui.forceForm = false; renderForm(); }
+  lastTab = ui.tab; renderTools(); renderList();
+}
+function route() { const h = location.hash.slice(1); ui.tab = MOD[h] ? h : "read"; ui.editing = null; ui.q = ""; ui.filter = ""; ui.confirm = null; ui.forceForm = true; render(); }
+addEventListener("hashchange", route);
+
+/* ============ Backup, export, restore ============ */
+function exportJson() { return JSON.stringify({app: "scripture-word-study", version: 1, exported: new Date().toISOString(), ...Object.fromEntries(DATA_MODULES.map(m => [m.id, Store.data[m.id] || []])), marks: Store.data.marks || []}, null, 2); }
+function exportMd() {
+  let out = `# Scripture & Word Study\nExported ${today()}\n`;
+  const vs = (Store.data.verses || []).slice().sort(MOD.verses.sorts["Bible order"]);
+  out += `\n## Scripture (${vs.length})\n`;
+  for (const v of vs) out += `\n### ${refText(v)}${v.translation ? ` (${v.translation})` : ""}\n${v.notes || ""}\n${(v.tags||[]).length ? "Tags: " + v.tags.join(", ") + "\n" : ""}`;
+  const ws = (Store.data.words || []).slice().sort(MOD.words.sorts["A to Z"]);
+  out += `\n## Words (${ws.length})\n`;
+  for (const w of ws) out += `\n### ${w.word || w.original}\n${[w.original, w.translit, w.strongs, w.lang, w.pos].filter(Boolean).join(" · ")}\n${w.context ? "Found in: " + w.context + "\n" : ""}${w.definitions ? "\n**Definitions**\n" + w.definitions + "\n" : ""}${w.etymology ? "\n**Etymology**\n" + w.etymology + "\n" : ""}${w.notes ? "\n**Notes**\n" + w.notes + "\n" : ""}`;
+  return out;
+}
+async function offer(filename, data) {
+  if (NATIVE) {
+    try {
+      const fs = plugin("Filesystem"), share = plugin("Share");
+      const {uri} = await fs.writeFile({path: filename, data, directory: "CACHE", encoding: "utf8"});
+      await share.share({title: filename, dialogTitle: "Save or send " + filename, files: [uri]});
+      return;
+    } catch (e) { if (/cancel/i.test(String(e && (e.message || e)))) return; console.warn("share failed", e); }
+  }
+  try { const d = window.claude && await window.claude.use("downloads"); if (d) { await d.save({filename, data}); return; } } catch (e) { if (e && e.code === "declined") return; }
+  if (SITE) { // ordinary website: share sheet on phones (Save to Files), plain download elsewhere
+    const file = new File([data], filename, {type: "application/json"});
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: filename}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return;
+  }
+  showText(filename, data);
+}
+function showText(name, text) {
+  const md = $("#modal"); md.hidden = false;
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(name)}"><h2>${esc(name)}</h2><p class="hint">Downloads aren’t available here, so copy this and save it as a file.</p><textarea readonly>${esc(text)}</textarea><div class="acts"><button class="pri" id="cp">Copy</button><button id="cl">Close</button></div></div>`;
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { md.querySelector("textarea").select(); toast("Press Ctrl+C to copy"); } };
+  $("#cl").onclick = () => md.hidden = true;
+}
+$("#expJson").onclick = () => offer(`scripture-word-study-backup-${today()}.json`, exportJson());
+$("#expMd").onclick = () => offer(`scripture-word-study-${today()}.md`, exportMd());
+$("#impBtn").onclick = () => $("#impFile").click();
+$("#impFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let data; try { data = JSON.parse(await f.text()); } catch { toast("That file isn’t a valid backup."); return; }
+  let n = 0;
+  for (const m of DATA_MODULES) for (const raw of Array.isArray(data[m.id]) ? data[m.id] : []) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = {}; for (const fd of flat(m)) if (fd.k in raw) item[fd.k] = fd.k === "tags" ? (Array.isArray(raw.tags) ? raw.tags.map(String) : tagsOf(raw.tags)) : (fd.type === "number" ? (parseInt(raw[fd.k], 10) || "") : String(raw[fd.k] ?? ""));
+    item.id = /^[\w.~:@+-]{1,100}$/.test(raw.id || "") ? raw.id : uid(); item.created = +raw.created || Date.now(); item.updated = +raw.updated || item.created; if (raw.aiDraft) item.aiDraft = true;
+    try { await Store.save(m.id, item); n++; } catch { toast(`Restored ${n}, then stopped on an error.`); return; }
+  }
+  let nm = 0;
+  for (const raw of Array.isArray(data.marks) ? data.marks : []) {
+    if (!raw || typeof raw !== "object" || !CHAPS[raw.book] || !/^[\w.~:@+-]{1,100}$/.test(raw.id || "") || !validColor(String(raw.color || ""))) continue;
+    const item = {id: raw.id, book: raw.book, chapter: parseInt(raw.chapter, 10) || 1, verse: String(raw.verse ?? ""), kind: raw.kind === "word" ? "word" : "verse", color: String(raw.color), created: +raw.created || Date.now(), updated: +raw.updated || Date.now()};
+    if (item.kind === "word") Object.assign(item, {t: String(raw.t || ""), s: String(raw.s || ""), word: String(raw.word || "")});
+    try { await Store.save("marks", item); nm++; } catch { break; }
+  }
+  toast(`Restored ${n} entr${n === 1 ? "y" : "ies"}${nm ? ` and ${nm} highlight${nm === 1 ? "" : "s"}` : ""}. Matching ones were updated, nothing was duplicated.`);
+};
+
+/* ============ Bible manager: choose which Bibles appear in the reader ============
+   Every Bible is built into the app and this page, so hiding one only tidies the list; it can be shown again any time. */
+/* Translation history: when each Bible and text was first put into English, and where ours comes from */
+function showHistory() {
+  const md = $("#modal"); md.hidden = false;
+  const row = v => `<div class="sec"><b>${esc(v.name)}</b> <span class="meta">${esc(v.full)}</span><p style="margin:2px 0 0">${esc(v.hist || "")}</p></div>`;
+  const books = BOOKS.slice(3).flatMap(([, bs]) => bs.map(([b]) => b)).filter((b, i, a) => BOOKINFO[b] && !(b.startsWith("Shepherd") && a.indexOf(b) !== a.findIndex(x => x.startsWith("Shepherd"))));
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Translation history"><h2>Translation history</h2>
+    <h3>Bibles</h3>${BIBLES.map(row).join("")}
+    <h3>Library translations</h3>${VERSIONS.filter(v => v.lib).map(row).join("")}
+    <h3>Library texts: first in English</h3>${books.map(b => `<div class="sec"><b>${esc(b.startsWith("Shepherd") ? "Shepherd of Hermas" : b)}</b><p style="margin:2px 0 0">${esc(BOOKINFO[b])}</p></div>`).join("")}
+    <div class="acts"><button class="pri" id="hiDone">Done</button></div></div>`;
+  $("#hiDone").onclick = () => { md.hidden = true; };
+}
+function manageBibles() {
+  const md = $("#modal"); md.hidden = false;
+  const row = v => `<label class="bm"><input type="checkbox" data-bm="${v.id}"${prefs.hidden.includes(v.id) ? "" : " checked"}><div><b>${esc(v.name)}</b> <span class="meta">${v.mb.toFixed(1)} MB${v.strong ? " · Strong’s" : ""}</span><br><span class="meta">${esc(v.full)}</span></div></label>`;
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Bibles"><h2>Bibles</h2>
+    <p class="hint">All ${BIBLES.length} Bibles and ${VERSIONS.length - BIBLES.length} library translations are built in${NATIVE ? " to this app and work offline" : ""}. Untick one to hide it from the reader; tick it to bring it back. Your notes and highlights are never affected.</p>
+    <div>${BIBLES.map(row).join("")}</div><h3>Library (other early texts)</h3><div>${VERSIONS.filter(v => v.lib).map(row).join("")}</div><p class="hint bad" id="bmHint"></p>
+    <div class="acts"><button class="pri" id="bmDone">Done</button></div></div>`;
+  md.onchange = e => { const id = e.target.dataset.bm; if (!id) return;
+    if (!e.target.checked && !VMAP[id].lib && BIBLES.filter(v => !prefs.hidden.includes(v.id)).length <= 1) { e.target.checked = true; $("#bmHint").textContent = "Keep at least one Bible."; return; }
+    $("#bmHint").textContent = "";
+    prefs.hidden = prefs.hidden.filter(x => x !== id); if (!e.target.checked) { prefs.hidden.push(id); prefs.versions = prefs.versions.filter(x => x !== id); }
+    savePrefs(); };
+  $("#bmDone").onclick = () => { md.hidden = true; md.onchange = null; if (MOD[ui.tab].view) MOD[ui.tab].mount(); };
+}
+
+/* ============ Phone app wording ============ */
+if (SITE) $("#footNote").textContent = "Your entries are saved in this browser on this device only. Use “Back up” now and then and keep the file somewhere safe; “Restore from backup” brings entries back or moves them to another device. On iPhone, tap Share → Add to Home Screen to open it like an app. All Bible text is public domain; the Strong’s dictionary is James Strong’s 1894 lexicon via Open Scriptures (CC BY-SA).";
+if (NATIVE) $("#footNote").textContent = "Your entries are saved on this phone only. Use “Back up” now and then and keep the file somewhere safe (Drive, email); “Restore from backup” brings entries in from the Claude version or another phone. All Bibles and the Strong’s dictionary are built in and work offline.";
+
+/* ============ Full screen ============
+   Asks the browser for real full screen where the viewer allows it (only from a tap), and always hides the title block for more room.
+   If full screen is refused (some Claude apps don't allow it), the slim layout still applies. Remembered on this device. */
+{
+  const fsBtn = $("#fs"), de = document.documentElement;
+  const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  let compact = false; try { compact = localStorage.getItem("sws-compact") === "1"; } catch {}
+  const show = () => { const on = compact || isFS(); document.body.classList.toggle("compact", on); fsBtn.setAttribute("aria-pressed", on);
+    fsBtn.title = on ? "Exit full screen" : "Full screen"; fsBtn.querySelector("span").textContent = on ? "Exit full screen" : "Full screen";
+    fsBtn.querySelector("path").setAttribute("d", on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"); };
+  const keep = v => { compact = v; try { localStorage.setItem("sws-compact", v ? "1" : "0"); } catch {} };
+  fsBtn.onclick = async () => {
+    if (compact || isFS()) { keep(false); if (isFS()) try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} show(); return; }
+    keep(true); show();
+    const req = de.requestFullscreen || de.webkitRequestFullscreen;
+    if (NATIVE) return;
+    try { if (!req || (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false) throw 0; await req.call(de, {navigationUI: "hide"}); }
+    catch { toast("Full screen isn’t allowed here, so the title bar is hidden instead to give the Bible more room. Tap the same button to bring it back."); }
+  };
+  const changed = () => { if (!isFS() && compact && document.body.dataset.fs === "1") keep(false); document.body.dataset.fs = isFS() ? "1" : ""; show(); };
+  document.addEventListener("fullscreenchange", changed); document.addEventListener("webkitfullscreenchange", changed);
+  show();
+}
+
+/* ============ Desktop install (when opened in the Claude desktop app) ============ */
+(async () => { try { const d = window.claude && await window.claude.use("desktop"); const st = d && d.install && await d.install.state(); const b = $("#install");
+  if (st === "available") { b.hidden = false; b.onclick = () => d.install.request(); } else if (st === "installed" && d.install.open) { b.hidden = false; b.textContent = "Open app"; b.onclick = () => d.install.open(); } } catch {} })();
+
+/* ============ Start ============ */
+const h0 = location.hash.slice(1); ui.tab = MOD[h0] ? h0 : "read";
+render();
+Store.init([...DATA_MODULES.map(m => m.id), "marks"]).then(async () => { const p = await Store.loadPrefs(); if (p) { prefs = mergePrefs(p); if (MOD[ui.tab].view) MOD[ui.tab].mount(); } });
+}
+</script>
+</body>
+</html>
