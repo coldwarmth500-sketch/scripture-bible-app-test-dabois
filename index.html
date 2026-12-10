@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scripture">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+Hebrew:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+Hebrew:wght@500&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* VOICE: quiet, reverent, a study desk; few hues, fine rules, air.
    IDEA: a commonplace book: a bound notebook where references and words are copied out by hand.
@@ -32,6 +32,14 @@ nav{display:flex;gap:4px;max-width:1240px;margin:22px auto 0;flex-wrap:wrap}
 .navrow{display:flex;align-items:flex-end;gap:8px;max-width:1240px;margin:22px auto 0}.navrow nav{margin:0;flex:1}
 .fsb{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--band-ink);opacity:.85;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 6px 6px;cursor:pointer}
 .fsb:focus-visible{outline:2px solid var(--gilt)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.thm{display:grid;gap:6px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.thm[aria-pressed=true]{border-color:var(--acc)}.thm i{display:flex;height:26px;border-radius:7px;overflow:hidden}.thm i b{flex:1}
+.part{border-top:1px solid var(--line);padding:10px 0}.part summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px;font-weight:600}
+.part .dotc{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);flex:none}
+.slr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:14px}.slr input[type=range]{width:100%}.slr output{text-align:right;color:var(--mute)}
+.slr.h input{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);border-radius:6px;height:10px;appearance:none;-webkit-appearance:none}
+.setg h3{margin:18px 0 8px}.setg .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* Full screen: the title block is hidden so the reader gets the room; the tabs and this button stay */
 body.compact header .top{display:none}body.compact .navrow{margin-top:0}body.compact header{padding-top:max(6px,var(--safe-area-inset-top,0px),env(safe-area-inset-top))}
 nav a{color:var(--band-ink);text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;opacity:.75;min-height:44px}
@@ -210,7 +218,7 @@ main.wide{max-width:none}
     <div><h1>Scripture &amp; Word Study</h1><p class="sub">References you keep, words you dig into, and your own notes on both.</p></div>
     <div class="status"><span class="dot"></span><span id="status">Opening your notebook…</span><button id="install" class="link" style="color:var(--band-ink)" hidden>Install as app</button></div>
   </div>
-  <div class="navrow"><nav id="tabs"></nav><button type="button" id="fs" class="fsb" aria-pressed="false" title="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
+  <div class="navrow"><nav id="tabs"></nav><button type="button" id="fs" class="fsb" aria-pressed="false" title="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button type="button" id="gear" class="fsb" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button></div>
 </header>
 <main>
   <section id="viewPane" hidden></section>
@@ -373,13 +381,14 @@ const BOOKINFO = {
 BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
 const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
 const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
-  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100}, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
 let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
 function mergePrefs(p) {
   const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
   for (const k of Object.keys(d)) if (k !== "colors" && typeof p[k] === typeof d[k]) d[k] = p[k];
   if (p.colors && typeof p.colors === "object") for (const k of Object.keys(d.colors)) if (typeof p.colors[k] === "string" && validColor(p.colors[k])) d.colors[k] = p.colors[k];
   if (!["side", "stack", "single"].includes(d.layout)) d.layout = "side";
+  d.look = cleanLook(p.look);
   d.recent = (Array.isArray(d.recent) ? d.recent : []).filter(r => typeof r === "string" && CHAPS[r.split("|")[0]]).slice(0, 8);
   if (d.hlWord && d.hlVerse) d.hlVerse = false; // the two are now either/or
   if (!["verse", "chapter"].includes(d.hlScope)) d.hlScope = "verse";
@@ -392,6 +401,42 @@ function mergePrefs(p) {
   d.size = Math.min(28, Math.max(13, +d.size || 18));
   return d;
 }
+/* ============ App look: themes, custom colours, font and size (Settings) ============ */
+const LOOK_PARTS = [["band", "Top bar"], ["bg", "Page background"], ["card", "Cards and panels"], ["acc", "Buttons and accent"], ["ink", "Text"]];
+const THEMES = {
+  plum: {name: "Plum", band: "#4f1c42", bg: "#ffffff", card: "#faf8fb", acc: "#4f1c42", ink: "#1d1720"},
+  navy: {name: "Navy", band: "#1f3554", bg: "#ffffff", card: "#f5f8fc", acc: "#1f4f8f", ink: "#16202c"},
+  forest: {name: "Forest", band: "#234a32", bg: "#fdfefc", card: "#f3f7f1", acc: "#2f6b45", ink: "#18231b"},
+  parchment: {name: "Parchment", band: "#6b4a2b", bg: "#f7f0e1", card: "#fbf6ea", acc: "#7a4f22", ink: "#2b2117"},
+  night: {name: "Night", band: "#1a1420", bg: "#121015", card: "#1d1922", acc: "#d9a7cb", ink: "#ece6ef"}
+};
+const FONTS = [["", "Source Sans (default)"], ["Atkinson Hyperlegible", "Atkinson Hyperlegible (very clear)"], ["EB Garamond", "EB Garamond (book style)"], ["Georgia", "Georgia"], ["system-ui", "This device’s own font"]];
+const hexOk = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+function cleanLook(l) {
+  const d = {theme: "auto", custom: {}, font: "", scale: 100}; if (!l || typeof l !== "object") return d;
+  if (l.theme === "auto" || l.theme === "custom" || THEMES[l.theme]) d.theme = l.theme;
+  for (const [k] of LOOK_PARTS) if (l.custom && hexOk(l.custom[k])) d.custom[k] = l.custom[k];
+  if (d.theme === "custom" && LOOK_PARTS.some(([k]) => !d.custom[k])) d.theme = "auto";
+  if (FONTS.some(([f]) => f === l.font)) d.font = l.font;
+  d.scale = Math.min(130, Math.max(85, Math.round(+l.scale || 100)));
+  return d;
+}
+const lum = hex => { const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const lookColors = l => l.theme === "custom" ? l.custom : THEMES[l.theme] || null;
+function applyLook(l = prefs.look) {
+  const st = document.documentElement.style, c = lookColors(l);
+  for (const v of ["--band", "--band-ink", "--bg", "--card", "--acc", "--ink", "--mute", "--line", "color-scheme"]) st.removeProperty(v);
+  if (c) {
+    st.setProperty("--band", c.band); st.setProperty("--band-ink", lum(c.band) > .35 ? "#1d1720" : "#f6eef4");
+    st.setProperty("--bg", c.bg); st.setProperty("--card", c.card); st.setProperty("--acc", c.acc); st.setProperty("--ink", c.ink);
+    st.setProperty("--mute", `color-mix(in srgb, ${c.ink} 62%, ${c.bg})`); st.setProperty("--line", `color-mix(in srgb, ${c.ink} 14%, ${c.bg})`);
+    st.setProperty("color-scheme", lum(c.bg) < .2 ? "dark" : "light");
+  }
+  document.body.style.fontFamily = l.font ? `"${l.font}", "Source Sans 3", system-ui, sans-serif` : "";
+  document.body.style.zoom = l.scale === 100 ? "" : l.scale / 100;
+  try { localStorage.setItem("sws-look", JSON.stringify(l)); } catch {}
+}
+try { applyLook(cleanLook(JSON.parse(localStorage.getItem("sws-look") || "null"))); } catch {} // before saved settings arrive, so there's no flash
 let prefTimer;
 function savePrefs() { clearTimeout(prefTimer); prefTimer = setTimeout(() => Store.savePrefs(prefs), 700); }
 const validColor = c => typeof c === "string" && c.length < 40 && CSS.supports("color", c);
@@ -1455,6 +1500,72 @@ function manageBibles() {
 if (SITE) $("#footNote").textContent = "Your entries are saved in this browser on this device only. Use “Back up” now and then and keep the file somewhere safe; “Restore from backup” brings entries back or moves them to another device. On iPhone, tap Share → Add to Home Screen to open it like an app. All Bible text is public domain; the Strong’s dictionary is James Strong’s 1894 lexicon via Open Scriptures (CC BY-SA).";
 if (NATIVE) $("#footNote").textContent = "Your entries are saved on this phone only. Use “Back up” now and then and keep the file somewhere safe (Drive, email); “Restore from backup” brings entries in from the Claude version or another phone. All Bibles and the Strong’s dictionary are built in and work offline.";
 
+/* ============ Settings ============
+   App colours (themes or your own, with sliders), app font and size. The Reader's own options stay in the Reader for quick changes;
+   while Settings is open that same panel is moved in here, so both places always show the same settings. */
+function hexToHsl(hex) {
+  let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
+}
+function hslToHex(h, s, l) { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return "#" + [0, 8, 4].map(n => Math.round(f(n) * 255).toString(16).padStart(2, "0")).join(""); }
+function openSettings() {
+  const md = $("#modal"); md.hidden = false; const L = prefs.look;
+  const cur = () => lookColors(prefs.look) || (matchMedia("(prefers-color-scheme: dark)").matches && !document.documentElement.dataset.theme || document.documentElement.dataset.theme === "dark" ? THEMES.night : THEMES.plum);
+  const card = (id, name, c) => `<button type="button" class="thm" data-th="${id}" aria-pressed="${L.theme === id}"><i>${c ? ["band", "bg", "card", "acc", "ink"].map(k => `<b style="background:${c[k]}"></b>`).join("") : `<b style="background:#4f1c42"></b><b style="background:#fff"></b><b style="background:#141017"></b><b style="background:#d9a7cb"></b>`}</i>${esc(name)}</button>`;
+  const part = ([k, label]) => { const c = cur()[k], [h, s2, l2] = hexToHsl(c);
+    return `<details class="part" data-part="${k}"><summary><span class="dotc" style="background:${c}"></span>${esc(label)}<span class="meta" style="margin-left:auto">${c}</span></summary>
+      <div class="slr h"><span>Colour</span><input type="range" min="0" max="359" value="${h}" data-hsl="0" aria-label="${esc(label)} colour"><output>${h}°</output></div>
+      <div class="slr"><span>Strength</span><input type="range" min="0" max="100" value="${s2}" data-hsl="1" aria-label="${esc(label)} strength"><output>${s2}%</output></div>
+      <div class="slr"><span>Lightness</span><input type="range" min="0" max="100" value="${l2}" data-hsl="2" aria-label="${esc(label)} lightness"><output>${l2}%</output></div>
+      <div class="row" style="margin-top:6px"><label class="wheel" title="Colour wheel"><input type="color" value="${c}" aria-label="${esc(label)}: colour wheel"><span style="background:${c}"></span></label>
+      <input type="text" class="hex" value="${c}" aria-label="${esc(label)}: colour code" spellcheck="false" autocomplete="off" style="max-width:9em"></div></details>`; };
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Settings" class="setg"><div class="ch" style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Settings</h2><button type="button" class="link" id="stX">Done</button></div>
+    <h3>App colours</h3><div class="themes">${card("auto", "Plum, matches light/dark", null)}${Object.entries(THEMES).map(([id, t]) => card(id, t.name, t)).join("")}${card("custom", "My colours", L.theme === "custom" ? L.custom : null)}</div>
+    <p class="hint">Or make your own: open a part below and move the sliders. Changes show straight away.</p>
+    <div id="stParts">${LOOK_PARTS.map(part).join("")}</div>
+    <h3>Text</h3>
+    <label class="tg" style="display:grid;gap:4px">App font <select id="stFont">${FONTS.map(([f, n]) => `<option value="${esc(f)}"${f === L.font ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+    <div class="slr" style="grid-template-columns:8em minmax(0,1fr) 3.5em;margin-top:8px"><span>App text size</span><input type="range" id="stScale" min="85" max="130" step="5" value="${L.scale}"><output id="stScaleO">${L.scale}%</output></div>
+    <p class="hint">The Bible text has its own size under Reading below.</p>
+    <h3>Reading</h3><div id="stRead"></div>
+    <div class="acts"><button type="button" id="stReset">Reset look to default</button><button class="pri" id="stDone">Done</button></div></div>`;
+  // borrow the Reader's own options panel (same controls, same handlers) while Settings is open
+  const ro = $("#rOpts"), home = ro && ro.parentNode, mark = ro && document.createComment("rOpts");
+  if (ro) { home.replaceChild(mark, ro); $("#stRead").append(ro); ro.open = true; }
+  else $("#stRead").innerHTML = `<p class="hint">Bible text size, Strong’s numbers, highlight colours and what happens when you tap a word are in the Reader under “Display, highlighting &amp; colors”.</p><button type="button" id="stGoRead">Open the Reader’s options</button>`;
+  const save = () => { applyLook(); savePrefs(); };
+  const setPart = (k, hex, from) => {
+    if (prefs.look.theme !== "custom") { prefs.look.custom = {...cur()}; delete prefs.look.custom.name; prefs.look.theme = "custom"; }
+    prefs.look.custom[k] = hex; save();
+    for (const b of md.querySelectorAll(".thm")) b.setAttribute("aria-pressed", b.dataset.th === "custom");
+    const el = md.querySelector(`[data-part="${k}"]`); el.querySelector(".dotc").style.background = hex; el.querySelector("summary .meta").textContent = hex;
+    if (from !== "hsl") { const hsl = hexToHsl(hex); el.querySelectorAll("[data-hsl]").forEach((r, i) => { r.value = hsl[i]; r.nextElementSibling.textContent = hsl[i] + (i ? "%" : "°"); }); }
+    if (from !== "wheel") { el.querySelector("input[type=color]").value = hex; } el.querySelector(".wheel span").style.background = hex;
+    if (from !== "hex") { const t = el.querySelector(".hex"); t.value = hex; t.classList.remove("bad"); }
+  };
+  const close = () => { if (ro) { ro.open = false; mark.parentNode && mark.parentNode.replaceChild(ro, mark); } md.hidden = true; md.oninput = md.onclick = md.onchange = null; };
+  md.onclick = e => {
+    if (e.target === md || e.target.id === "stX" || e.target.id === "stDone") { close(); return; }
+    if (e.target.id === "stGoRead") { close(); location.hash = "read"; setTimeout(() => { const o = $("#rOpts"); if (o) { o.open = true; o.scrollIntoView({block: "start"}); } }, 80); return; }
+    if (e.target.id === "stReset") { prefs.look = cleanLook(null); save(); close(); openSettings(); return; }
+    const th = e.target.closest("[data-th]")?.dataset.th;
+    if (th) { if (th === "custom" && !Object.keys(prefs.look.custom).length) { prefs.look.custom = {...cur()}; delete prefs.look.custom.name; }
+      prefs.look.theme = th; save(); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; }
+  };
+  md.oninput = e => {
+    const t = e.target, el = t.closest("[data-part]");
+    if (t.id === "stScale") { prefs.look.scale = +t.value; $("#stScaleO").textContent = t.value + "%"; save(); return; }
+    if (!el) return; const k = el.dataset.part;
+    if (t.dataset.hsl != null) { const v = [...el.querySelectorAll("[data-hsl]")].map(r => +r.value); t.nextElementSibling.textContent = t.value + (t.dataset.hsl === "0" ? "°" : "%"); setPart(k, hslToHex(...v), "hsl"); }
+    else if (t.type === "color") setPart(k, t.value, "wheel");
+    else if (t.classList.contains("hex")) { const v = t.value.trim(); const ok = /^#?[0-9a-f]{6}$/i.test(v); t.classList.toggle("bad", !!v && !ok); if (ok) setPart(k, ("#" + v.replace("#", "")).toLowerCase(), "hex"); }
+  };
+  md.onchange = e => { if (e.target.id === "stFont") { prefs.look.font = e.target.value; save(); } };
+}
+$("#gear").onclick = () => openSettings();
+
 /* ============ Full screen ============
    Asks the browser for real full screen where the viewer allows it (only from a tap), and always hides the title block for more room.
    If full screen is refused (some Claude apps don't allow it), the slim layout still applies. Remembered on this device. */
@@ -1486,7 +1597,7 @@ if (NATIVE) $("#footNote").textContent = "Your entries are saved on this phone o
 /* ============ Start ============ */
 const h0 = location.hash.slice(1); ui.tab = MOD[h0] ? h0 : "read";
 render();
-Store.init([...DATA_MODULES.map(m => m.id), "marks"]).then(async () => { const p = await Store.loadPrefs(); if (p) { prefs = mergePrefs(p); if (MOD[ui.tab].view) MOD[ui.tab].mount(); } });
+Store.init([...DATA_MODULES.map(m => m.id), "marks"]).then(async () => { const p = await Store.loadPrefs(); if (p) { prefs = mergePrefs(p); applyLook(); if (MOD[ui.tab].view) MOD[ui.tab].mount(); } });
 }
 </script>
 </body>
