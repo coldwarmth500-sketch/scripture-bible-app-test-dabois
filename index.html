@@ -144,7 +144,20 @@ main.wide{display:block}
 .mkrow .swb{width:26px;height:26px;flex:none}.mkrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}.mkrow .mkx{min-height:32px;padding:0 10px;font-size:13px}
 .mkpick{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:2px dashed var(--mute);display:inline-grid;place-items:center;font-size:15px;cursor:pointer}
 .mkpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
-.selbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+/* the word/verse panel slides up over the text, so the text itself never moves */
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(720px,100%);max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:22px 16px max(12px,env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.22)}
+.selbar::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.selbar{padding-right:60px}.selbar .selx{position:absolute;top:10px;right:10px;min-width:44px;min-height:40px;padding:0 12px;border-radius:20px;font-size:15px;font-weight:700;background:var(--card)}
+/* Bibles and Display open as sheets over the page instead of pushing the text down */
+.rbtns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rbtn{flex:1 1 140px;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600;min-height:44px;padding:0 14px;text-align:left}
+.rsh{position:fixed;inset:0;z-index:8;background:rgb(0 0 0/.4);display:flex;align-items:flex-end;justify-content:center}
+.rsh>div{background:var(--bg);width:min(720px,100%);max-height:82vh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding:0 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0/.25)}
+.rsh .ch{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);margin:0 -18px 8px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.rsh .ch b{font-size:17px}
+.tabinfo{grid-column:1/-1;margin:0 0 -6px;font-size:14px;line-height:1.45;color:var(--mute)}.tabinfo b{color:var(--ink)}.tabinfo button{min-height:32px;padding:0 6px;font-size:14px;margin-left:4px}
+body.compact .tabinfo{display:none}
+.optin h3,.opts h3{font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:700}
 .rwrap{margin-top:12px;font-size:var(--rsize,18px)}
 /* ---- Book view (One Bible): a cover, then pages laid out with CSS columns and turned one (or two) at a time ---- */
 .bk{position:relative;margin:4px auto 0;perspective:1800px;user-select:none;-webkit-user-select:none}
@@ -266,7 +279,8 @@ main.wide{max-width:none}
   .rgrid{grid-template-columns:2em repeat(var(--n),minmax(160px,1fr))}
   .rwrap{margin-top:6px}.rwrap.side{font-size:calc(var(--rsize,18px) * .85)}
   .cell{padding:5px 8px;line-height:1.45}.rh{padding:5px 8px}.vn{padding:8px 2px}
-  .selbar{padding:6px 0}
+  .selbar{max-height:62vh}
+  .rbtns{margin-top:6px}.rbtn{min-height:38px}
   #lex{top:8px;bottom:8px;right:max(8px,env(safe-area-inset-right));left:auto;width:min(380px,55vw);max-height:none}
 }
 </style>
@@ -280,6 +294,7 @@ main.wide{max-width:none}
   <div class="navrow"><nav id="tabs"></nav><button type="button" id="fs" class="fsb" aria-pressed="false" title="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button type="button" id="gear" class="fsb" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button></div>
 </header>
 <main>
+  <p class="tabinfo" id="tabInfo" hidden></p>
   <section id="viewPane" hidden></section>
   <section class="pane" id="formPane"></section>
   <section class="pane" id="listPane">
@@ -440,7 +455,7 @@ const BOOKINFO = {
 BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
 const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
 const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
-  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: [], tex: {cover: "leather_red_02_coll1", pages: "", bg: "", str: 35}}, bookView: true, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: [], tex: {cover: "leather_red_02_coll1", pages: "", bg: "", str: 35}}, bookView: true, turnAnim: true, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
 let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
 function mergePrefs(p) {
   const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
@@ -478,8 +493,8 @@ const TEXTURES = [
   {id: "leather_red_02_coll2", name: "Grey leather", lum: .344, by: "Poly Haven", kind: "leather"},
   {id: "book_pattern_col2", name: "Maroon book cloth", lum: .023, by: "Poly Haven", kind: "cloth"},
   {id: "book_pattern_col1", name: "Green book cloth", lum: .05, by: "Poly Haven", kind: "cloth"},
-  {id: "quatrefoil_jacquard_fabric", name: "Red jacquard", lum: .064, by: "Poly Haven", kind: "cloth"},
-  {id: "crepe_satin", name: "Gold satin", lum: .457, by: "Poly Haven", kind: "cloth"},
+  {id: "quatrefoil_jacquard_fabric", name: "Red jacquard", lum: .073, by: "Poly Haven", kind: "cloth"},
+  {id: "crepe_satin", name: "Gold satin", lum: .479, by: "Poly Haven", kind: "cloth"},
   {id: "rough_linen", name: "Blue linen", lum: .396, by: "Poly Haven", kind: "cloth"},
   {id: "hessian_380", name: "Fine burlap", lum: .302, by: "Poly Haven", kind: "cloth"},
   {id: "hessian_230", name: "Coarse burlap", lum: .197, by: "Poly Haven", kind: "cloth", busy: "#a8977c"},
@@ -1010,6 +1025,10 @@ function readerCss() {
   r.classList.toggle("nored", !prefs.red); r.classList.toggle("noital", !prefs.italics); r.classList.toggle("novn", !prefs.vnums);
 }
 function chk(k, label) { return `<label class="tg"><input type="checkbox" data-p="${k}"${prefs[k] ? " checked" : ""}> ${esc(label)}</label>`; }
+/* A downward swipe that starts while the panel is scrolled to its top closes it */
+function swipeDown(el, fn) { if (!el) return; let y0 = null;
+  el.addEventListener("touchstart", e => { y0 = el.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; }, {passive: true});
+  el.addEventListener("touchend", e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 70) fn(); y0 = null; }, {passive: true}); }
 const READER = {
   id: "read", label: "Reader", view: true,
   mount() {
@@ -1022,15 +1041,16 @@ const READER = {
         <div class="seg" role="group" aria-label="Layout">${[["side", "Columns"], ["stack", "Stacked"], ["single", "One Bible"]].map(([k, l]) => `<button type="button" data-lay="${k}" aria-pressed="${prefs.layout === k}">${l}</button>`).join("")}</div>
       </div>
       <div class="vtabs" id="rTabs" hidden></div>
-      <details class="opts" id="rBibles"><summary>Bibles <span class="meta" id="rCount"></span></summary>
+      <div class="rbtns"><button type="button" class="rbtn" data-sheet="rShB">Bibles&nbsp;<span class="meta" id="rCount"></span></button><button type="button" class="rbtn" data-sheet="rShO">Display &amp; colors</button></div>
+      <div class="rsh" id="rShB" hidden><div role="dialog" aria-modal="true" aria-label="Bibles"><div class="ch"><b>Bibles</b><button type="button" class="link" data-shx>Done</button></div><div class="optin" id="rBibles">
         <p class="hint" style="margin-top:0">Tick as many as you want. Columns appear in the order you tick them; untick and tick again to move one to the end.</p>
         <div class="vlist">${BIBLES.filter(v => !prefs.hidden.includes(v.id)).map(v => `<label class="tg"><input type="checkbox" data-v="${v.id}"${prefs.versions.includes(v.id) ? " checked" : ""}> <b>${esc(v.name)}</b> <span class="meta">${esc(v.full)}${v.strong ? " · Strong’s" : ""}</span></label>`).join("")}</div>
         <p class="hint">Apocrypha, Enoch, the early Church writings and the creeds are in the book list (▾ at the top). Their translations show up by themselves when you open one.</p>
         <div class="acts"><button type="button" id="rManage">Show or hide Bibles…</button><button type="button" id="rHist">Translation history</button></div>
-      </details>
-      <details class="opts" id="rOpts"><summary>Display, highlighting &amp; colors</summary>
+      </div></div></div>
+      <div class="rsh" id="rShO" hidden><div role="dialog" aria-modal="true" aria-label="Display, highlighting and colors"><div class="ch"><b>Display, highlighting &amp; colors</b><button type="button" class="link" data-shx>Done</button></div><div class="optin" id="rOpts">
         <div class="ogrid">
-          <div><h3>Show</h3>${chk("strongs", "Strong’s numbers")}${chk("red", "Words of Jesus in red (KJV)")}${chk("italics", "Added words in italics (KJV)")}${chk("vnums", "Verse numbers")}
+          <div><h3>Show</h3>${chk("strongs", "Strong’s numbers")}${chk("red", "Words of Jesus in red (KJV)")}${chk("italics", "Added words in italics (KJV)")}${chk("vnums", "Verse numbers")}${chk("turnAnim", "Page-turn animation (Book view)")}
             <label class="tg">Text size <input type="range" min="13" max="28" data-p="size" value="${prefs.size}"></label></div>
           <div id="tapOpts"><h3>When I tap a word</h3>
             <p class="hint" style="margin:0 0 4px">Highlight one of these (ticking one turns the other off):</p>
@@ -1044,19 +1064,22 @@ const READER = {
         <h3>Colors</h3>
         ${colorCtl("word", "Same word")}${colorCtl("strong", "Same Strong’s")}${colorCtl("verse", "Verse")}${colorCtl("red", "Words of Jesus")}${colorCtl("num", "Strong’s numbers")}
         <div class="acts"><button type="button" id="rReset">Reset colors</button></div>
-      </details>
+      </div></div></div>
       <div class="selbar" id="rSel" hidden></div>
       <div id="rGrid" class="rwrap"></div>
       <p class="hint" id="rNote"></p>
     </div>
     <aside id="lex" hidden aria-label="Strong’s definition"></aside>
     <aside id="finder" hidden aria-label="Find everywhere"></aside>`;
-    this.jump = !!(sel.verse || sel.at); if (this.cover == null) this.cover = !this.jump; readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
+    this.jump = !!(sel.verse || sel.at); if (this.cover == null) this.cover = !this.jump;
+    // come back to the verse you were reading last time on this device
+    this.resumeV = null; if (!this.jump) { try { const [b, c, v] = (localStorage.getItem("sws-pos") || "").split("|"); if (b === prefs.book && +c === prefs.chapter && v) this.resumeV = v; } catch {} }
+    readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
     if (!sel.verse && !sel.at) scrollTo({top: 0});
   },
   fillChapters() { $("#rCount").textContent = `(${prefs.versions.length})`; $("#rRef").textContent = `${prefs.book} ${prefs.chapter}`; },
   go(book, ch, verse) {
-    this.jump = verse != null; this.page = this.bookEnd ? 1e9 : 0; this.bookEnd = false; if (this.jump) this.cover = false;
+    this.jump = verse != null; this.resumeV = null; this.page = this.bookEnd ? 1e9 : 0; this.bookEnd = false; if (this.jump) this.cover = false;
     prefs.book = book; prefs.chapter = Math.min(Math.max(1, ch), CHAPS[book] || 1); sel.verse = verse ? String(verse) : null; sel.word = sel.strong = sel.at = null;
     prefs.recent = [`${book}|${prefs.chapter}`, ...(prefs.recent || []).filter(r => r !== `${book}|${prefs.chapter}`)].slice(0, 8);
     this.fillChapters(); savePrefs(); this.load(); if (verse == null) scrollTo({top: 0});
@@ -1075,16 +1098,23 @@ const READER = {
     g.addEventListener("touchstart", e => { if (e.touches.length !== 1) { t0 = null; return; } const t = e.touches[0]; t0 = {x: t.clientX, y: t.clientY, at: Date.now(), sl: g.scrollLeft}; }, {passive: true});
     g.addEventListener("touchend", e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
       if (Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * 0.6 && Date.now() - t0.at < 700 && Math.abs(g.scrollLeft - t0.sl) < 4) {
-        if (g.querySelector(".bk .cover")) this.openCover(); else if (g.querySelector(".bk")) this.turn(dx < 0 ? 1 : -1); else this.step(dx < 0 ? 1 : -1); }
+        if (g.querySelector(".bk .cover")) { if (dx < 0) this.openCover(); else this.toEnd(); } else if (g.querySelector(".bk")) this.turn(dx < 0 ? 1 : -1); else this.step(dx < 0 ? 1 : -1); }
       t0 = null; }, {passive: true});
     if (!this.bkBound) { this.bkBound = true; let rt;
       // turning the phone sideways (or resizing the window) lays the pages out again: one page upright, two side by side
       addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if ($("#rGrid .bk")) this.draw(); }, 180); });
       addEventListener("keydown", e => { if (!$("#rGrid .bk") || !$("#modal").hidden || /input|select|textarea/i.test(e.target.tagName)) return;
-        if (e.key === "ArrowRight") { $("#rGrid .bk .cover") ? this.openCover() : this.turn(1); } if (e.key === "ArrowLeft" && !$("#rGrid .bk .cover")) this.turn(-1); }); }
+        if (e.key === "ArrowRight") { $("#rGrid .bk .cover") ? this.openCover() : this.turn(1); } if (e.key === "ArrowLeft") { $("#rGrid .bk .cover") ? this.toEnd() : this.turn(-1); } }); }
     g.addEventListener("click", e => { const b = e.target.closest("[data-bk]"); if (!b) return; const a = b.dataset.bk;
       if (a === "open") this.openCover(); if (a === "next") this.turn(1); if (a === "prev") this.turn(-1); if (a === "close") { this.cover = true; this.draw(); } });
     $("#rManage").onclick = () => manageBibles(); $("#rHist").onclick = () => showHistory();
+    // Bibles / Display sheets: open over the page; Done, a tap outside or a swipe down closes them
+    $("#reader").querySelector(".rbtns").onclick = e => { const id = e.target.closest("[data-sheet]")?.dataset.sheet; if (id) $("#" + id).hidden = false; };
+    for (const sh of $("#reader").querySelectorAll(".rsh")) {
+      sh.addEventListener("click", e => { if (e.target === sh || e.target.closest("[data-shx]")) sh.hidden = true; });
+      swipeDown(sh.firstElementChild, () => { sh.hidden = true; });
+    }
+    swipeDown($("#rSel"), () => { sel.word = sel.strong = sel.verse = sel.at = null; this.apply(); });
     $("#rBibles").addEventListener("change", e => { const id = e.target.dataset.v; if (!id) return;
       prefs.versions = prefs.versions.filter(x => x !== id); if (e.target.checked) prefs.versions.push(id); $("#rCount").textContent = `(${prefs.versions.length})`; savePrefs(); this.load(); });
     const opts = $("#rOpts");
@@ -1092,22 +1122,30 @@ const READER = {
       prefs[p] = e.target.type === "checkbox" ? e.target.checked : p === "size" ? +e.target.value : e.target.value;
       if (p === "hlWord" && prefs.hlWord) prefs.hlVerse = false; if (p === "hlVerse" && prefs.hlVerse) prefs.hlWord = false;
       if ((p === "hlText" || p === "hlStrong") && !prefs.hlText && !prefs.hlStrong) { prefs[p] = true; e.target.checked = true; toast("Keep at least one way of matching words."); }
-      savePrefs(); readerCss();
+      const a = this.spot(); savePrefs(); readerCss(); this.keep(a);
       if (p === "strongs" || p === "layout") this.draw(); if (p.startsWith("hl")) { if (p === "hlVerse" || p === "hlWord") { sel.verse = null; } this.syncTap(); this.apply(); } });
-    opts.addEventListener("input", e => { if (e.target.dataset.p === "size") { prefs.size = +e.target.value; readerCss(); savePrefs(); }
+    opts.addEventListener("input", e => { if (e.target.dataset.p === "size") { const a = this.spot(); prefs.size = +e.target.value; readerCss(); this.keep(a); savePrefs(); }
       const cc = e.target.closest(".cc"); if (!cc) return;
       if (e.target.type === "color") this.setColor(cc, e.target.value);
       if (e.target.classList.contains("hex")) { const v = e.target.value.trim(); e.target.classList.toggle("bad", !!v && !validColor(v)); if (validColor(v)) this.setColor(cc, v, true); } });
     opts.addEventListener("click", e => { const b = e.target.closest(".swb"); if (b) this.setColor(b.closest(".cc"), b.dataset.c);
       if (e.target.id === "rReset") { prefs.colors = {...DEFAULT_PREFS.colors}; savePrefs(); readerCss(); for (const cc of opts.querySelectorAll(".cc")) this.setColor(cc, prefs.colors[cc.dataset.key]); } });
+    // a touch that scrolled the page (or stopped a fling) is not a tap
+    if (!this.tapBound) { this.tapBound = true; addEventListener("scroll", () => { this.lastScroll = Date.now(); clearTimeout(this.posT); this.posT = setTimeout(() => { if ($("#rGrid .vn") && !$("#rGrid .bk")) this.savePos(); }, 600); }, {passive: true}); }
+    g.addEventListener("touchstart", e => { const t = e.touches[0]; this.tp = {x: t.clientX, y: t.clientY, fling: Date.now() - (this.lastScroll || 0) < 150}; this.noTap = false; }, {passive: true});
+    g.addEventListener("touchmove", e => { const t = e.touches[0]; if (this.tp && Math.hypot(t.clientX - this.tp.x, t.clientY - this.tp.y) > 10) this.noTap = true; }, {passive: true});
+    g.addEventListener("touchend", () => { if (this.tp && this.tp.fling) this.noTap = true; clearTimeout(this.ntT); this.ntT = setTimeout(() => { this.noTap = false; }, 450); }, {passive: true});
     $("#rGrid").addEventListener("click", e => {
+      if (e.target.closest("[data-bk]")) return;
+      if (this.noTap) { this.noTap = false; return; }
+      if (!e.target.closest(".sn,.vn,.w")) { if (!$("#rSel").hidden) { sel.word = sel.strong = sel.verse = sel.at = null; this.apply(); } return; } // tapping blank space closes the panel
       const sn = e.target.closest(".sn"); if (sn) { this.lex(sn.dataset.s, sn.previousElementSibling?.textContent || ""); return; }
-      const vn = e.target.closest(".vn"); if (vn) { sel.verse = sel.verse === vn.dataset.v ? null : vn.dataset.v; sel.word = sel.strong = sel.at = null; this.apply(); return; }
+      const vn = e.target.closest(".vn"); if (vn) { sel.verse = sel.verse === vn.dataset.v ? null : vn.dataset.v; sel.word = sel.strong = sel.at = null; this.apply(); this.reveal(vn); return; }
       const w = e.target.closest(".w"); if (!w) return;
       const t = w.dataset.t, s = w.dataset.s || null, v = w.closest("[data-v]")?.dataset.v || null;
       if (sel.word === t && sel.strong === s && sel.at === v) { sel.word = sel.strong = sel.at = null; sel.verse = null; }
       else { sel.word = t; sel.strong = s; sel.at = v; sel.wordText = w.textContent; sel.verse = null; sel.ver = w.closest(".cell")?.dataset.b || null; }
-      this.apply();
+      this.apply(); this.reveal(w);
     });
     $("#rGrid").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("sn")) { e.preventDefault(); e.target.click(); } });
     const mkTarget = t => [sel.verse ?? sel.at, t === "word" ? {t: sel.word, s: sel.strong, text: sel.wordText} : null];
@@ -1157,7 +1195,7 @@ const READER = {
     // Same chapter (a Bible ticked, a setting changed): keep the text on screen while it reloads, so the page doesn't jump
     if (readerData.book === book && readerData.ch === ch && g.querySelector(".cell")) g.style.minHeight = g.offsetHeight + "px";
     else g.innerHTML = `<p class="meta">Loading ${esc(book)} ${ch}…</p>`;
-    let idx; try { idx = await getIndex(); } catch { g.innerHTML = `<div class="empty">Couldn’t load the Bibles. Check your connection.</div>`; return; }
+    let idx; try { idx = await getIndex(); this.idx = idx; } catch { g.innerHTML = `<div class="empty">Couldn’t load the Bibles. Check your connection.</div>`; return; }
     // Ticked Bibles that have this book, plus any library text that has it (shown automatically). If none do, every shown version that has it.
     let have = want.filter(id => hasBook(idx, id, book)); const fell = !have.length && want.length > 0, missing = have.length ? want.filter(id => !have.includes(id)) : [];
     if (!have.length) have = BIBLES.filter(v => !prefs.hidden.includes(v.id) && hasBook(idx, v.id, book)).map(v => v.id);
@@ -1180,6 +1218,7 @@ const READER = {
   },
   draw() {
     const g = $("#rGrid"), d = readerData; if (!g || !d.cols) return;
+    const spot = !this.jump && !this.resumeV && this.spot();
     if (!d.cols.length) { g.innerHTML = `<div class="empty">None of the ticked Bibles include ${esc(d.book)} ${d.ch}.</div>`; return; }
     const maxV = Math.max(...d.cols.map(([, v]) => v.length - 1));
     const verses = []; for (let n = 0; n <= maxV; n++) if (d.cols.some(([, v]) => v[n])) verses.push(n);
@@ -1196,7 +1235,7 @@ const READER = {
       g.className = "rwrap stack";
       g.innerHTML = verses.map(n => `<div class="sv" data-v="${n}"><button type="button" class="vn" data-v="${n}">${vlabel(n)}</button><div>${d.cols.map(([id, v]) => v[n] ? `<div class="sl"><span class="vtag">${esc(VMAP[id].name)}</span>${cell(id, v, n)}</div>` : "").join("")}</div></div>`).join("");
     } else if (single && prefs.bookView && !VMAP[prefs.one]?.rtl && (d.all || d.cols).some(([id, v]) => id === prefs.one && v)) {
-      this.drawBook(g, d); this.jump = false; return;
+      this.drawBook(g, d); this.jump = false; this.keep(spot); return;
     } else {
       g.className = "rwrap side";
       const all = single ? (d.all || d.cols).filter(([id]) => id === prefs.one) : d.all || d.cols, nos = all.filter(([, v]) => !v);
@@ -1206,8 +1245,24 @@ const READER = {
     this.apply();
     // Scroll to the chosen verse only after going somewhere, never on a redraw (ticking a Bible, changing a setting)
     const sv = sel.verse ?? sel.at; if (sv && this.jump) g.querySelector(`.vn[data-v="${CSS.escape(sv)}"]`)?.scrollIntoView({block: "center"});
-    this.jump = false; g.style.minHeight = "";
+    else if (this.resumeV) { const el = g.querySelector(`.vn[data-v="${CSS.escape(this.resumeV)}"]`); if (el) scrollTo({top: scrollY + el.getBoundingClientRect().top - 70}); }
+    else this.keep(spot);
+    this.jump = false; this.resumeV = null; g.style.minHeight = "";
   },
+  /* ---- Keep your place: note the verse at the top of the screen before something changes, put it back after ---- */
+  reveal(el) { // if the panel covers what you tapped, nudge the page just enough to show it
+    requestAnimationFrame(() => { const bar = $("#rSel"); if (!el || !bar || bar.hidden || el.closest(".bk")) return;
+      const over = el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 12; if (over > 0) scrollBy({top: over, behavior: "smooth"}); });
+  },
+  spot() {
+    const g = $("#rGrid"); if (!g) return null; const gr = g.getBoundingClientRect();
+    const bk = g.querySelector(".bk"); if (bk) return {el: () => $("#rGrid .bk"), top: bk.getBoundingClientRect().top};
+    if (gr.top > 0) return {el: () => $("#rGrid"), top: gr.top};
+    for (const vn of g.querySelectorAll(".vn[data-v]")) { const r = vn.getBoundingClientRect(); if (r.bottom > 4) { const v = vn.dataset.v; return {v, el: () => $(`#rGrid .vn[data-v="${CSS.escape(v)}"]`) || $("#rGrid"), top: r.top}; } }
+    return null;
+  },
+  keep(a) { if (!a) return; const el = a.el(); if (!el) return; const d = el.getBoundingClientRect().top - a.top; if (Math.abs(d) > 1) scrollBy(0, d); },
+  savePos() { const a = this.spot(); const v = a && a.v || this.bookV; if (v == null) return; try { localStorage.setItem("sws-pos", `${prefs.book}|${prefs.chapter}|${v}`); } catch {} },
   /* ---- Book view ---- */
   bookSize(g) {
     const w = g.clientWidth || innerWidth - 32, spread = innerWidth > innerHeight && w >= 620;
@@ -1223,7 +1278,7 @@ const READER = {
     if (this.cover) {
       g.innerHTML = `<div class="bk" style="${style}"><div class="cover" data-bk="open" role="button" tabindex="0" aria-label="Open the book">
         <div class="t"><b>${V.lib ? esc(d.book) : "HOLY BIBLE"}</b><svg viewBox="0 0 34 52" aria-hidden="true"><path d="M17 2v48M5 16h24" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>${esc(V.full)}</span></div>
-        <div class="h">Tap or swipe to open</div></div></div>`;
+        <div class="h">Tap or swipe left to open · swipe right for the last page</div></div></div>`;
       return;
     }
     const nums = []; for (let n = 0; n < vs.length; n++) if (vs[n]) nums.push(n);
@@ -1235,7 +1290,8 @@ const READER = {
     this.pages = Math.max(1, Math.round((flow.scrollWidth + z.gap) / step));
     const per = z.spread ? 2 : 1;
     const sv = sel.verse ?? sel.at;
-    if (this.jump && sv != null) { const el = flow.querySelector(`.vn[data-v="${CSS.escape(String(sv))}"]`); if (el) this.page = Math.floor((el.getBoundingClientRect().left - flow.getBoundingClientRect().left) / step); }
+    const want = this.jump && sv != null ? String(sv) : this.resumeV; this.resumeV = null;
+    if (want != null) { const el = flow.querySelector(`.vn[data-v="${CSS.escape(want)}"]`); if (el) this.page = Math.floor((el.getBoundingClientRect().left - flow.getBoundingClientRect().left) / step); }
     this.page = Math.min(Math.max(0, this.page || 0), this.pages - 1); this.page -= this.page % per;
     this.showPage();
   },
@@ -1244,18 +1300,23 @@ const READER = {
     flow.style.transform = `translateX(${-this.page * (z.pw + z.gap)}px)`;
     const per = z.spread ? 2 : 1, a = this.page + 1, b = Math.min(this.pages, this.page + per);
     $("#bkNo").textContent = `${prefs.book} ${prefs.chapter} · page ${a === b ? a : a + "–" + b} of ${this.pages}`;
+    const fx = flow.getBoundingClientRect().left, step = z.pw + z.gap; this.bookV = null;
+    for (const vn of flow.querySelectorAll(".vn[data-v]")) if (Math.floor((vn.getBoundingClientRect().left - fx) / step + .01) >= this.page) { this.bookV = vn.dataset.v; break; }
+    this.savePos();
   },
   openCover() {
     const c = $("#rGrid .bk .cover"); if (!c) return; this.cover = false;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { this.draw(); return; }
     c.classList.add("open"); setTimeout(() => { this.draw(); this.bookTop(); }, 520);
   },
+  ends() { const has = this.idx ? BOOK_NAMES.filter(b => hasBook(this.idx, prefs.one, b)) : BOOK_NAMES; return [has[0] || BOOK_NAMES[0], has[has.length - 1] || BOOK_NAMES[BOOK_NAMES.length - 1]]; },
+  toEnd() { const last = this.ends()[1]; this.cover = false; this.bookEnd = true; this.go(last, CHAPS[last]); }, // back from the cover: the last page of the book
   bookTop() { const b = $("#rGrid .bk"); if (b && Math.abs(b.getBoundingClientRect().top - 6) > 40) scrollTo({top: scrollY + b.getBoundingClientRect().top - 6, behavior: "smooth"}); },
   turn(dir) {
     const g = $("#rGrid"), sheet = g.querySelector(".bk .sheet"), z = this.bz; if (!sheet) return; this.bookTop();
     const per = z.spread ? 2 : 1, np = this.page + dir * per;
     // the turning page: a copy of what's showing now, over the right page (forward) or the left page (back)
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefs.turnAnim && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const r = sheet.getBoundingClientRect(), half = z.spread, fwd = dir > 0;
       const left = half && fwd ? r.left + r.width / 2 : r.left, width = half ? r.width / 2 : r.width;
       const w = document.createElement("div"), f = document.createElement("div"); f.className = "flap"; w.className = "flapw bk" + (half ? " spread" : ""); // .bk so the copy keeps the page's paper, font and columns
@@ -1267,8 +1328,10 @@ const READER = {
       f.getBoundingClientRect(); f.style.transform = `rotateY(${fwd ? -100 : 100}deg)`; f.classList.add("go");
       setTimeout(() => w.remove(), 520);
     }
-    if (np >= this.pages) { if (!(prefs.book === BOOK_NAMES[BOOK_NAMES.length - 1] && prefs.chapter === CHAPS[prefs.book])) this.step(1); return; }
-    if (np < 0) { this.bookEnd = true; this.step(-1); return; }
+    // like a real book: before the first page and after the last page is the cover
+    const [first, last] = this.ends();
+    if (np >= this.pages) { if (prefs.book === last && prefs.chapter === CHAPS[last]) { this.cover = true; this.draw(); } else this.step(1); return; }
+    if (np < 0) { if (prefs.book === first && prefs.chapter === 1) { this.cover = true; this.draw(); } else { this.bookEnd = true; this.step(-1); } return; }
     this.page = np; this.showPage();
   },
   apply() {
@@ -1310,12 +1373,14 @@ const READER = {
     const sv = sel.verse ?? sel.at; if (sv != null && sv !== "0") parts.push(`<button type="button" class="link" data-sa="save">Save this verse</button>`);
     // palettes to save a highlight on the selected verse / tapped word
     const palette = (target, cur, label) => `<div class="mkrow"><span>${esc(label)}</span>${MARK_COLORS.map(c => `<button type="button" class="swb${cur && cur.toLowerCase() === c ? " on" : ""}" data-mk="${target}" data-c="${c}" style="background:${c}" aria-label="Highlight with ${c}"></button>`).join("")}<label class="mkpick" title="Pick any colour">+<input type="color" data-mkc="${target}" value="${cur && /^#[0-9a-f]{6}$/i.test(cur) ? cur : "#ffe08a"}" aria-label="Pick any colour"></label>${cur ? `<button type="button" class="mkx" data-mkx="${target}">Remove</button>` : ""}</div>`;
-    if (parts.length) parts.push(`<button type="button" class="link" data-sa="clear">Clear</button>`);
+    if (parts.length) parts.push(`<button type="button" class="selx" data-sa="clear" aria-label="Close this panel">✕</button>`);
     if (sv != null) {
       if (sel.at != null && sel.word) { const m = mk.find(m => m.id === markId(prefs.book, prefs.chapter, sel.at, {t: sel.word, s: sel.strong})); parts.push(palette("word", m?.color, `Highlight “${sel.wordText}”:`)); }
       parts.push(palette("verse", vMarks[sv], `Highlight verse ${sv}:`));
     }
     bar.hidden = !parts.length; bar.innerHTML = parts.join("");
+    // room at the bottom so the last verses can still scroll up above the panel (nothing above them moves)
+    const rd = $("#reader"); if (rd) rd.style.paddingBottom = bar.hidden ? "" : bar.offsetHeight + 16 + "px";
   },
   async lex(s, word) {
     const p = $("#lex"); if (!p || !s) return; p.hidden = false;
@@ -1582,8 +1647,18 @@ $("#sort").addEventListener("change", e => { ui.sort[ui.tab] = e.target.value; r
 
 /* ============ Render + routing ============ */
 let lastTab = null;
+/* One line under the tabs saying what each tab is for ("Got it" hides it on this device; Settings can show them again) */
+const TAB_INFO = {
+  read: "<b>Reader:</b> read the Bible here. Compare translations side by side (Columns or Stacked), or read one like a book (One Bible). Tap any word to highlight it in every Bible, see its meaning, find it everywhere or save it.",
+  verses: "<b>Scripture:</b> your saved verses, like a notebook. In the Reader, tap a verse number and then “Save this verse”, or fill in the form here. Add notes and tags, then search or sort them in the list.",
+  words: "<b>Words:</b> your word studies. In the Reader, tap a word in a Bible with Strong’s numbers (like the KJV) and then “Save word”, which fills in the Hebrew or Greek for you. Or fill in the form here. Each save keeps what the word means in that verse."
+};
+function tipsHidden() { try { return JSON.parse(localStorage.getItem("sws-tips-off") || "[]"); } catch { return []; } }
+function renderTabInfo() { const p = $("#tabInfo"), t = TAB_INFO[ui.tab]; if (!p) return; p.hidden = !t || tipsHidden().includes(ui.tab);
+  if (!p.hidden) p.innerHTML = `${t}<button type="button" class="link" id="tipOff">Got it</button>`; }
+$("#tabInfo").addEventListener("click", e => { if (e.target.id !== "tipOff") return; try { localStorage.setItem("sws-tips-off", JSON.stringify([...new Set([...tipsHidden(), ui.tab])])); } catch {} $("#tabInfo").hidden = true; });
 function render() {
-  renderTabs();
+  renderTabs(); renderTabInfo();
   const m = MOD[ui.tab], view = !!m.view;
   document.querySelector("main").classList.toggle("wide", view);
   $("#formPane").hidden = view; $("#listPane").hidden = view; $("#viewPane").hidden = !view;
@@ -1724,6 +1799,7 @@ function openSettings() {
     <label class="tg" style="display:grid;gap:4px">App font <select id="stFont">${FONTS.map(([f, n]) => `<option value="${esc(f)}"${f === L.font ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
     <div class="slr" style="grid-template-columns:8em minmax(0,1fr) 3.5em;margin-top:8px"><span>App text size</span><input type="range" id="stScale" min="85" max="130" step="5" value="${L.scale}"><output id="stScaleO">${L.scale}%</output></div>
     <p class="hint">The Bible text has its own size under Reading below.</p>
+    <button type="button" id="stTips">Show what each tab is for again</button>
     <h3>Reading</h3><div id="stRead"></div>
     <div class="acts"><button type="button" id="stReset">Reset look to default</button><button class="pri" id="stDone">Done</button></div></div>`;
   // borrow the Reader's own options panel (same controls, same handlers) while Settings is open
@@ -1745,7 +1821,8 @@ function openSettings() {
   const close = () => { if (ro) { ro.open = false; mark.parentNode && mark.parentNode.replaceChild(ro, mark); } md.hidden = true; md.oninput = md.onclick = md.onchange = null; };
   md.onclick = e => {
     if (e.target === md || e.target.id === "stX" || e.target.id === "stDone") { close(); return; }
-    if (e.target.id === "stGoRead") { close(); location.hash = "read"; setTimeout(() => { const o = $("#rOpts"); if (o) { o.open = true; o.scrollIntoView({block: "start"}); } }, 80); return; }
+    if (e.target.id === "stGoRead") { close(); location.hash = "read"; setTimeout(() => { const o = $("#rShO"); if (o) o.hidden = false; }, 80); return; }
+    if (e.target.id === "stTips") { try { localStorage.removeItem("sws-tips-off"); } catch {} renderTabInfo(); toast("Tab descriptions are back"); return; }
     if (e.target.id === "stReset") { prefs.look = {...cleanLook(null), saved: prefs.look.saved}; save(); close(); openSettings(); return; }
     if (e.target.id === "stSave") { const name = $("#stName").value.trim() || `My colours ${prefs.look.saved.length + 1}`;
       const old = prefs.look.saved.find(x => x.name.toLowerCase() === name.toLowerCase()), id = old ? old.id : Date.now().toString(36);
@@ -1786,8 +1863,9 @@ $("#gear").onclick = () => openSettings();
 const Back = {
   on: NATIVE || SITE || window.top === window, depth: 0, quiet: 0,
   open() { // what's showing now, topmost first
-    const md = $("#modal"), lx = $("#lex"), fd = $("#finder");
-    return [!md.hidden && "modal", lx && !lx.hidden && "lex", fd && !fd.hidden && !fd.classList.contains("mini") && "finder"].filter(Boolean);
+    const md = $("#modal"), lx = $("#lex"), fd = $("#finder"), sb = $("#rShB"), so = $("#rShO"), rs = $("#rSel");
+    return [!md.hidden && "modal", lx && !lx.hidden && "lex", fd && !fd.hidden && !fd.classList.contains("mini") && "finder",
+      sb && !sb.hidden && "shB", so && !so.hidden && "shO", rs && !rs.hidden && "sel"].filter(Boolean);
   },
   closeTop() {
     const top = this.open()[0]; if (!top) return false;
@@ -1796,7 +1874,9 @@ const Back = {
       const b = $("#modal").querySelector("#stDone,#bmDone,#hiDone,#cmpX,#cl,[data-n=x]");
       if (b) b.click(); else $("#modal").hidden = true;
     } else if (top === "lex") ($("#lex").querySelector("[data-x=close]") || {click() { $("#lex").hidden = true; }}).click();
-    else ($("#finder").querySelector("[data-f=close]") || {click() { $("#finder").hidden = true; }}).click();
+    else if (top === "finder") ($("#finder").querySelector("[data-f=close]") || {click() { $("#finder").hidden = true; }}).click();
+    else if (top === "shB") $("#rShB").hidden = true; else if (top === "shO") $("#rShO").hidden = true;
+    else $("#rSel").querySelector("[data-sa=clear]")?.click();
     return true;
   },
   sync() { // one history step per open thing
@@ -1813,7 +1893,7 @@ if (Back.on) {
     Back.sync();
   });
   const watch = new MutationObserver(() => setTimeout(() => Back.sync(), 0));
-  const hook = () => { for (const id of ["#modal", "#lex", "#finder"]) { const el = $(id); if (el && !el.dataset.bw) { el.dataset.bw = 1; watch.observe(el, {attributes: true, attributeFilter: ["hidden", "class"]}); } } };
+  const hook = () => { for (const id of ["#modal", "#lex", "#finder", "#rShB", "#rShO", "#rSel"]) { const el = $(id); if (el && !el.dataset.bw) { el.dataset.bw = 1; watch.observe(el, {attributes: true, attributeFilter: ["hidden", "class"]}); } } };
   hook(); new MutationObserver(hook).observe($("#viewPane"), {childList: true, subtree: false});
 }
 
