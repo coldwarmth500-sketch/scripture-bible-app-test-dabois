@@ -179,11 +179,27 @@ main.wide{display:block}
 .bk .cover .h{position:absolute;bottom:28px;left:0;right:0;font:600 13px/1 "Source Sans 3",sans-serif;letter-spacing:.08em;opacity:.7}
 .bk .cover.open{transform:rotateY(-105deg);opacity:0}
 /* the page that turns: a copy of the old page swinging away over the spine */
-.flapw{position:fixed;z-index:5;pointer-events:none;overflow:hidden;perspective:1600px}
+.flapw{position:fixed;z-index:5;pointer-events:none;overflow:hidden;perspective:1600px;margin:0}
 .flap{position:absolute;overflow:hidden;transition:transform .5s cubic-bezier(.35,.1,.3,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/0),rgb(0 0 0/.18));opacity:0;transition:opacity .5s}
 .flap.go::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.flap,.bk .cover{transition:none}}
+/* textures you pick in Settings (CC0 photos in tex/): cover, book pages, app background */
+:root.txc .bk .cover{background:linear-gradient(90deg,rgb(0 0 0/.45),rgb(0 0 0/.1) 4%,transparent 7%),radial-gradient(130% 100% at 40% 30%,transparent 35%,rgb(0 0 0/.38)),var(--txc) center/cover,#3a120e}
+:root.txc .bk .cover .t{text-shadow:0 1px 0 rgb(0 0 0/.6),0 -1px 0 rgb(255 230 160/.25),0 0 10px rgb(0 0 0/.6)}
+:root.txc-lt .bk .cover{color:#4a2c10}
+:root.txc-busy .bk .cover .h{opacity:1;text-shadow:0 0 6px var(--txavg),0 0 6px var(--txavg),0 0 3px var(--txavg)}
+:root.txc-busy .bk .cover .t{background:var(--txavg);border-radius:40px;box-shadow:0 0 26px 20px var(--txavg);padding:.9em 1.1em;margin:0 1.6em}
+:root.txc-lt .bk .cover .t{text-shadow:0 1px 0 rgb(255 255 255/.45),0 -1px 0 rgb(0 0 0/.2),0 0 10px rgb(255 244 222/.7)}
+:root.txc-lt .bk .cover::before{border-color:rgb(90 56 20/.7);box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgb(90 56 20/.4)}
+:root.txp .bk .sheet{background:linear-gradient(90deg,rgb(0 0 0/.07),transparent 5%),linear-gradient(var(--txpw),var(--txpw)),var(--txp) 0 0/420px,#fbf5e6}
+:root.txp .bk.spread .sheet{background:linear-gradient(90deg,transparent 47%,rgb(0 0 0/.13) 50%,transparent 53%),linear-gradient(90deg,rgb(0 0 0/.06),transparent 4%,transparent 96%,rgb(0 0 0/.06)),linear-gradient(var(--txpw),var(--txpw)),var(--txp) 0 0/420px,#fbf5e6}
+:root.txb body{background:linear-gradient(var(--txbw),var(--txbw)),var(--txb) 0 0/380px,var(--bg)}
+.txr{display:grid;gap:6px;margin:10px 0}.txr>b{font-size:15px}
+.txs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.tx{flex:none;width:86px;display:grid;gap:4px;padding:4px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;line-height:1.2;text-align:center;cursor:pointer;scroll-snap-align:start}
+.tx[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tx i{display:block;height:64px;border-radius:6px;background:var(--sw) center/cover,var(--card);border:1px solid var(--line)}
 .vtabs .bkt{margin-left:auto}
 .rwrap.side{overflow-x:auto}.rh.off{opacity:.55}.cell.none{color:var(--mute);font-size:.8em;font-style:italic}
 .rgrid{display:grid;grid-template-columns:2.6em repeat(var(--n),minmax(230px,1fr));border-top:1px solid var(--line)}
@@ -424,7 +440,7 @@ const BOOKINFO = {
 BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
 const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
 const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
-  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: []}, bookView: true, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: [], tex: {cover: "leather_red_02_coll1", pages: "", bg: "", str: 35}}, bookView: true, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
 let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
 function mergePrefs(p) {
   const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
@@ -453,10 +469,33 @@ const THEMES = {
   parchment: {name: "Parchment", band: "#6b4a2b", bg: "#f7f0e1", card: "#fbf6ea", acc: "#7a4f22", ink: "#2b2117"},
   night: {name: "Night", band: "#1a1420", bg: "#121015", card: "#1d1922", acc: "#d9a7cb", ink: "#ece6ef"}
 };
+// Free textures (CC0, public domain): Poly Haven (polyhaven.com) and ambientCG (ambientcg.com). Files are shrunk by tools/tex_build.py into tex/.
+// lum = average brightness (0 dark .. 1 light), used to keep text readable on top.
+const TEXTURES = [
+  {id: "leather_red_02_coll1", name: "Brown leather", lum: .035, by: "Poly Haven"},
+  {id: "leather_red_02_coll2", name: "Grey leather", lum: .344, by: "Poly Haven"},
+  {id: "book_pattern_col2", name: "Maroon book cloth", lum: .023, by: "Poly Haven"},
+  {id: "book_pattern_col1", name: "Green book cloth", lum: .05, by: "Poly Haven"},
+  {id: "quatrefoil_jacquard_fabric", name: "Red jacquard", lum: .064, by: "Poly Haven"},
+  {id: "crepe_satin", name: "Gold satin", lum: .457, by: "Poly Haven"},
+  {id: "rough_linen", name: "Blue linen", lum: .396, by: "Poly Haven"},
+  {id: "hessian_380", name: "Fine burlap", lum: .302, by: "Poly Haven"},
+  {id: "hessian_230", name: "Coarse burlap", lum: .197, by: "Poly Haven", busy: "#a8977c"},
+  {id: "wood_table_worn", name: "Worn table wood", lum: .039, by: "Poly Haven"},
+  {id: "wood_cabinet_worn_long", name: "Worn planks", lum: .041, by: "Poly Haven"},
+  {id: "rock_08", name: "Sandstone", lum: .211, by: "Poly Haven", busy: "#ab9b85"},
+  {id: "rock_01", name: "Grey stone", lum: .149, by: "Poly Haven"}
+];
+const TXMAP = Object.fromEntries(TEXTURES.map(t => [t.id, t]));
+const TX_SLOTS = [["cover", "Bible cover (Book view)", "Plain"], ["pages", "Book pages", "Plain"], ["bg", "App background", "None"]];
+const TX_DEFAULT = {cover: "leather_red_02_coll1", pages: "", bg: "", str: 35};
+const texUrl = id => `url(tex/${id}.webp)`;
 const FONTS = [["", "Source Sans (default)"], ["Atkinson Hyperlegible", "Atkinson Hyperlegible (very clear)"], ["EB Garamond", "EB Garamond (book style)"], ["Georgia", "Georgia"], ["system-ui", "This device’s own font"]];
 const hexOk = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 function cleanLook(l) {
-  const d = {theme: "auto", custom: {}, font: "", scale: 100, saved: []}; if (!l || typeof l !== "object") return d;
+  const d = {theme: "auto", custom: {}, font: "", scale: 100, saved: [], tex: {...TX_DEFAULT}}; if (!l || typeof l !== "object") return d;
+  if (l.tex && typeof l.tex === "object") { for (const [k] of TX_SLOTS) if (l.tex[k] === "" || TXMAP[l.tex[k]]) d.tex[k] = l.tex[k];
+    d.tex.str = Math.min(100, Math.max(10, Math.round(+l.tex.str || TX_DEFAULT.str))); }
   // colour sets you saved: [{id, name, c: {band, bg, card, acc, ink}}]
   for (const x of Array.isArray(l.saved) ? l.saved.slice(0, 30) : []) if (x && typeof x.id === "string" && /^[a-z0-9]{1,12}$/.test(x.id) && typeof x.name === "string" && x.c && LOOK_PARTS.every(([k]) => hexOk(x.c[k])))
     d.saved.push({id: x.id, name: x.name.slice(0, 40), c: Object.fromEntries(LOOK_PARTS.map(([k]) => [k, x.c[k]]))});
@@ -478,6 +517,16 @@ function applyLook(l = prefs.look) {
     st.setProperty("--mute", `color-mix(in srgb, ${c.ink} 62%, ${c.bg})`); st.setProperty("--line", `color-mix(in srgb, ${c.ink} 14%, ${c.bg})`);
     st.setProperty("color-scheme", lum(c.bg) < .2 ? "dark" : "light");
   }
+  const T = l.tex || TX_DEFAULT, root = document.documentElement, tc = TXMAP[T.cover], tp = TXMAP[T.pages], tb = TXMAP[T.bg];
+  root.classList.toggle("txc", !!tc); root.classList.toggle("txc-lt", !!tc && tc.lum > .17); root.classList.toggle("txc-busy", !!(tc && tc.busy)); if (tc && tc.busy) st.setProperty("--txavg", tc.busy); else st.removeProperty("--txavg");
+  root.classList.toggle("txp", !!tp); root.classList.toggle("txb", !!tb);
+  if (tc) st.setProperty("--txc", texUrl(tc.id)); else st.removeProperty("--txc");
+  // pages: wash dark textures with cream so the ink stays easy to read
+  if (tp) { st.setProperty("--txp", texUrl(tp.id)); st.setProperty("--txpw", `rgb(251 245 230/${Math.max(.15, Math.min(.8, (.62 - tp.lum) / (.92 - tp.lum))).toFixed(2)})`); }
+  else { st.removeProperty("--txp"); st.removeProperty("--txpw"); }
+  // background: the page colour laid over the texture; "how strong" sets how much shows through
+  if (tb) { st.setProperty("--txb", texUrl(tb.id)); st.setProperty("--txbw", `color-mix(in srgb, var(--bg) ${100 - T.str}%, transparent)`); }
+  else { st.removeProperty("--txb"); st.removeProperty("--txbw"); }
   document.body.style.fontFamily = l.font ? `"${l.font}", "Source Sans 3", system-ui, sans-serif` : "";
   document.body.style.zoom = l.scale === 100 ? "" : l.scale / 100;
   try { localStorage.setItem("sws-look", JSON.stringify(l)); } catch {}
@@ -1199,8 +1248,9 @@ const READER = {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const r = sheet.getBoundingClientRect(), half = z.spread, fwd = dir > 0;
       const left = half && fwd ? r.left + r.width / 2 : r.left, width = half ? r.width / 2 : r.width;
-      const w = document.createElement("div"), f = document.createElement("div"); f.className = "flap"; w.className = "flapw";
-      Object.assign(w.style, {left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px"});
+      const w = document.createElement("div"), f = document.createElement("div"); f.className = "flap"; w.className = "flapw bk" + (half ? " spread" : ""); // .bk so the copy keeps the page's paper, font and columns
+      w.style.cssText = sheet.closest(".bk").style.cssText;
+      Object.assign(w.style, {maxWidth: "none", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px"});
       Object.assign(f.style, {left: (left - r.left) + "px", top: 0, width: width + "px", height: r.height + "px", transformOrigin: fwd ? "left center" : "right center"});
       const copy = sheet.cloneNode(true); Object.assign(copy.style, {position: "absolute", top: 0, left: (half && fwd ? -r.width / 2 : 0) + "px", width: r.width + "px", height: r.height + "px", margin: 0});
       copy.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); f.append(copy); w.append(f); document.body.append(w);
@@ -1648,12 +1698,18 @@ function openSettings() {
       <div class="slr"><span>Lightness</span><input type="range" min="0" max="100" value="${l2}" data-hsl="2" aria-label="${esc(label)} lightness"><output>${l2}%</output></div>
       <div class="row" style="margin-top:6px"><label class="wheel" title="Colour wheel"><input type="color" value="${c}" aria-label="${esc(label)}: colour wheel"><span style="background:${c}"></span></label>
       <input type="text" class="hex" value="${c}" aria-label="${esc(label)}: colour code" spellcheck="false" autocomplete="off" style="max-width:9em"></div></details>`; };
+  const plain = {cover: "radial-gradient(130% 100% at 40% 30%,#6b2a22,#3a120e)", pages: "radial-gradient(120% 90% at 50% 40%,#fbf5e6,#e6d6b3)", bg: "var(--bg)"};
+  const sw = (k, id, name) => `<button type="button" class="tx" data-tx="${id}" aria-pressed="${L.tex[k] === id}"><i style="${id ? `--sw:${texUrl(id)}` : `background:${plain[k]}`}"></i>${esc(name)}</button>`;
   md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Settings" class="setg"><div class="ch" style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Settings</h2><button type="button" class="link" id="stX">Done</button></div>
     <h3>App colours</h3><div class="themes">${card("auto", "Plum, matches light/dark", null)}${Object.entries(THEMES).map(([id, t]) => card(id, t.name, t)).join("")}${card("custom", "My colours", LOOK_PARTS.every(([k]) => L.custom[k]) ? L.custom : null)}</div>
     ${L.saved.length ? `<h3 style="font-size:16px">Saved colours</h3><div class="themes">${L.saved.map(x => `<div class="thw">${card("my:" + x.id, x.name, x.c)}<button type="button" class="link" data-del="${x.id}" aria-label="Delete ${esc(x.name)}">Delete</button></div>`).join("")}</div>` : ""}
     <p class="hint">Or make your own: open a part below and move the sliders. Changes show straight away, under “My colours”.</p>
     <div class="row" id="stSaveRow"${L.theme === "custom" ? "" : " hidden"} style="margin:4px 0 8px"><input id="stName" type="text" maxlength="40" placeholder="Name these colours, e.g. Evening" aria-label="Name for these colours" style="flex:1 1 200px"><button type="button" id="stSave">Save colours</button></div>
     <div id="stParts">${LOOK_PARTS.map(part).join("")}</div>
+    <h3>Textures</h3>
+    <p class="hint">Free textures (CC0) from Poly Haven. Tap one to use it; slide sideways to see them all.</p>
+    ${TX_SLOTS.map(([k, label, none]) => `<div class="txr" data-slot="${k}"><b>${esc(label)}</b><div class="txs">${sw(k, "", none)}${TEXTURES.map(t => sw(k, t.id, t.name)).join("")}</div>${k === "bg" ? `
+      <div class="slr" id="stTxStrRow" style="grid-template-columns:8em minmax(0,1fr) 3.5em"${L.tex.bg ? "" : " hidden"}><span>How strong</span><input type="range" id="stTxStr" min="10" max="100" step="5" value="${L.tex.str}" aria-label="How strongly the background texture shows"><output id="stTxStrO">${L.tex.str}%</output></div>` : ""}</div>`).join("")}
     <h3>Text</h3>
     <label class="tg" style="display:grid;gap:4px">App font <select id="stFont">${FONTS.map(([f, n]) => `<option value="${esc(f)}"${f === L.font ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
     <div class="slr" style="grid-template-columns:8em minmax(0,1fr) 3.5em;margin-top:8px"><span>App text size</span><input type="range" id="stScale" min="85" max="130" step="5" value="${L.scale}"><output id="stScaleO">${L.scale}%</output></div>
@@ -1690,12 +1746,19 @@ function openSettings() {
     if (del) { const x = prefs.look.saved.find(y => y.id === del); prefs.look.saved = prefs.look.saved.filter(y => y.id !== del);
       if (prefs.look.theme === "my:" + del) { prefs.look.custom = {...x.c}; prefs.look.theme = "custom"; }
       save(); toast(`Deleted “${x.name}”`); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; return; }
+    const tx = e.target.closest("[data-tx]");
+    if (tx) { const k = tx.closest("[data-slot]").dataset.slot; prefs.look.tex = {...prefs.look.tex, [k]: tx.dataset.tx}; save();
+      for (const b of tx.parentNode.children) b.setAttribute("aria-pressed", b === tx);
+      if (k === "bg") $("#stTxStrRow").hidden = !tx.dataset.tx;
+      if (k !== "bg" && tx.dataset.tx) toast(k === "cover" ? "Cover set: open One Bible in Book view to see it" : "Pages set: open One Bible in Book view to see them");
+      return; }
     const th = e.target.closest("[data-th]")?.dataset.th;
     if (th) { if (th === "custom" && !Object.keys(prefs.look.custom).length) { prefs.look.custom = {...cur()}; delete prefs.look.custom.name; }
       prefs.look.theme = th; save(); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; }
   };
   md.oninput = e => {
     const t = e.target, el = t.closest("[data-part]");
+    if (t.id === "stTxStr") { prefs.look.tex = {...prefs.look.tex, str: +t.value}; $("#stTxStrO").textContent = t.value + "%"; save(); return; }
     if (t.id === "stScale") { prefs.look.scale = +t.value; $("#stScaleO").textContent = t.value + "%"; save(); return; }
     if (!el) return; const k = el.dataset.part;
     if (t.dataset.hsl != null) { const v = [...el.querySelectorAll("[data-hsl]")].map(r => +r.value); t.nextElementSibling.textContent = t.value + (t.dataset.hsl === "0" ? "°" : "%"); setPart(k, hslToHex(...v), "hsl"); }
