@@ -472,22 +472,32 @@ const THEMES = {
 // Free textures (CC0, public domain): Poly Haven (polyhaven.com) and ambientCG (ambientcg.com). Files are shrunk by tools/tex_build.py into tex/.
 // lum = average brightness (0 dark .. 1 light), used to keep text readable on top.
 const TEXTURES = [
-  {id: "leather_red_02_coll1", name: "Brown leather", lum: .035, by: "Poly Haven"},
-  {id: "leather_red_02_coll2", name: "Grey leather", lum: .344, by: "Poly Haven"},
-  {id: "book_pattern_col2", name: "Maroon book cloth", lum: .023, by: "Poly Haven"},
-  {id: "book_pattern_col1", name: "Green book cloth", lum: .05, by: "Poly Haven"},
-  {id: "quatrefoil_jacquard_fabric", name: "Red jacquard", lum: .064, by: "Poly Haven"},
-  {id: "crepe_satin", name: "Gold satin", lum: .457, by: "Poly Haven"},
-  {id: "rough_linen", name: "Blue linen", lum: .396, by: "Poly Haven"},
-  {id: "hessian_380", name: "Fine burlap", lum: .302, by: "Poly Haven"},
-  {id: "hessian_230", name: "Coarse burlap", lum: .197, by: "Poly Haven", busy: "#a8977c"},
-  {id: "wood_table_worn", name: "Worn table wood", lum: .039, by: "Poly Haven"},
-  {id: "wood_cabinet_worn_long", name: "Worn planks", lum: .041, by: "Poly Haven"},
-  {id: "rock_08", name: "Sandstone", lum: .211, by: "Poly Haven", busy: "#ab9b85"},
-  {id: "rock_01", name: "Grey stone", lum: .149, by: "Poly Haven"}
+  {id: "leather_red_02_coll1", name: "Brown leather", lum: .035, by: "Poly Haven", kind: "leather"},
+  {id: "Leather033C", name: "Distressed leather", lum: .076, by: "ambientCG", kind: "leather"},
+  {id: "Leather034C", name: "Quilted black leather", lum: .016, by: "ambientCG", kind: "leather"},
+  {id: "leather_red_02_coll2", name: "Grey leather", lum: .344, by: "Poly Haven", kind: "leather"},
+  {id: "book_pattern_col2", name: "Maroon book cloth", lum: .023, by: "Poly Haven", kind: "cloth"},
+  {id: "book_pattern_col1", name: "Green book cloth", lum: .05, by: "Poly Haven", kind: "cloth"},
+  {id: "quatrefoil_jacquard_fabric", name: "Red jacquard", lum: .064, by: "Poly Haven", kind: "cloth"},
+  {id: "crepe_satin", name: "Gold satin", lum: .457, by: "Poly Haven", kind: "cloth"},
+  {id: "rough_linen", name: "Blue linen", lum: .396, by: "Poly Haven", kind: "cloth"},
+  {id: "hessian_380", name: "Fine burlap", lum: .302, by: "Poly Haven", kind: "cloth"},
+  {id: "hessian_230", name: "Coarse burlap", lum: .197, by: "Poly Haven", kind: "cloth", busy: "#a8977c"},
+  {id: "Paper005", name: "Tan paper", lum: .414, by: "ambientCG", kind: "paper"},
+  {id: "Paper001", name: "White paper", lum: .905, by: "ambientCG", kind: "paper"},
+  {id: "Paper002", name: "Grey paper", lum: .496, by: "ambientCG", kind: "paper"},
+  {id: "Paper004", name: "Kraft paper", lum: .318, by: "ambientCG", kind: "paper"},
+  {id: "Paper006", name: "Brown card", lum: .263, by: "ambientCG", kind: "paper"},
+  {id: "wood_table_worn", name: "Worn table wood", lum: .039, by: "Poly Haven", kind: "wood"},
+  {id: "wood_cabinet_worn_long", name: "Worn planks", lum: .041, by: "Poly Haven", kind: "wood"},
+  {id: "rock_08", name: "Sandstone", lum: .211, by: "Poly Haven", kind: "stone", busy: "#ab9b85"},
+  {id: "rock_01", name: "Grey stone", lum: .149, by: "Poly Haven", kind: "stone"}
 ];
 const TXMAP = Object.fromEntries(TEXTURES.map(t => [t.id, t]));
 const TX_SLOTS = [["cover", "Bible cover (Book view)", "Plain"], ["pages", "Book pages", "Plain"], ["bg", "App background", "None"]];
+// each row lists the kinds that suit it best first
+const TX_ORDER = {cover: ["leather", "cloth", "wood", "stone", "paper"], pages: ["paper", "cloth", "leather", "wood", "stone"], bg: ["wood", "stone", "cloth", "paper", "leather"]};
+const txFor = k => TX_ORDER[k].flatMap(kind => TEXTURES.filter(t => t.kind === kind));
 const TX_DEFAULT = {cover: "leather_red_02_coll1", pages: "", bg: "", str: 35};
 const texUrl = id => `url(tex/${id}.webp)`;
 const FONTS = [["", "Source Sans (default)"], ["Atkinson Hyperlegible", "Atkinson Hyperlegible (very clear)"], ["EB Garamond", "EB Garamond (book style)"], ["Georgia", "Georgia"], ["system-ui", "This device’s own font"]];
@@ -1707,8 +1717,8 @@ function openSettings() {
     <div class="row" id="stSaveRow"${L.theme === "custom" ? "" : " hidden"} style="margin:4px 0 8px"><input id="stName" type="text" maxlength="40" placeholder="Name these colours, e.g. Evening" aria-label="Name for these colours" style="flex:1 1 200px"><button type="button" id="stSave">Save colours</button></div>
     <div id="stParts">${LOOK_PARTS.map(part).join("")}</div>
     <h3>Textures</h3>
-    <p class="hint">Free textures (CC0) from Poly Haven. Tap one to use it; slide sideways to see them all.</p>
-    ${TX_SLOTS.map(([k, label, none]) => `<div class="txr" data-slot="${k}"><b>${esc(label)}</b><div class="txs">${sw(k, "", none)}${TEXTURES.map(t => sw(k, t.id, t.name)).join("")}</div>${k === "bg" ? `
+    <p class="hint">Free textures (CC0) from Poly Haven and ambientCG. Tap one to use it; slide sideways to see them all.</p>
+    ${TX_SLOTS.map(([k, label, none]) => `<div class="txr" data-slot="${k}"><b>${esc(label)}</b><div class="txs">${sw(k, "", none)}${txFor(k).map(t => sw(k, t.id, t.name)).join("")}</div>${k === "bg" ? `
       <div class="slr" id="stTxStrRow" style="grid-template-columns:8em minmax(0,1fr) 3.5em"${L.tex.bg ? "" : " hidden"}><span>How strong</span><input type="range" id="stTxStr" min="10" max="100" step="5" value="${L.tex.str}" aria-label="How strongly the background texture shows"><output id="stTxStrO">${L.tex.str}%</output></div>` : ""}</div>`).join("")}
     <h3>Text</h3>
     <label class="tg" style="display:grid;gap:4px">App font <select id="stFont">${FONTS.map(([f, n]) => `<option value="${esc(f)}"${f === L.font ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
