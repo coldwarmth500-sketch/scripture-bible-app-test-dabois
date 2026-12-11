@@ -34,7 +34,7 @@ nav{display:flex;gap:4px;max-width:1240px;margin:22px auto 0;flex-wrap:wrap}
 .fsb:focus-visible{outline:2px solid var(--gilt)}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .thm{display:grid;gap:6px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:44px}
-.thm[aria-pressed=true]{border-color:var(--acc)}.thm i{display:flex;height:26px;border-radius:7px;overflow:hidden}.thm i b{flex:1}
+.thm[aria-pressed=true]{border-color:var(--acc)}.thw{display:grid;gap:2px}.thw .thm{width:100%}.thw [data-del]{justify-self:start;font-size:14px;min-height:32px}.thm i{display:flex;height:26px;border-radius:7px;overflow:hidden}.thm i b{flex:1}
 .part{border-top:1px solid var(--line);padding:10px 0}.part summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px;font-weight:600}
 .part .dotc{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);flex:none}
 .slr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:14px}.slr input[type=range]{width:100%}.slr output{text-align:right;color:var(--mute)}
@@ -86,7 +86,7 @@ button:disabled{opacity:.5;cursor:wait}
 .toast button{background:none;border:0;color:inherit;text-decoration:underline;min-height:32px}
 .modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:8}
 .modal>div{background:var(--bg);border-radius:14px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}
-.modal textarea{min-height:260px;font:13px/1.4 ui-monospace,monospace}
+.modal textarea{min-height:260px;font:16px/1.4 ui-monospace,monospace}
 .ai{font-size:13px;color:var(--gilt);margin-top:8px}
 .txt{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 .txt summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
@@ -138,7 +138,7 @@ main.wide{display:block}
 .wheel{position:relative;width:38px;height:38px;margin:0;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer;flex:none}
 .wheel span{position:absolute;inset:9px;border-radius:50%;border:2px solid #fff}
 .wheel input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
-.hex{width:120px;flex:none;font-family:ui-monospace,monospace;font-size:15px}.hex.bad{border-color:var(--warn)}
+.hex{width:120px;flex:none;font-family:ui-monospace,monospace;font-size:16px}.hex.bad{border-color:var(--warn)}
 .cell.mk{background:var(--mk);color:#1d1720}.w.mkw{background:var(--mk);color:#1d1720;border-radius:3px;box-shadow:0 0 0 2px var(--mk)}
 .mkrow{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;flex-basis:100%;font-size:13px;color:var(--mute)}
 .mkrow .swb{width:26px;height:26px;flex:none}.mkrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}.mkrow .mkx{min-height:32px;padding:0 10px;font-size:13px}
@@ -170,7 +170,11 @@ main.wide{display:block}
 @media(max-width:600px){#lex{top:auto;max-height:70vh;left:8px;right:8px;bottom:8px;width:auto}.sl{display:block}.vtag{display:block}.cl{flex-basis:100%}}
 #finder{position:fixed;right:16px;top:16px;bottom:16px;width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgb(0 0 0/.25);z-index:6}
 #finder .fh{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
-#finder .fh .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#finder .fh select{flex:1;min-height:40px;padding:6px 8px;font-size:14px}
+/* Close / Done stays in reach: dialog and definition headers stick to the top while their content scrolls */
+.modal>div>.ch,#lex>.ch{position:sticky;top:-22px;z-index:2;background:var(--bg);margin:-22px -22px 8px;padding:14px 22px 10px;border-bottom:1px solid var(--line)}
+#lex>.ch{top:-18px;margin:-18px -18px 8px;padding:12px 18px 8px}
+.modal>div>.ch .link{font-size:16px;font-weight:600;min-height:44px}
+#finder .fh .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#finder .fh select{flex:1;min-height:40px;padding:6px 8px;font-size:16px}
 #finder .fl{overflow:auto;padding:6px 16px 16px;flex:1}
 #finder details{border-bottom:1px solid var(--line)}#finder summary{padding:10px 0;cursor:pointer;font-weight:600;display:flex;justify-content:space-between}
 #finder .hit{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;min-height:0;font:inherit;font-weight:400;font-size:14px;line-height:1.4;color:var(--ink)}
@@ -381,7 +385,7 @@ const BOOKINFO = {
 BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
 const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
 const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
-  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100}, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: []}, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
 let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
 function mergePrefs(p) {
   const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
@@ -413,8 +417,11 @@ const THEMES = {
 const FONTS = [["", "Source Sans (default)"], ["Atkinson Hyperlegible", "Atkinson Hyperlegible (very clear)"], ["EB Garamond", "EB Garamond (book style)"], ["Georgia", "Georgia"], ["system-ui", "This device’s own font"]];
 const hexOk = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 function cleanLook(l) {
-  const d = {theme: "auto", custom: {}, font: "", scale: 100}; if (!l || typeof l !== "object") return d;
-  if (l.theme === "auto" || l.theme === "custom" || THEMES[l.theme]) d.theme = l.theme;
+  const d = {theme: "auto", custom: {}, font: "", scale: 100, saved: []}; if (!l || typeof l !== "object") return d;
+  // colour sets you saved: [{id, name, c: {band, bg, card, acc, ink}}]
+  for (const x of Array.isArray(l.saved) ? l.saved.slice(0, 30) : []) if (x && typeof x.id === "string" && /^[a-z0-9]{1,12}$/.test(x.id) && typeof x.name === "string" && x.c && LOOK_PARTS.every(([k]) => hexOk(x.c[k])))
+    d.saved.push({id: x.id, name: x.name.slice(0, 40), c: Object.fromEntries(LOOK_PARTS.map(([k]) => [k, x.c[k]]))});
+  if (l.theme === "auto" || l.theme === "custom" || THEMES[l.theme] || (typeof l.theme === "string" && d.saved.some(x => "my:" + x.id === l.theme))) d.theme = l.theme;
   for (const [k] of LOOK_PARTS) if (l.custom && hexOk(l.custom[k])) d.custom[k] = l.custom[k];
   if (d.theme === "custom" && LOOK_PARTS.some(([k]) => !d.custom[k])) d.theme = "auto";
   if (FONTS.some(([f]) => f === l.font)) d.font = l.font;
@@ -422,7 +429,7 @@ function cleanLook(l) {
   return d;
 }
 const lum = hex => { const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
-const lookColors = l => l.theme === "custom" ? l.custom : THEMES[l.theme] || null;
+const lookColors = l => l.theme === "custom" ? l.custom : l.theme.startsWith("my:") ? ((l.saved || []).find(x => "my:" + x.id === l.theme) || {}).c || null : THEMES[l.theme] || null;
 function applyLook(l = prefs.look) {
   const st = document.documentElement.style, c = lookColors(l);
   for (const v of ["--band", "--band-ink", "--bg", "--card", "--acc", "--ink", "--mute", "--line", "color-scheme"]) st.removeProperty(v);
@@ -946,11 +953,12 @@ const READER = {
     </div>
     <aside id="lex" hidden aria-label="Strong’s definition"></aside>
     <aside id="finder" hidden aria-label="Find everywhere"></aside>`;
-    readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
+    this.jump = !!(sel.verse || sel.at); readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
     if (!sel.verse && !sel.at) scrollTo({top: 0});
   },
   fillChapters() { $("#rCount").textContent = `(${prefs.versions.length})`; $("#rRef").textContent = `${prefs.book} ${prefs.chapter}`; },
   go(book, ch, verse) {
+    this.jump = verse != null;
     prefs.book = book; prefs.chapter = Math.min(Math.max(1, ch), CHAPS[book] || 1); sel.verse = verse ? String(verse) : null; sel.word = sel.strong = sel.at = null;
     prefs.recent = [`${book}|${prefs.chapter}`, ...(prefs.recent || []).filter(r => r !== `${book}|${prefs.chapter}`)].slice(0, 8);
     this.fillChapters(); savePrefs(); this.load(); if (verse == null) scrollTo({top: 0});
@@ -1038,7 +1046,9 @@ const READER = {
     const g = $("#rGrid"); if (!g) return; const book = prefs.book, ch = prefs.chapter, want = prefs.versions.slice();
     $("#rRef").textContent = `${book} ${ch}`;
     if (!want.length && ORDER[book] < 79) { g.innerHTML = `<div class="empty">Pick at least one Bible under “Bibles”.</div>`; $("#rNote").textContent = ""; return; }
-    g.innerHTML = `<p class="meta">Loading ${esc(book)} ${ch}…</p>`;
+    // Same chapter (a Bible ticked, a setting changed): keep the text on screen while it reloads, so the page doesn't jump
+    if (readerData.book === book && readerData.ch === ch && g.querySelector(".cell")) g.style.minHeight = g.offsetHeight + "px";
+    else g.innerHTML = `<p class="meta">Loading ${esc(book)} ${ch}…</p>`;
     let idx; try { idx = await getIndex(); } catch { g.innerHTML = `<div class="empty">Couldn’t load the Bibles. Check your connection.</div>`; return; }
     // Ticked Bibles that have this book, plus any library text that has it (shown automatically). If none do, every shown version that has it.
     let have = want.filter(id => hasBook(idx, id, book)); const fell = !have.length && want.length > 0, missing = have.length ? want.filter(id => !have.includes(id)) : [];
@@ -1083,7 +1093,9 @@ const READER = {
         ${verses.map((n, i) => `<button type="button" class="vn" data-v="${n}">${vlabel(n)}</button>${all.map(([id, v]) => v ? cell(id, v, n) : `<div class="cell none">${i === 0 ? `${esc(VMAP[id].name)} doesn’t include ${esc(d.book)} ${d.ch}.${VMAP[id].id === "tyndale" ? " This edition is his 1534 New Testament." : ""}` : ""}</div>`).join("")}`).join("")}</div>`;
     }
     this.apply();
-    const sv = sel.verse ?? sel.at; if (sv) g.querySelector(`.vn[data-v="${CSS.escape(sv)}"]`)?.scrollIntoView({block: "center"});
+    // Scroll to the chosen verse only after going somewhere, never on a redraw (ticking a Bible, changing a setting)
+    const sv = sel.verse ?? sel.at; if (sv && this.jump) g.querySelector(`.vn[data-v="${CSS.escape(sv)}"]`)?.scrollIntoView({block: "center"});
+    this.jump = false; g.style.minHeight = "";
   },
   apply() {
     const g = $("#rGrid"); if (!g) return;
@@ -1474,17 +1486,17 @@ function showHistory() {
   const md = $("#modal"); md.hidden = false;
   const row = v => `<div class="sec"><b>${esc(v.name)}</b> <span class="meta">${esc(v.full)}</span><p style="margin:2px 0 0">${esc(v.hist || "")}</p></div>`;
   const books = BOOKS.slice(3).flatMap(([, bs]) => bs.map(([b]) => b)).filter((b, i, a) => BOOKINFO[b] && !(b.startsWith("Shepherd") && a.indexOf(b) !== a.findIndex(x => x.startsWith("Shepherd"))));
-  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Translation history"><h2>Translation history</h2>
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Translation history"><div class="ch"><h2 style="margin:0">Translation history</h2><button type="button" class="link" id="hiX">Done</button></div>
     <h3>Bibles</h3>${BIBLES.map(row).join("")}
     <h3>Library translations</h3>${VERSIONS.filter(v => v.lib).map(row).join("")}
     <h3>Library texts: first in English</h3>${books.map(b => `<div class="sec"><b>${esc(b.startsWith("Shepherd") ? "Shepherd of Hermas" : b)}</b><p style="margin:2px 0 0">${esc(BOOKINFO[b])}</p></div>`).join("")}
     <div class="acts"><button class="pri" id="hiDone">Done</button></div></div>`;
-  $("#hiDone").onclick = () => { md.hidden = true; };
+  $("#hiDone").onclick = $("#hiX").onclick = () => { md.hidden = true; };
 }
 function manageBibles() {
   const md = $("#modal"); md.hidden = false;
   const row = v => `<label class="bm"><input type="checkbox" data-bm="${v.id}"${prefs.hidden.includes(v.id) ? "" : " checked"}><div><b>${esc(v.name)}</b> <span class="meta">${v.mb.toFixed(1)} MB${v.strong ? " · Strong’s" : ""}</span><br><span class="meta">${esc(v.full)}</span></div></label>`;
-  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Bibles"><h2>Bibles</h2>
+  md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Bibles"><div class="ch"><h2 style="margin:0">Bibles</h2><button type="button" class="link" id="bmX">Done</button></div>
     <p class="hint">All ${BIBLES.length} Bibles and ${VERSIONS.length - BIBLES.length} library translations are built in${NATIVE ? " to this app and work offline" : ""}. Untick one to hide it from the reader; tick it to bring it back. Your notes and highlights are never affected.</p>
     <div>${BIBLES.map(row).join("")}</div><h3>Library (other early texts)</h3><div>${VERSIONS.filter(v => v.lib).map(row).join("")}</div><p class="hint bad" id="bmHint"></p>
     <div class="acts"><button class="pri" id="bmDone">Done</button></div></div>`;
@@ -1493,6 +1505,7 @@ function manageBibles() {
     $("#bmHint").textContent = "";
     prefs.hidden = prefs.hidden.filter(x => x !== id); if (!e.target.checked) { prefs.hidden.push(id); prefs.versions = prefs.versions.filter(x => x !== id); }
     savePrefs(); };
+  $("#bmX").onclick = () => $("#bmDone").click();
   $("#bmDone").onclick = () => { md.hidden = true; md.onchange = null; if (MOD[ui.tab].view) MOD[ui.tab].mount(); };
 }
 
@@ -1522,8 +1535,10 @@ function openSettings() {
       <div class="row" style="margin-top:6px"><label class="wheel" title="Colour wheel"><input type="color" value="${c}" aria-label="${esc(label)}: colour wheel"><span style="background:${c}"></span></label>
       <input type="text" class="hex" value="${c}" aria-label="${esc(label)}: colour code" spellcheck="false" autocomplete="off" style="max-width:9em"></div></details>`; };
   md.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Settings" class="setg"><div class="ch" style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Settings</h2><button type="button" class="link" id="stX">Done</button></div>
-    <h3>App colours</h3><div class="themes">${card("auto", "Plum, matches light/dark", null)}${Object.entries(THEMES).map(([id, t]) => card(id, t.name, t)).join("")}${card("custom", "My colours", L.theme === "custom" ? L.custom : null)}</div>
-    <p class="hint">Or make your own: open a part below and move the sliders. Changes show straight away.</p>
+    <h3>App colours</h3><div class="themes">${card("auto", "Plum, matches light/dark", null)}${Object.entries(THEMES).map(([id, t]) => card(id, t.name, t)).join("")}${card("custom", "My colours", LOOK_PARTS.every(([k]) => L.custom[k]) ? L.custom : null)}</div>
+    ${L.saved.length ? `<h3 style="font-size:16px">Saved colours</h3><div class="themes">${L.saved.map(x => `<div class="thw">${card("my:" + x.id, x.name, x.c)}<button type="button" class="link" data-del="${x.id}" aria-label="Delete ${esc(x.name)}">Delete</button></div>`).join("")}</div>` : ""}
+    <p class="hint">Or make your own: open a part below and move the sliders. Changes show straight away, under “My colours”.</p>
+    <div class="row" id="stSaveRow"${L.theme === "custom" ? "" : " hidden"} style="margin:4px 0 8px"><input id="stName" type="text" maxlength="40" placeholder="Name these colours, e.g. Evening" aria-label="Name for these colours" style="flex:1 1 200px"><button type="button" id="stSave">Save colours</button></div>
     <div id="stParts">${LOOK_PARTS.map(part).join("")}</div>
     <h3>Text</h3>
     <label class="tg" style="display:grid;gap:4px">App font <select id="stFont">${FONTS.map(([f, n]) => `<option value="${esc(f)}"${f === L.font ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
@@ -1540,6 +1555,8 @@ function openSettings() {
     if (prefs.look.theme !== "custom") { prefs.look.custom = {...cur()}; delete prefs.look.custom.name; prefs.look.theme = "custom"; }
     prefs.look.custom[k] = hex; save();
     for (const b of md.querySelectorAll(".thm")) b.setAttribute("aria-pressed", b.dataset.th === "custom");
+    const mine = md.querySelector('.thm[data-th="custom"] i'); if (mine) mine.innerHTML = ["band", "bg", "card", "acc", "ink"].map(x => `<b style="background:${prefs.look.custom[x]}"></b>`).join("");
+    $("#stSaveRow").hidden = false;
     const el = md.querySelector(`[data-part="${k}"]`); el.querySelector(".dotc").style.background = hex; el.querySelector("summary .meta").textContent = hex;
     if (from !== "hsl") { const hsl = hexToHsl(hex); el.querySelectorAll("[data-hsl]").forEach((r, i) => { r.value = hsl[i]; r.nextElementSibling.textContent = hsl[i] + (i ? "%" : "°"); }); }
     if (from !== "wheel") { el.querySelector("input[type=color]").value = hex; } el.querySelector(".wheel span").style.background = hex;
@@ -1549,7 +1566,16 @@ function openSettings() {
   md.onclick = e => {
     if (e.target === md || e.target.id === "stX" || e.target.id === "stDone") { close(); return; }
     if (e.target.id === "stGoRead") { close(); location.hash = "read"; setTimeout(() => { const o = $("#rOpts"); if (o) { o.open = true; o.scrollIntoView({block: "start"}); } }, 80); return; }
-    if (e.target.id === "stReset") { prefs.look = cleanLook(null); save(); close(); openSettings(); return; }
+    if (e.target.id === "stReset") { prefs.look = {...cleanLook(null), saved: prefs.look.saved}; save(); close(); openSettings(); return; }
+    if (e.target.id === "stSave") { const name = $("#stName").value.trim() || `My colours ${prefs.look.saved.length + 1}`;
+      const old = prefs.look.saved.find(x => x.name.toLowerCase() === name.toLowerCase()), id = old ? old.id : Date.now().toString(36);
+      const set = {id, name, c: Object.fromEntries(LOOK_PARTS.map(([k]) => [k, prefs.look.custom[k]]))};
+      prefs.look.saved = old ? prefs.look.saved.map(x => x.id === id ? set : x) : [...prefs.look.saved, set].slice(-30);
+      prefs.look.theme = "my:" + id; save(); toast(old ? `Updated “${name}”` : `Saved “${name}”`); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; return; }
+    const del = e.target.closest("[data-del]")?.dataset.del;
+    if (del) { const x = prefs.look.saved.find(y => y.id === del); prefs.look.saved = prefs.look.saved.filter(y => y.id !== del);
+      if (prefs.look.theme === "my:" + del) { prefs.look.custom = {...x.c}; prefs.look.theme = "custom"; }
+      save(); toast(`Deleted “${x.name}”`); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; return; }
     const th = e.target.closest("[data-th]")?.dataset.th;
     if (th) { if (th === "custom" && !Object.keys(prefs.look.custom).length) { prefs.look.custom = {...cur()}; delete prefs.look.custom.name; }
       prefs.look.theme = th; save(); const sc = md.scrollTop; close(); openSettings(); $("#modal").scrollTop = sc; }
@@ -1565,6 +1591,44 @@ function openSettings() {
   md.onchange = e => { if (e.target.id === "stFont") { prefs.look.font = e.target.value; save(); } };
 }
 $("#gear").onclick = () => openSettings();
+
+/* ============ Back button closes what's open ============
+   Opening a dialog, the definition panel or the search panel adds a step to the browser's history, so the phone's Back
+   button (Android, iPhone swipe-back, browser Back) closes it instead of leaving the page. In the Claude viewer the page
+   sits in a frame and its history isn't the phone's, so this runs only in the phone app and the public website. */
+const Back = {
+  on: NATIVE || SITE || window.top === window, depth: 0, quiet: 0,
+  open() { // what's showing now, topmost first
+    const md = $("#modal"), lx = $("#lex"), fd = $("#finder");
+    return [!md.hidden && "modal", lx && !lx.hidden && "lex", fd && !fd.hidden && !fd.classList.contains("mini") && "finder"].filter(Boolean);
+  },
+  closeTop() {
+    const top = this.open()[0]; if (!top) return false;
+    if (top === "modal") {
+      if (Nav.book && $("#modal .navd")) { Nav.book = null; Nav.draw(); return "again"; } // inside a book's chapters: back to the book list
+      const b = $("#modal").querySelector("#stDone,#bmDone,#hiDone,#cmpX,#cl,[data-n=x]");
+      if (b) b.click(); else $("#modal").hidden = true;
+    } else if (top === "lex") ($("#lex").querySelector("[data-x=close]") || {click() { $("#lex").hidden = true; }}).click();
+    else ($("#finder").querySelector("[data-f=close]") || {click() { $("#finder").hidden = true; }}).click();
+    return true;
+  },
+  sync() { // one history step per open thing
+    if (!this.on) return; const n = this.open().length;
+    while (this.depth < n) { history.pushState({swsBack: ++this.depth}, ""); }
+    if (this.depth > n) { this.quiet += this.depth - n; history.go(n - this.depth); this.depth = n; }
+  }
+};
+if (Back.on) {
+  addEventListener("popstate", () => {
+    if (Back.quiet) { Back.quiet--; return; }
+    if (Back.depth > 0) Back.depth--;
+    const r = Back.closeTop(); if (r === "again") { history.pushState({swsBack: ++Back.depth}, ""); return; }
+    Back.sync();
+  });
+  const watch = new MutationObserver(() => setTimeout(() => Back.sync(), 0));
+  const hook = () => { for (const id of ["#modal", "#lex", "#finder"]) { const el = $(id); if (el && !el.dataset.bw) { el.dataset.bw = 1; watch.observe(el, {attributes: true, attributeFilter: ["hidden", "class"]}); } } };
+  hook(); new MutationObserver(hook).observe($("#viewPane"), {childList: true, subtree: false});
+}
 
 /* ============ Full screen ============
    Asks the browser for real full screen where the viewer allows it (only from a tap), and always hides the title block for more room.
