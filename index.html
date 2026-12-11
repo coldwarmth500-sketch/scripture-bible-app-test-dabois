@@ -146,6 +146,45 @@ main.wide{display:block}
 .mkpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
 .selbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
 .rwrap{margin-top:12px;font-size:var(--rsize,18px)}
+/* ---- Book view (One Bible): a cover, then pages laid out with CSS columns and turned one (or two) at a time ---- */
+.bk{position:relative;margin:4px auto 0;perspective:1800px;user-select:none;-webkit-user-select:none}
+.bk .sheet{position:relative;height:var(--ph);border-radius:4px 10px 10px 4px;padding:var(--pad);
+  background:linear-gradient(90deg,rgb(0 0 0/.07),transparent 5%) ,radial-gradient(120% 90% at 50% 40%,#fbf5e6,#f1e6cc 70%,#e6d6b3);
+  color:#2a2118;box-shadow:0 1px 0 #d8c8a4,0 2px 0 #fbf5e6,0 3px 0 #d8c8a4,0 4px 0 #f6eedb,0 10px 24px rgb(0 0 0/.25)}
+.bk.spread .sheet{border-radius:6px;background:linear-gradient(90deg,transparent 47%,rgb(0 0 0/.13) 50%,transparent 53%),linear-gradient(90deg,rgb(0 0 0/.06),transparent 4%,transparent 96%,rgb(0 0 0/.06)),radial-gradient(120% 90% at 50% 40%,#fbf5e6,#f1e6cc 70%,#e6d6b3)}
+.bk .win{overflow:hidden;height:100%;width:var(--vw)}
+.bk .flow{height:100%;width:var(--pw);column-width:var(--pw);column-gap:var(--gap);column-fill:auto;transition:none;
+  font-family:"EB Garamond",Georgia,serif;font-size:var(--rsize,18px);line-height:1.55;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.bk .flow .hd{column-span:none;text-align:center;margin:0 0 .6em;break-inside:avoid}
+.bk .flow .hd b{display:block;font-size:1.5em;letter-spacing:.06em;font-variant:small-caps;font-weight:600}
+.bk .flow .hd span{display:block;font-size:.85em;color:#7a5a2a;letter-spacing:.12em;text-transform:uppercase;margin-top:.2em}
+.bk .flow .hd i{display:block;width:3em;height:1px;background:#b08a4a;margin:.5em auto 0}
+.bk .bv{display:inline}
+.bk .cell{display:inline;padding:0;border:0;font:inherit;line-height:inherit;background:none}
+.bk .cell.hv,.bk .vn.hv{background:var(--hv,#e9dcf5)}.bk .cell.mk{background:var(--mk)}
+.bk .vn{display:inline;height:auto;min-height:0;padding:0 .15em 0 .35em;border:0;font:700 .62em/1 "Source Sans 3",sans-serif;vertical-align:.45em;color:var(--sn,#9a6f1c)}
+.bk .wj{color:var(--red,#b3261e)}
+.bk .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.bk .foot button{min-height:44px;min-width:56px;font-size:20px}
+.bk .foot .link{font-size:14px;min-width:0}
+/* the cover */
+.bk .cover{height:var(--ph);width:min(100%,calc(var(--ph) * .72));margin:0 auto;border-radius:6px 14px 14px 6px;position:relative;cursor:pointer;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.1,.3,1),opacity .7s;
+  background:linear-gradient(90deg,rgb(0 0 0/.45),rgb(0 0 0/.1) 4%,transparent 7%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),radial-gradient(130% 100% at 40% 30%,var(--cv1,#6b2a22),var(--cv2,#3a120e));
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.08),inset 0 0 40px rgb(0 0 0/.5),6px 10px 28px rgb(0 0 0/.35);display:grid;place-items:center;text-align:center;color:#e8c77a}
+.bk .cover::before{content:"";position:absolute;inset:16px 16px 16px 26px;border:2px solid rgb(232 199 122/.75);border-radius:4px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgb(232 199 122/.45)}
+.bk .cover .t{font-family:"EB Garamond",Georgia,serif;text-shadow:0 1px 0 rgb(0 0 0/.6),0 -1px 0 rgb(255 230 160/.25);padding:0 2.2em}
+.bk .cover .t b{display:block;font-size:clamp(28px,8vw,46px);letter-spacing:.14em;font-weight:600;line-height:1.1}
+.bk .cover .t span{display:block;margin-top:.8em;font-size:clamp(14px,3.6vw,18px);letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.bk .cover .t svg{display:block;margin:1.2em auto;width:34px;height:52px}
+.bk .cover .h{position:absolute;bottom:28px;left:0;right:0;font:600 13px/1 "Source Sans 3",sans-serif;letter-spacing:.08em;opacity:.7}
+.bk .cover.open{transform:rotateY(-105deg);opacity:0}
+/* the page that turns: a copy of the old page swinging away over the spine */
+.flapw{position:fixed;z-index:5;pointer-events:none;overflow:hidden;perspective:1600px}
+.flap{position:absolute;overflow:hidden;transition:transform .5s cubic-bezier(.35,.1,.3,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/0),rgb(0 0 0/.18));opacity:0;transition:opacity .5s}
+.flap.go::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.flap,.bk .cover{transition:none}}
+.vtabs .bkt{margin-left:auto}
 .rwrap.side{overflow-x:auto}.rh.off{opacity:.55}.cell.none{color:var(--mute);font-size:.8em;font-style:italic}
 .rgrid{display:grid;grid-template-columns:2.6em repeat(var(--n),minmax(230px,1fr));border-top:1px solid var(--line)}
 @media(max-width:700px){.rgrid{grid-template-columns:2em repeat(var(--n),minmax(112px,1fr))}.cell{padding:6px 6px;line-height:1.45}.rh{padding:6px}.rwrap.side{font-size:calc(var(--rsize,18px) * .85)}}
@@ -385,7 +424,7 @@ const BOOKINFO = {
 BOOKINFO["Shepherd of Hermas: Mandates"] = BOOKINFO["Shepherd of Hermas: Similitudes"] = BOOKINFO["Shepherd of Hermas: Visions"];
 const PRESETS = ["#ffe08a", "#bfe3ff", "#c8f0c0", "#ffc9d6", "#e9dcf5", "#ffd6a5", "#b3261e", "#1f5fbf", "#9a6f1c", "#4f1c42"];
 const DEFAULT_PREFS = {book: "John", chapter: 1, versions: ["kjv", "bsb", "tr", "wlc"], strongs: true, red: true, italics: true, vnums: true, size: 18, layout: "side", pv: 2, hidden: [], one: "", recent: [],
-  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: []}, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
+  hlWord: true, hlVerse: false, hlText: true, hlStrong: true, hlScope: "verse", look: {theme: "auto", custom: {}, font: "", scale: 100, saved: []}, bookView: true, colors: {word: "#ffe08a", strong: "#bfe3ff", verse: "#e9dcf5", red: "#b3261e", num: "#9a6f1c"}};
 let prefs = JSON.parse(JSON.stringify(DEFAULT_PREFS));
 function mergePrefs(p) {
   const d = JSON.parse(JSON.stringify(DEFAULT_PREFS)); if (!p || typeof p !== "object") return d;
@@ -953,12 +992,12 @@ const READER = {
     </div>
     <aside id="lex" hidden aria-label="Strong’s definition"></aside>
     <aside id="finder" hidden aria-label="Find everywhere"></aside>`;
-    this.jump = !!(sel.verse || sel.at); readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
+    this.jump = !!(sel.verse || sel.at); if (this.cover == null) this.cover = !this.jump; readerCss(); this.fillChapters(); this.bind(); this.syncTap(); this.load();
     if (!sel.verse && !sel.at) scrollTo({top: 0});
   },
   fillChapters() { $("#rCount").textContent = `(${prefs.versions.length})`; $("#rRef").textContent = `${prefs.book} ${prefs.chapter}`; },
   go(book, ch, verse) {
-    this.jump = verse != null;
+    this.jump = verse != null; this.page = this.bookEnd ? 1e9 : 0; this.bookEnd = false; if (this.jump) this.cover = false;
     prefs.book = book; prefs.chapter = Math.min(Math.max(1, ch), CHAPS[book] || 1); sel.verse = verse ? String(verse) : null; sel.word = sel.strong = sel.at = null;
     prefs.recent = [`${book}|${prefs.chapter}`, ...(prefs.recent || []).filter(r => r !== `${book}|${prefs.chapter}`)].slice(0, 8);
     this.fillChapters(); savePrefs(); this.load(); if (verse == null) scrollTo({top: 0});
@@ -968,14 +1007,24 @@ const READER = {
   bind() {
     $("#rPrev").onclick = () => this.step(-1); $("#rNext").onclick = () => this.step(1);
     $("#rNav").onclick = () => Nav.open(); $("#rFind").onclick = () => { Nav.open(); $("#nQ").focus(); };
-    $("#reader").querySelector(".seg").onclick = e => { const k = e.target.closest("[data-lay]")?.dataset.lay; if (!k) return; prefs.layout = k; savePrefs();
+    $("#reader").querySelector(".seg").onclick = e => { const k = e.target.closest("[data-lay]")?.dataset.lay; if (!k) return; prefs.layout = k; if (k === "single") this.cover = true; savePrefs();
       for (const b of $("#reader").querySelectorAll("[data-lay]")) b.setAttribute("aria-pressed", b.dataset.lay === k); this.draw(); };
-    $("#rTabs").onclick = e => { const id = e.target.closest("[data-one]")?.dataset.one; if (!id) return; prefs.one = id; savePrefs(); this.draw(); };
+    $("#rTabs").onclick = e => { if (e.target.closest("[data-bookview]")) { prefs.bookView = !prefs.bookView; this.cover = prefs.bookView; savePrefs(); this.draw(); return; }
+      const id = e.target.closest("[data-one]")?.dataset.one; if (!id) return; prefs.one = id; this.cover = true; savePrefs(); this.draw(); };
     // swipe left/right on the text for the next/previous chapter (not while the columns themselves scroll sideways)
     const g = $("#rGrid"); let t0 = null;
     g.addEventListener("touchstart", e => { if (e.touches.length !== 1) { t0 = null; return; } const t = e.touches[0]; t0 = {x: t.clientX, y: t.clientY, at: Date.now(), sl: g.scrollLeft}; }, {passive: true});
     g.addEventListener("touchend", e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
-      if (Math.abs(dx) > 80 && Math.abs(dy) < Math.abs(dx) * 0.5 && Date.now() - t0.at < 700 && Math.abs(g.scrollLeft - t0.sl) < 4) this.step(dx < 0 ? 1 : -1); t0 = null; }, {passive: true});
+      if (Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * 0.6 && Date.now() - t0.at < 700 && Math.abs(g.scrollLeft - t0.sl) < 4) {
+        if (g.querySelector(".bk .cover")) this.openCover(); else if (g.querySelector(".bk")) this.turn(dx < 0 ? 1 : -1); else this.step(dx < 0 ? 1 : -1); }
+      t0 = null; }, {passive: true});
+    if (!this.bkBound) { this.bkBound = true; let rt;
+      // turning the phone sideways (or resizing the window) lays the pages out again: one page upright, two side by side
+      addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if ($("#rGrid .bk")) this.draw(); }, 180); });
+      addEventListener("keydown", e => { if (!$("#rGrid .bk") || !$("#modal").hidden || /input|select|textarea/i.test(e.target.tagName)) return;
+        if (e.key === "ArrowRight") { $("#rGrid .bk .cover") ? this.openCover() : this.turn(1); } if (e.key === "ArrowLeft" && !$("#rGrid .bk .cover")) this.turn(-1); }); }
+    g.addEventListener("click", e => { const b = e.target.closest("[data-bk]"); if (!b) return; const a = b.dataset.bk;
+      if (a === "open") this.openCover(); if (a === "next") this.turn(1); if (a === "prev") this.turn(-1); if (a === "close") { this.cover = true; this.draw(); } });
     $("#rManage").onclick = () => manageBibles(); $("#rHist").onclick = () => showHistory();
     $("#rBibles").addEventListener("change", e => { const id = e.target.dataset.v; if (!id) return;
       prefs.versions = prefs.versions.filter(x => x !== id); if (e.target.checked) prefs.versions.push(id); $("#rCount").textContent = `(${prefs.versions.length})`; savePrefs(); this.load(); });
@@ -1081,11 +1130,14 @@ const READER = {
     tabs.hidden = !single;
     if (single) {
       const ids = (d.all || d.cols).map(([id]) => id); if (!ids.includes(prefs.one)) prefs.one = (d.cols[0] || [])[0] || ids[0];
-      tabs.innerHTML = ids.map(id => `<button type="button" data-one="${id}" aria-pressed="${id === prefs.one}">${esc(VMAP[id].name)}</button>`).join("");
+      tabs.innerHTML = ids.map(id => `<button type="button" data-one="${id}" aria-pressed="${id === prefs.one}">${esc(VMAP[id].name)}</button>`).join("")
+        + `<button type="button" class="bkt" data-bookview aria-pressed="${prefs.bookView}">${prefs.bookView ? "Book" : "Plain page"}</button>`;
     }
     if (prefs.layout === "stack") {
       g.className = "rwrap stack";
       g.innerHTML = verses.map(n => `<div class="sv" data-v="${n}"><button type="button" class="vn" data-v="${n}">${vlabel(n)}</button><div>${d.cols.map(([id, v]) => v[n] ? `<div class="sl"><span class="vtag">${esc(VMAP[id].name)}</span>${cell(id, v, n)}</div>` : "").join("")}</div></div>`).join("");
+    } else if (single && prefs.bookView && !VMAP[prefs.one]?.rtl && (d.all || d.cols).some(([id, v]) => id === prefs.one && v)) {
+      this.drawBook(g, d); this.jump = false; return;
     } else {
       g.className = "rwrap side";
       const all = single ? (d.all || d.cols).filter(([id]) => id === prefs.one) : d.all || d.cols, nos = all.filter(([, v]) => !v);
@@ -1096,6 +1148,68 @@ const READER = {
     // Scroll to the chosen verse only after going somewhere, never on a redraw (ticking a Bible, changing a setting)
     const sv = sel.verse ?? sel.at; if (sv && this.jump) g.querySelector(`.vn[data-v="${CSS.escape(sv)}"]`)?.scrollIntoView({block: "center"});
     this.jump = false; g.style.minHeight = "";
+  },
+  /* ---- Book view ---- */
+  bookSize(g) {
+    const w = g.clientWidth || innerWidth - 32, spread = innerWidth > innerHeight && w >= 620;
+    const ph = Math.round(Math.max(300, innerHeight - 84)); // the book fills the screen once it's scrolled into place
+    const pad = w < 420 ? 18 : 28, gap = pad * 2, inner = w - pad * 2;
+    const pw = Math.floor(spread ? (inner - gap) / 2 : Math.min(inner, 680));
+    return {spread, ph, pad, gap, pw, vw: spread ? pw * 2 + gap : pw, sw: (spread ? pw * 2 + gap : pw) + pad * 2};
+  },
+  drawBook(g, d) {
+    const id = prefs.one, V = VMAP[id], vs = (d.all || d.cols).find(([x]) => x === id)[1], z = this.bookSize(g);
+    g.className = "rwrap"; this.bz = z;
+    const style = `--ph:${z.ph}px;--pw:${z.pw}px;--gap:${z.gap}px;--pad:${z.pad}px;--vw:${z.vw}px;width:${z.sw}px;max-width:100%`;
+    if (this.cover) {
+      g.innerHTML = `<div class="bk" style="${style}"><div class="cover" data-bk="open" role="button" tabindex="0" aria-label="Open the book">
+        <div class="t"><b>${V.lib ? esc(d.book) : "HOLY BIBLE"}</b><svg viewBox="0 0 34 52" aria-hidden="true"><path d="M17 2v48M5 16h24" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>${esc(V.full)}</span></div>
+        <div class="h">Tap or swipe to open</div></div></div>`;
+      return;
+    }
+    const nums = []; for (let n = 0; n < vs.length; n++) if (vs[n]) nums.push(n);
+    const head = d.ch === 1 || CHAPS[d.book] === 1 ? `<div class="hd"><b>${esc(d.book)}</b>${CHAPS[d.book] > 1 ? `<span>Chapter 1</span>` : ""}<i></i></div>` : `<div class="hd"><span>${esc(d.book)} · Chapter ${d.ch}</span><i></i></div>`;
+    g.innerHTML = `<div class="bk${z.spread ? " spread" : ""}" style="${style}"><div class="sheet"><div class="win"><div class="flow">${head}${nums.map(n =>
+      `<span class="bv"><button type="button" class="vn" data-v="${n}">${n === 0 ? "" : n}</button><span class="cell" data-v="${n}" data-b="${id}">${tokensHtml(vs[n], V)}</span> </span>`).join("")}</div></div></div>
+      <div class="foot"><button type="button" data-bk="prev" aria-label="Previous page">‹</button><span id="bkNo"></span><button type="button" class="link" data-bk="close">Close book</button><button type="button" data-bk="next" aria-label="Next page">›</button></div></div>`;
+    const flow = g.querySelector(".flow"), step = z.pw + z.gap;
+    this.pages = Math.max(1, Math.round((flow.scrollWidth + z.gap) / step));
+    const per = z.spread ? 2 : 1;
+    const sv = sel.verse ?? sel.at;
+    if (this.jump && sv != null) { const el = flow.querySelector(`.vn[data-v="${CSS.escape(String(sv))}"]`); if (el) this.page = Math.floor((el.getBoundingClientRect().left - flow.getBoundingClientRect().left) / step); }
+    this.page = Math.min(Math.max(0, this.page || 0), this.pages - 1); this.page -= this.page % per;
+    this.showPage();
+  },
+  showPage() {
+    const g = $("#rGrid"), flow = g && g.querySelector(".bk .flow"), z = this.bz; if (!flow) return;
+    flow.style.transform = `translateX(${-this.page * (z.pw + z.gap)}px)`;
+    const per = z.spread ? 2 : 1, a = this.page + 1, b = Math.min(this.pages, this.page + per);
+    $("#bkNo").textContent = `${prefs.book} ${prefs.chapter} · page ${a === b ? a : a + "–" + b} of ${this.pages}`;
+  },
+  openCover() {
+    const c = $("#rGrid .bk .cover"); if (!c) return; this.cover = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { this.draw(); return; }
+    c.classList.add("open"); setTimeout(() => { this.draw(); this.bookTop(); }, 520);
+  },
+  bookTop() { const b = $("#rGrid .bk"); if (b && Math.abs(b.getBoundingClientRect().top - 6) > 40) scrollTo({top: scrollY + b.getBoundingClientRect().top - 6, behavior: "smooth"}); },
+  turn(dir) {
+    const g = $("#rGrid"), sheet = g.querySelector(".bk .sheet"), z = this.bz; if (!sheet) return; this.bookTop();
+    const per = z.spread ? 2 : 1, np = this.page + dir * per;
+    // the turning page: a copy of what's showing now, over the right page (forward) or the left page (back)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = sheet.getBoundingClientRect(), half = z.spread, fwd = dir > 0;
+      const left = half && fwd ? r.left + r.width / 2 : r.left, width = half ? r.width / 2 : r.width;
+      const w = document.createElement("div"), f = document.createElement("div"); f.className = "flap"; w.className = "flapw";
+      Object.assign(w.style, {left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px"});
+      Object.assign(f.style, {left: (left - r.left) + "px", top: 0, width: width + "px", height: r.height + "px", transformOrigin: fwd ? "left center" : "right center"});
+      const copy = sheet.cloneNode(true); Object.assign(copy.style, {position: "absolute", top: 0, left: (half && fwd ? -r.width / 2 : 0) + "px", width: r.width + "px", height: r.height + "px", margin: 0});
+      copy.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); f.append(copy); w.append(f); document.body.append(w);
+      f.getBoundingClientRect(); f.style.transform = `rotateY(${fwd ? -100 : 100}deg)`; f.classList.add("go");
+      setTimeout(() => w.remove(), 520);
+    }
+    if (np >= this.pages) { if (!(prefs.book === BOOK_NAMES[BOOK_NAMES.length - 1] && prefs.chapter === CHAPS[prefs.book])) this.step(1); return; }
+    if (np < 0) { this.bookEnd = true; this.step(-1); return; }
+    this.page = np; this.showPage();
   },
   apply() {
     const g = $("#rGrid"); if (!g) return;
