@@ -147,7 +147,14 @@ main.wide{display:block}
 /* the word/verse panel slides up over the text, so the text itself never moves */
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(720px,100%);max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:22px 16px max(12px,env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.22)}
 .selbar::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
-.selbar{padding-right:60px}.selbar .selx{position:absolute;top:10px;right:10px;min-width:44px;min-height:40px;padding:0 12px;border-radius:20px;font-size:15px;font-weight:700;background:var(--card)}
+.selbar>.chip:first-child{max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}.selbar .brk{flex-basis:100%;height:0}
+.wcard{flex-basis:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.wtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.worig{font:500 28px/1.2 "Noto Serif Hebrew","EB Garamond",Georgia,serif}.wsnd{font-size:17px;font-style:italic;color:var(--gilt)}
+.wdef{margin:6px 0 2px;font-size:15px;line-height:1.45}.wl{margin:4px 0 0;font-size:13px;color:var(--mute)}.wl b{color:var(--ink);font-weight:600}
+.wcard .link{min-height:36px;padding:0;font-size:14px}
+.sacts{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.sacts button{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:46px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.sacts button span{width:1.2em;text-align:center;color:var(--acc)}.selbar .selx{position:absolute;top:10px;right:10px;min-width:44px;min-height:40px;padding:0 12px;border-radius:20px;font-size:15px;font-weight:700;background:var(--card)}
 /* Bibles and Display open as sheets over the page instead of pushing the text down */
 .rbtns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .rbtn{flex:1 1 140px;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600;min-height:44px;padding:0 14px;text-align:left}
@@ -1224,6 +1231,9 @@ const READER = {
     $("#rSel").addEventListener("click", e => { const a = e.target.closest("[data-sa]")?.dataset.sa; if (!a) return;
       if (a === "clear") { sel.word = sel.strong = sel.verse = sel.at = null; this.apply(); }
       if (a === "def") this.lex(sel.strong, sel.wordText);
+      if (a === "copy") { const v = sel.verse ?? sel.at, col = (readerData.cols || []).find(([id]) => id === sel.ver) || (readerData.cols || [])[0];
+        const txt = col && col[1][v] ? `${plainOf(col[1][v]).trim()} (${prefs.book} ${prefs.chapter}:${v}, ${VMAP[col[0]].name})` : "";
+        if (txt) (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Verse copied"), () => toast("Couldn’t copy on this device")); }
       if (a === "sw") { const col = (readerData.cols || []).find(([id]) => id === sel.ver) || (readerData.cols || [])[0], vt = col && sel.at != null ? plainOf(col[1][sel.at]) : "";
         WordInfo.save(sel.strong, sel.wordText, `${prefs.book} ${prefs.chapter}${sel.at && sel.at !== "0" ? ":" + sel.at : ""}`, vt ? `${vt} (${VMAP[col[0]].name})` : ""); }
       if (a === "cmp") this.compare(sel.verse ?? sel.at);
@@ -1429,16 +1439,20 @@ const READER = {
     const ref = v => `${prefs.book} ${prefs.chapter}:${v === "0" ? "title" : v}`, where = fromLex || prefs.hlScope === "chapter" ? "in this chapter" : `in verse ${sel.at === "0" ? "title" : sel.at}`;
     const chip = (col, txt) => `<span class="chip" style="background:var(${col});color:#1d1720;border-color:transparent">${esc(txt)}</span>`;
     const bar = $("#rSel"), parts = [];
-    if (tapped) parts.push(`<span class="chip">“${esc(sel.wordText || sel.strong)}”${sel.at != null ? " · " + esc(ref(sel.at)) : ""}</span>`);
+    if (tapped) parts.push(`<span class="chip">“${esc(sel.wordText || sel.strong)}”${sel.at != null ? " · " + esc(ref(sel.at)) : ""}</span><span class="brk"></span>`);
     if (wordMode) parts.push(chip(ns && !nw ? "--hs" : "--hw", `${nw + ns} highlighted ${where}`));
-    if (sel.strong) parts.push(`<span class="chip">${esc(sel.strong)}</span>`);
     if (verseMode) parts.push(chip("--hv", prefs.hlScope === "verse" ? `${ref(sel.at)} highlighted` : `${verses.size} verse${verses.size === 1 ? "" : "s"} contain it`));
     if (sel.verse != null && !tapped) parts.push(chip("--hv", ref(sel.verse)));
-    if (sel.strong) parts.push(`<button type="button" class="link" data-sa="def">Definition</button><button type="button" class="link" data-sa="sw">Save word</button>`);
-    if (tapped) parts.push(`<button type="button" class="link" data-sa="find">Find everywhere</button>`);
-    if ((sel.verse ?? sel.at) != null && (sel.verse ?? sel.at) !== "0") parts.push(`<button type="button" class="link" data-sa="xref">Cross-references</button><button type="button" class="link" data-sa="sim">Similar verses</button>`);
-    if (prefs.layout === "single" && (sel.verse ?? sel.at) != null && (readerData.cols || []).length > 1) parts.push(`<button type="button" class="link" data-sa="cmp">Compare Bibles</button>`);
-    const sv = sel.verse ?? sel.at; if (sv != null && sv !== "0") parts.push(`<button type="button" class="link" data-sa="save">Save this verse</button>`);
+    // the word itself: original word, how it sounds and what it means, right here (filled in below)
+    if (sel.strong) parts.push(`<div class="wcard" id="wCard" data-s="${esc(sel.strong)}"><p class="meta" style="margin:0">Looking up ${esc(sel.strong)}…</p></div>`);
+    const sv0 = sel.verse ?? sel.at, acts = [];
+    if (tapped) acts.push(["find", "🔍", "Find everywhere"]);
+    if (sv0 != null && sv0 !== "0") acts.push(["xref", "↗", "Cross-references"], ["sim", "≈", "Similar verses"]);
+    if ((readerData.cols || []).length > 1 && sv0 != null) acts.push(["cmp", "⇆", "Compare Bibles"]);
+    if (sel.strong) acts.push(["sw", "＋", "Save word"]);
+    if (sv0 != null && sv0 !== "0") acts.push(["save", "＋", "Save verse"], ["copy", "⧉", "Copy verse"]);
+    if (acts.length) parts.push(`<div class="sacts">${acts.map(([a, i, l]) => `<button type="button" data-sa="${a}"><span aria-hidden="true">${i}</span>${l}</button>`).join("")}</div>`);
+    const sv = sv0;
     // palettes to save a highlight on the selected verse / tapped word
     const palette = (target, cur, label) => `<div class="mkrow"><span>${esc(label)}</span>${MARK_COLORS.map(c => `<button type="button" class="swb${cur && cur.toLowerCase() === c ? " on" : ""}" data-mk="${target}" data-c="${c}" style="background:${c}" aria-label="Highlight with ${c}"></button>`).join("")}<label class="mkpick" title="Pick any colour">+<input type="color" data-mkc="${target}" value="${cur && /^#[0-9a-f]{6}$/i.test(cur) ? cur : "#ffe08a"}" aria-label="Pick any colour"></label>${cur ? `<button type="button" class="mkx" data-mkx="${target}">Remove</button>` : ""}</div>`;
     if (parts.length) parts.push(`<button type="button" class="selx" data-sa="clear" aria-label="Close this panel">✕</button>`);
@@ -1446,9 +1460,25 @@ const READER = {
       if (sel.at != null && sel.word) { const m = mk.find(m => m.id === markId(prefs.book, prefs.chapter, sel.at, {t: sel.word, s: sel.strong})); parts.push(palette("word", m?.color, `Highlight “${sel.wordText}”:`)); }
       parts.push(palette("verse", vMarks[sv], `Highlight verse ${sv}:`));
     }
-    bar.hidden = !parts.length; bar.innerHTML = parts.join("");
+    bar.hidden = !parts.length; bar.innerHTML = parts.join(""); if (sel.strong) this.fillCard(sel.strong, sel.at, sel.ver);
     // room at the bottom so the last verses can still scroll up above the panel (nothing above them moves)
     const rd = $("#reader"); if (rd) rd.style.paddingBottom = bar.hidden ? "" : bar.offsetHeight + 16 + "px";
+  },
+  /* The word card in the panel: the Greek/Hebrew word used in this verse, how it sounds, what it means and how the KJV translates it */
+  async fillCard(s, v, ver) {
+    const book = prefs.book, ch = prefs.chapter, o = ORDER[book], src = VMAP[ver]?.orig ? ver : o < 39 ? "wlc" : o < 66 ? "tr" : null;
+    let e = null, word = ""; try { e = await lexEntry(s); } catch {}
+    if (src && v != null) try { const toks = (await loadBible(src, book)).c[ch]?.[v]; const t = Array.isArray(toks) && toks.find(t => Array.isArray(t) && t[1] === s); if (t) word = clean(t[0]).replace(/[\u0591-\u05af\u05bd׃,.;:·]/g, "").trim(); } catch {}
+    const box = $("#wCard"); if (!box || box.dataset.s !== s || prefs.book !== book || prefs.chapter !== ch) return;
+    if (!e && !word) { box.innerHTML = `<p class="meta" style="margin:0">No dictionary entry for ${esc(s)}.</p>`; return; }
+    const lang = s[0] === "H" ? (e && /aramaic/i.test(e.d || "") ? "Aramaic" : "Hebrew") : "Greek", shown = word || (e && e.l) || "", sound = word ? translit(word) : e ? e.p || e.x : "";
+    const short = e && e.s ? (e.s.length > 120 ? e.s.slice(0, 120).replace(/\s+\S*$/, "") + "…" : e.s) : "";
+    box.innerHTML = `<div class="wtop"><span class="worig" dir="auto">${esc(shown)}</span><span class="wsnd">${esc(sound)}</span><span class="meta">${lang} · ${esc(s)}</span></div>
+      ${e && word && e.l && e.l !== word ? `<p class="wl">Dictionary form: <span dir="auto">${esc(e.l)}</span> (${esc(e.x || e.p || "")})</p>` : ""}
+      ${short ? `<p class="wdef">${esc(short)}</p>` : ""}
+      ${e && e.k ? `<p class="wl"><b>KJV translates it as:</b> ${esc(e.k.length > 90 ? e.k.slice(0, 90).replace(/[,\s]+\S*$/, "") + "…" : e.k)}</p>` : ""}
+      <button type="button" class="link" data-sa="def">Full definition and word origin</button>`;
+    const rd = $("#reader"), bar = $("#rSel"); if (rd && bar && !bar.hidden) rd.style.paddingBottom = bar.offsetHeight + 16 + "px";
   },
   async lex(s, word) {
     const p = $("#lex"); if (!p || !s) return; p.hidden = false;
